@@ -2,7 +2,7 @@
 
 Este proyecto responde preguntas sobre Bototum y el EP conceptual *El Bosque*. Recupera información de un corpus propio, filtra documentos sospechosos, genera una respuesta con Gemini y devuelve las fuentes, la traza, los tokens, la latencia y una estimación de costo. Si el corpus confiable no alcanza, se abstiene.
 
-El servicio es modular y se ejecuta en consola. No expone una API web ni se integra con BototumWeb: esos contenidos se estudian en el Módulo 3.
+El flujo RAG se puede ejecutar en consola con `servicio_rag.py` o exponer mediante una API FastAPI (`servicio/`). La API es un hito del Módulo 3; todavía no está integrada con BototumWeb.
 
 ## Inicio limpio
 
@@ -61,6 +61,33 @@ La primera indexación y cada consulta real requieren conexión con los servicio
 - ¿Quiénes integran Bototum?
 - ¿Qué publicó Supersonic Press sobre el EP?
 - ¿En qué año se formó Bototum? (debe abstenerse si no encuentra respaldo)
+
+## API FastAPI (Bloque 35)
+
+Desde la raíz del repositorio y con el entorno virtual activo, inicia el servicio:
+
+```powershell
+python -m uvicorn servicio.main:app --reload
+```
+
+La documentación interactiva queda en <http://127.0.0.1:8000/docs> y el estado del servicio en <http://127.0.0.1:8000/salud>. Para consultar el RAG real, envía una petición a `POST /consultas`:
+
+```json
+{
+  "pregunta": "¿Qué canciones forman parte del EP El Bosque?"
+}
+```
+
+El endpoint responde con `respuesta` y `fuentes`. Arrancar la API y abrir su documentación no requiere una clave Gemini; una consulta real sí requiere `GEMINI_API_KEY` en `.env` y conexión con Gemini. La API llama al flujo existente del Módulo 2 de forma diferida, al recibir una consulta.
+
+Comprueba los criterios de la ficha y la documentación con:
+
+```powershell
+python verificar_fastapi.py
+python verificar_servicio.py
+```
+
+El verificador usa respuestas controladas para comprobar el contrato HTTP sin hacer llamadas pagadas al modelo. No reemplaza la prueba de una consulta real.
 
 La salida presenta eventos JSON con el mismo `trace_id`, seguidos del resultado del servicio:
 
@@ -131,6 +158,8 @@ Los documentos oficiales se basan en el contenido del sitio de Bototum; la nota 
 ```text
 servicio_rag.py              Servicio ejecutable de Gate 2
 main.py                      Alias de entrada opcional
+servicio/                    Modelos, lógica adaptadora y API FastAPI
+verificar_servicio.py        Comprobación de documentación y criterios de la API
 corpus/bototum.json           Documentos fuente con IDs estables
 src/indexar_corpus.py         Carga/validación e indexación incremental
 src/recuperacion.py           Prompt RAG y recuperación semántica
