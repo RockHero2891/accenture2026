@@ -12,7 +12,7 @@ Gemini 3.6 Flash
 
 Ver archivo:
 
-`docs/diagrama_arquitectura.png`
+`docs/diagrama_gate1.png`
 
 El diagrama describe el flujo completo de la miniaplicación:
 
