@@ -1,73 +1,27 @@
-# Decision de personalizacion
+# Decisión de personalización — asistente informativo de Bototum
 
-## 1. El problema
+## Problema
 
-El proyecto utiliza documentación, contratos y
-contenido que cambia periódicamente. Además,
-existe una posible necesidad futura de normalizar
-solicitudes de eventos en formatos estructurados,
-pero actualmente el principal desafío es acceder
-a información actualizada y trazable.
+El prototipo responde preguntas factuales sobre Bototum, el EP conceptual *El Bosque*, sus canciones y cobertura periodística. Necesita recuperar información breve y verificable, citar el origen y permitir actualizar el catálogo sin reentrenar un modelo.
 
-## 2. Resultado del metodo de decision
+## Matriz de decisión aplicada al caso
 
-- RAG: 5 puntos
-- PEFT: 3 puntos
-- Fine-tuning completo: 1 puntos
+| Estrategia | Puntaje | Justificación para Bototum |
+|---|---:|---|
+| RAG | 5 | El conocimiento es documental, pequeño y actualizable; la recuperación permite asociar cada respuesta a una fuente. |
+| PEFT | 3 | Podría adaptarse el tono en una etapa futura, pero no agrega conocimiento factual ni citas y no existe un dataset de estilo revisado. |
+| Fine-tuning completo | 1 | Es desproporcionado para nueve documentos factuales y no resolvería la actualización de fuentes. |
 
-Tecnicas recomendadas: RAG
+Los puntajes son la decisión cualitativa del proyecto según los criterios del laboratorio; no son una comparación universal de técnicas.
 
-## 3. Tecnica elegida y por que
+## Elección
 
-Se elige RAG como estrategia principal.
+Se elige **RAG**. Los datos del sitio oficial y nuevas referencias de prensa pueden agregarse o actualizarse en el corpus y el índice. El modelo conserva su función generativa, mientras el conocimiento específico se recupera en cada consulta y puede citarse. El índice Chroma se conserva en disco y se actualiza por ID de documento.
 
-La información utilizada por el sistema cambia
-con frecuencia mediante contratos, documentación,
-eventos y otros contenidos que pueden actualizarse
-sin necesidad de reentrenar ningún modelo.
+El dataset de `dataset_tuning.py` se mantiene como laboratorio del curso. Sus ejemplos sobre solicitudes de eventos no corresponden a Bototum y no se usan para entrenar ni evaluar este asistente.
 
-El método de decisión favorece RAG porque permite
-iterar rápidamente, mantiene costos bajos y evita
-la necesidad de construir un dataset grande y
-etiquetado.
+## Corpus y límites
 
-PEFT podría incorporarse en una etapa futura para
-normalizar automáticamente solicitudes de eventos
-o extraer información estructurada desde texto
-libre, pero actualmente no resuelve el problema
-principal del proyecto.
+El corpus de Gate 2 tiene nueve registros: perfil de la banda, concepto del EP, seis fichas de canciones y una síntesis atribuida de la nota de Supersonic Press. No se incorpora el texto íntegro de la nota ni letras protegidas.
 
-## 4. Que necesitarias para ejecutarla
-
-Actualmente existe un corpus indexado mediante
-RAG y almacenado en Chroma.
-
-Para continuar escalando la solución sería
-necesario:
-
-- Mantener actualizado el corpus documental.
-- Reindexar documentos nuevos cuando se agreguen.
-- Incorporar nuevas fuentes de conocimiento.
-- Mantener la persistencia del vector store.
-
-Actualmente existen 12 ejemplos etiquetados
-en dataset_tuning.py para una posible solución
-basada en PEFT.
-
-Tomando como referencia el umbral utilizado
-en esta unidad (200 ejemplos etiquetados y
-revisados), faltarían al menos 188 ejemplos
-adicionales para llegar a un dataset adecuado
-para entrenamiento.
-
-Si cada ejemplo requiriera aproximadamente
-5 minutos de preparación y revisión, esos
-188 ejemplos representarían cerca de 15,7 horas
-de trabajo de etiquetado.
-
-Por ese motivo, en el estado actual del proyecto,
-RAG sigue siendo la alternativa más eficiente:
-el corpus ya existe, puede actualizarse sin
-reentrenamiento y permite incorporar nuevo
-conocimiento con tiempos de iteración mucho
-menores que una estrategia de PEFT o fine-tuning.
+La evaluación usa cinco preguntas con IDs relevantes. Es una muestra pequeña diseñada para este proyecto; sus métricas describen esa muestra y no garantizan calidad para cualquier consulta.

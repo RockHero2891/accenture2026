@@ -1,65 +1,38 @@
+import json
+from pathlib import Path
+
 from dotenv import load_dotenv
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
-from langchain_chroma import Chroma
 
 
 load_dotenv()
 
 
-def indexar_corpus():
-    corpus = [
-        "El cliente Gemini utiliza reintentos con espera creciente cuando ocurre un TimeoutError.",
-        "Los costos de uso se calculan utilizando totalTokenCount y las tarifas vigentes por token.",
-        "Las pruebas unitarias utilizan mocks para evitar llamadas reales a la API durante la ejecución.",
-        "El agente selecciona herramientas utilizando las descripciones definidas en los docstrings.",
-        "La memoria conversacional permite mantener contexto entre interacciones del usuario."
-    ]
+RUTA_CORPUS = Path(__file__).resolve().parents[1] / "corpus" / "bototum.json"
+RUTA_VECTORSTORE = Path(__file__).resolve().parents[1] / "vectorstore"
 
-    metadatas = [
-        {"fuente": "cliente_gemini.md"},
-        {"fuente": "costos.md"},
-        {"fuente": "tests.md"},
-        {"fuente": "agente.md"},
-        {"fuente": "memoria.md"},
-    ]
 
-    ids = [
-        "doc0",
-        "doc1",
-        "doc2",
-        "doc3",
-        "doc4",
-    ]
+def cargar_corpus(ruta=RUTA_CORPUS):
+    """Carga el corpus propio desde JSON y valida campos requeridos."""
+    with open(ruta, encoding="utf-8") as archivo:
+        registros = json.load(archivo)
+    if not registros:
+        raise ValueError("El corpus está vacío.")
+    for registro in registros:
+        if not all(registro.get(campo) for campo in ("id", "fuente", "contenido")):
+            raise ValueError("Cada documento debe tener id, fuente y contenido.")
+    return registros
 
-    splitter = RecursiveCharacterTextSplitter(
-        chunk_size=200,
-        chunk_overlap=30,
-    )
 
-    chunks = splitter.create_documents(
-        corpus,
-        metadatas=metadatas,
-    )
+def indexar_corpus(corpus_path=RUTA_CORPUS, persist_directory=RUTA_VECTORSTORE):
+    """Conserva el nombre usado en el curso y delega en el indexador incremental."""
+    from servicio_rag import INDEX_PATH, cargar_indice
 
-    embeddings = GoogleGenerativeAIEmbeddings(
-        model="models/gemini-embedding-001"
-    )
-
-    vectorstore = Chroma.from_documents(
-        documents=chunks,
-        embedding=embeddings,
-        ids=ids,
-        collection_name="corpus_accenture",
-        persist_directory="vectorstore",
-    )
-
-    print(
-        f"Indexados {len(chunks)} chunks en vectorstore"
-    )
-
-    return vectorstore
+    if corpus_path != RUTA_CORPUS or Path(persist_directory) != RUTA_VECTORSTORE:
+        raise ValueError("El indexador Gate 2 usa corpus/bototum.json y vectorstore/real configurados.")
+    return cargar_indice(simulado=False)[0]
 
 
 if __name__ == "__main__":
-    indexar_corpus()
+    from servicio_rag import cargar_indice
+    indice, _, estado = cargar_indice(simulado=False)
+    print(f"{estado}: {len(indice.get()['ids'])} documentos en vectorstore/real")

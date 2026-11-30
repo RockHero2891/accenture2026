@@ -75,7 +75,8 @@ mis_riesgos = [
         "impacto": 4,
 
         "mitigacion":
-        "Filtro de patrones y contexto delimitado (Bloque 31)"
+        "Filtro sobre Document.page_content antes del prompt; una versión nueva del filtro requiere aprobación humana antes de activarse (Gate de versión de prompt, Bloque 32)",
+        "punto_supervision": "Aprobar o rechazar la activación de una versión revisada del prompt/filtro mediante LangGraph interrupt()"
     },
 
     {
@@ -86,7 +87,8 @@ mis_riesgos = [
         "impacto": 4,
 
         "mitigacion":
-        "Reindexacion periodica e ids explicitos (Bloque 25)"
+        "IDs estables, actualización incremental y revisión humana de fuentes antes de publicar cambios del corpus (Bloque 25)",
+        "punto_supervision": "Revisión humana de fuente y contenido antes de aprobar el cambio documental que acompaña una versión del prompt"
     },
 
     {
@@ -97,7 +99,8 @@ mis_riesgos = [
         "impacto": 5,
 
         "mitigacion":
-        "Registro de huellas y longitudes en lugar de contenido (Bloque 31)"
+        "Registro de huellas, longitudes y conteos; revisión humana del esquema de logs antes de activar una versión (Bloque 31)",
+        "punto_supervision": "Aprobación de la versión de prompt y configuración antes de despliegue, comprobando que el logger solo registra metadatos"
     },
 
     {
@@ -108,7 +111,8 @@ mis_riesgos = [
         "impacto": 3,
 
         "mitigacion":
-        "Registro de latencia y consumo (Bloque 28)"
+        "Registro de tokens, latencia y estimación de costo (Bloque 28)",
+        "punto_supervision": "Revisión humana de la configuración y de límites de uso antes de activar una nueva versión"
     },
 
     {
@@ -119,7 +123,8 @@ mis_riesgos = [
         "impacto": 3,
 
         "mitigacion":
-        "Versionado de prompts (Bloque 32)"
+        "Huella SHA-256 de la plantilla; la activación requiere aprobación humana (Bloque 32)",
+        "punto_supervision": "LangGraph interrumpe el flujo y espera decisión explícita para activar el prompt"
     }
 
 ]
@@ -157,6 +162,7 @@ for r in sorted(
     print(
         f"{r['categoria']:8} ({r['puntaje']:2}) - {r['riesgo']}"
     )
+    print(f"         Supervisión: {r['punto_supervision']}")
 
 print()
 

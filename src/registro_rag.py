@@ -113,7 +113,8 @@ def registrar_consulta(
         "timestamp": datetime.now(
             timezone.utc
         ).isoformat(),
-        "pregunta": pregunta,
+        # La consulta cruda nunca se persiste: solo conservamos métricas.
+        "pregunta_omitida_por_privacidad": True,
         "k": k,
         "tiempos_ms": {
             etapa: round(

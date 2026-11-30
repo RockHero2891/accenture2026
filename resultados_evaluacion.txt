@@ -1,10 +1,11 @@
-Fecha: 2026-11-18
-Configuracion: k=3, chunk_size=200, chunk_overlap=30
+Fecha: 2026-11-30
+Corpus: corpus/bototum.json
+Configuración: k=1
+Nota: métricas sobre cinco consultas diseñadas; muestra pequeña.
 
-0.33  1.00  ¿Qué ocurre cuando hay un TimeoutError?
-0.33  1.00  ¿Cómo se calculan los costos?
-0.33  1.00  ¿Para qué sirven los mocks?
-0.33  1.00  ¿Cómo selecciona herramientas el agente?
-0.33  1.00  ¿Qué hace la memoria conversacional?
-
-promedio -> precision: 0.333  recall: 1.000
+P@1=1.00 R@1=1.00 recuperados=['ep_el_bosque'] pregunta=¿Qué canciones forman parte de El Bosque?
+P@1=1.00 R@1=1.00 recuperados=['cancion_pehuen'] pregunta=¿Qué especie inspira Pehuén?
+P@1=1.00 R@1=1.00 recuperados=['bototum_banda'] pregunta=¿Quiénes integran Bototum?
+P@1=1.00 R@1=1.00 recuperados=['prensa_supersonic'] pregunta=¿Qué publicó Supersonic Press sobre el EP?
+P@1=1.00 R@1=1.00 recuperados=['cancion_lenga'] pregunta=¿Qué especie inspira la canción Lenga?
+Promedio -> precision@1: 1.000; recall@1: 1.000

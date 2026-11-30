@@ -1,328 +1,160 @@
-# Accenture2026 – Gate 2: Integración y Orquestación
+# Servicio RAG informativo de Bototum — Gate 2
 
-Proyecto desarrollado durante el Módulo 2 de la Especialización en Inteligencia Artificial.
+Este proyecto responde preguntas sobre Bototum y el EP conceptual *El Bosque*. Recupera información de un corpus propio, filtra documentos sospechosos, genera una respuesta con Gemini y devuelve las fuentes, la traza, los tokens, la latencia y una estimación de costo. Si el corpus confiable no alcanza, se abstiene.
 
-Este repositorio implementa un flujo RAG (Retrieval-Augmented Generation) completo utilizando Gemini, embeddings, Chroma y recuperación semántica, incorporando además evaluación, observabilidad, seguridad, gobernanza y una decisión fundamentada de personalización.
+El servicio es modular y se ejecuta en consola. No expone una API web ni se integra con BototumWeb: esos contenidos se estudian en el Módulo 3.
 
----
+## Inicio limpio
 
-# Funcionalidades implementadas
+Requisitos: Python 3.10 o superior, Git y una API key de Gemini para la corrida real.
 
-## RAG
-
-- Chunking mediante RecursiveCharacterTextSplitter.
-- Embeddings con Gemini (`gemini-embedding-001`).
-- Persistencia local con Chroma.
-- Recuperación semántica.
-- Construcción dinámica de prompts.
-- Soporte para citación de fuentes.
-
-## Evaluación
-
-- Medición de precisión.
-- Medición de recall.
-- Registro de resultados de evaluación.
-- Conjunto de preguntas de validación.
-
-## Observabilidad
-
-- Logging estructurado en JSON.
-- Trace ID por consulta.
-- Registro de consumo de tokens.
-- Registro de latencia.
-
-## Seguridad
-
-- Filtro básico de prompt injection.
-- Delimitación explícita de contexto.
-- Separación de instrucciones y contexto recuperado.
-
-## Gobernanza
-
-- Versionado de prompts.
-- Supervisión humana mediante LangGraph.
-- Matriz de riesgos.
-- Decisión documentada de personalización.
-
----
-
-# Requisitos
-
-- Python 3.10 o superior
-- Git
-- API Key de Gemini
-
----
-
-# Clonar el repositorio
-
-```bash
+```powershell
 git clone https://github.com/RockHero2891/accenture2026.git
 cd accenture2026
-```
-
----
-
-# Crear entorno virtual
-
-## Windows
-
-```bash
 python -m venv venv
-.\venv\Scripts\activate
 ```
 
-## Linux / macOS
+Si ya tienes un entorno virtual llamado `venv`, puedes activarlo directamente. Si aún no existe, créalo como arriba. Actívalo en Windows:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+En macOS/Linux, crea y activa el entorno así:
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
----
-
-# Instalar dependencias
+Instala dependencias y crea `.env` a partir del ejemplo:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
----
+Copia `.env.example` como `.env`; agrega tu `GEMINI_API_KEY`. La clave no debe compartirse ni subirse a Git. Los precios configurables del ejemplo sirven para estimar costo; confirma las tarifas actuales de tu cuenta antes de reportarlo.
 
-# Configurar variables de entorno
+## Indexar y ejecutar la consulta real
 
-Crear un archivo `.env` en la raíz:
+Desde la raíz del repositorio, con el entorno activo:
 
-```env
-GEMINI_API_KEY=TU_API_KEY
+```bash
+python -m src.indexar_corpus
+python servicio_rag.py
 ```
 
----
+El indexador crea `vectorstore/real/` la primera vez. En ejecuciones siguientes compara IDs y contenido, incorpora documentos nuevos, actualiza los modificados y quita IDs que ya no están en el corpus. Ejecutar otra vez no duplica los registros. El servicio también verifica y actualiza el índice al abrirlo.
 
-# Estructura principal
+Al iniciar `servicio_rag.py`, escribe una pregunta y presiona Enter. Usa `/ejemplos` para sugerencias y `/salir` para terminar. También se puede hacer una consulta de una sola ejecución:
+
+```bash
+python servicio_rag.py --pregunta "¿Qué especie inspira la canción Pehuén?"
+```
+
+La primera indexación y cada consulta real requieren conexión con los servicios Gemini. El índice persistido es local y no se sube al repositorio.
+
+## Preguntas sugeridas para la evaluación
+
+- ¿Qué canciones forman parte del EP *El Bosque*?
+- ¿Qué especie inspira la canción “Pehuén”?
+- ¿Quiénes integran Bototum?
+- ¿Qué publicó Supersonic Press sobre el EP?
+- ¿En qué año se formó Bototum? (debe abstenerse si no encuentra respaldo)
+
+La salida presenta eventos JSON con el mismo `trace_id`, seguidos del resultado del servicio:
+
+```json
+{
+  "trace_id": "trace-...",
+  "respuesta": "...\nFuentes: [1] Sitio oficial de Bototum...",
+  "fuentes": ["Sitio oficial de Bototum..."],
+  "citas": [{"indice": 1, "fuente": "Sitio oficial de Bototum..."}],
+  "abstencion": false,
+  "version_prompt": "huella_sha256",
+  "modelo": "gemini-3.6-flash",
+  "simulado": false,
+  "tokens": {"entrada": 0, "salida": 0, "total": 0},
+  "latencia_ms": 0.0,
+  "costo_usd_estimado": 0.0
+}
+```
+
+Los valores numéricos son ilustrativos. El costo combina tokens informados por Gemini con una estimación sencilla del costo del embedding de la pregunta; esa aproximación se identifica explícitamente en la salida. Las tarifas de referencia están en la [página oficial de precios de Gemini](https://ai.google.dev/gemini-api/docs/pricing).
+
+## Modo simulado y supervisión humana
+
+Para recorrer el pipeline sin llamadas de API ni consumo:
+
+```bash
+python servicio_rag.py --simulado --pregunta "¿Qué canciones forman parte de El Bosque?"
+```
+
+El índice simulado se guarda separado en `vectorstore/simulado/` para no mezclar dimensiones o embeddings con el índice real. Su recuperación léxica solo ejercita el flujo: para evaluar calidad de recuperación usa el índice real con Gemini.
+
+Para demostrar el punto de supervisión del Bloque 32:
+
+```bash
+python servicio_rag.py --supervision
+```
+
+LangGraph pausa la ejecución, muestra la huella de la versión propuesta y espera una decisión humana. Después continúa con esa misma instancia y `thread_id`, registrando aprobación o rechazo.
+
+## Evaluación de recuperación y criterios Gate 2
+
+Las consultas evaluativas tienen IDs relevantes propios del corpus Bototum. Tras indexar con Gemini:
+
+```bash
+python -m src.evaluacion_recuperacion
+```
+
+Guarda precisión@k y recall@k por caso y promedio en `resultados_evaluacion.txt`. Es una muestra breve diseñada para el prototipo, no una garantía general.
+
+Ejecuta el autochequeo de los criterios no compensables:
+
+```bash
+python -m pytest test_gate2.py -v
+```
+
+Las pruebas usan Chroma temporal y componentes simulados: comprueban el flujo, citación, logs sin consulta cruda y pausa/reanudación de supervisión, sin consumir la API.
+
+En la salida del modo real, revisa los campos `tokens`, `latencia_ms`, `tiempos_etapa` y `costo_usd_estimado`. Guarda una ejecución real con fecha en `evidencia_gate2.md` antes de entregar; una salida simulada no reemplaza esa evidencia salvo que el servicio real no se pueda llamar, y en tal caso hay que identificarla como simulada.
+
+## Corpus y fuentes
+
+`corpus/bototum.json` contiene nueve registros breves: perfil de banda, EP, seis fichas de canciones y una síntesis atribuida a Supersonic Press. La cobertura periodística se resume y se identifica como fuente externa; no se copia la nota íntegra ni se incluyen letras.
+
+Los documentos oficiales se basan en el contenido del sitio de Bototum; la nota externa corresponde a [Supersonic Press](https://supersonicpress.cl/nota?id=bototum-rock-progresivo-y-folclor-chileno-en-un-viaje-por-el-bosque-nativo). Si se modifica el corpus, conserva IDs estables y fuentes explícitas, y vuelve a indexar.
+
+## Estructura principal
 
 ```text
-src/
-├── indexar_corpus.py
-├── recuperacion.py
-├── evaluacion_recuperacion.py
-├── registro_rag.py
-├── agente_con_herramientas.py
-
-docs/
-├── decision-arquitectura.md
-├── limites_autonomia_agente.md
-├── limites_metrica.md
-
-vectorstore/
-
-dataset_tuning.py
-decision.py
-decision_personalizacion.md
-logging_rag.py
-grafo_supervision.py
-matriz_riesgos.py
-registro_prompts.py
+servicio_rag.py              Servicio ejecutable de Gate 2
+main.py                      Alias de entrada opcional
+corpus/bototum.json           Documentos fuente con IDs estables
+src/indexar_corpus.py         Carga/validación e indexación incremental
+src/recuperacion.py           Prompt RAG y recuperación semántica
+src/evaluacion_recuperacion.py Métricas propias del corpus Bototum
+test_gate2.py                 Cuatro no compensables
+grafo_supervision.py          Ejercicio de LangGraph del curso
+logging_rag.py                Ejercicio del filtro/logging integrado
+matriz_riesgos.py             Riesgos y controles
+registro_prompts.py           Laboratorio de versionado
 ```
 
----
+Los otros archivos del repositorio conservan ejercicios de los bloques previos. El dataset de tuning corresponde a un laboratorio del curso y no se usa para el caso Bototum.
 
-# Flujo recomendado
+## Decisiones y límites
 
-## 1. Indexar el corpus
+- Se usa RAG porque el conocimiento es pequeño, factual, actualizable y debe citarse; la matriz del caso está en `decision_personalizacion.md`.
+- Se recupera un documento por consulta (`top-k=1`): el corpus es breve y sus registros son fichas atómicas; la ficha del EP consolida su lista completa. La configuración prioriza precisión y fue contrastada con las cinco preguntas evaluativas.
+- La versión del prompt se identifica con SHA-256 abreviado y aparece en cada traza.
+- Cada huella del prompt se registra una vez en `prompts/registro_versiones.json` durante las consultas; también puedes crear el registro con `python registro_prompts.py`.
+- Los logs guardan longitudes, conteos, versión, tiempo y tokens; nunca guardan pregunta ni contenido documental completos.
+- El filtro básico detecta patrones conocidos de prompt injection; no constituye una defensa universal.
+- La supervisión implementada controla la activación de una versión de prompt. El prototipo no ejecuta acciones externas ni administra la web de Bototum.
+- El precio informado es estimado y puede variar según modalidad, plan, región y cambios del proveedor.
 
-Genera embeddings y persiste el índice en Chroma.
+## Autor
 
-```bash
-python src/indexar_corpus.py
-```
-
-Resultado esperado:
-
-```text
-Indexados 5 chunks en vectorstore
-```
-
----
-
-## 2. Recuperación semántica
-
-Construye el contexto recuperado y prepara el prompt dinámico.
-
-```bash
-python src/recuperacion.py
-```
-
-Resultado esperado:
-
-```text
-===== PROMPT =====
-...
-===== CITAS =====
-...
-```
-
----
-
-## 3. Evaluar recuperación
-
-Calcula precisión y recall.
-
-```bash
-python src/evaluacion_recuperacion.py
-```
-
-Genera:
-
-```text
-resultados_evaluacion.txt
-```
-
----
-
-## 4. Registrar coste y latencia
-
-Ejecuta consultas instrumentadas.
-
-```bash
-python src/registro_rag.py
-```
-
-Genera:
-
-```text
-registros_latencia_costo.jsonl
-```
-
----
-
-## 5. Logging y trazabilidad
-
-```bash
-python logging_rag.py
-```
-
-Incluye:
-
-- Trace ID
-- Logging JSON
-- Registro de consumo
-- Mitigación de prompt injection
-
----
-
-## 6. Versionado de prompts
-
-```bash
-python registro_prompts.py
-```
-
-Muestra:
-
-- Versiones registradas
-- Huellas SHA256 abreviadas
-- Diff entre versiones
-
----
-
-## 7. Supervisión humana
-
-```bash
-python grafo_supervision.py
-```
-
-Valida:
-
-- Interrupt()
-- Command(resume=True)
-- Command(resume=False)
-
----
-
-## 8. Matriz de riesgos
-
-```bash
-python matriz_riesgos.py
-```
-
-Calcula:
-
-- Probabilidad
-- Impacto
-- Categoría
-- Riesgos al límite
-
----
-
-## 9. Personalización
-
-```bash
-python dataset_tuning.py
-```
-
-Valida dataset para PEFT.
-
-```bash
-python decision.py
-```
-
-Genera:
-
-```text
-decision_personalizacion.md
-```
-
----
-
-# Artefactos generados
-
-## Evaluación
-
-```text
-resultados_evaluacion.txt
-```
-
-## Latencia y coste
-
-```text
-registros_latencia_costo.jsonl
-```
-
-## Decisión de personalización
-
-```text
-decision_personalizacion.md
-```
-
----
-
-# Exclusiones de Git
-
-El proyecto ignora:
-
-```text
-.venv/
-.env
-vectorstore/
-```
-
----
-
-# Estado del Gate 2
-
-Implementadas las dimensiones evaluadas:
-
-- Pipeline RAG funcional
-- Recuperación y citación
-- Coste y latencia
-- Personalización fundamentada
-- Observabilidad
-- Seguridad y gobernanza
-
----
-
-# Autor
-
-Gabriel Muñoz
-
-Especialización en Inteligencia Artificial – Accenture 2026
+Gabriel Muñoz — Especialización en Inteligencia Artificial, Accenture 2026.

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "bototum_banda",
+    "fuente": "Sitio oficial de Bototum: https://bototum.cl/",
+    "contenido": "Bototum es un power dúo chileno integrado por Luma y Litre. Su propuesta combina rock progresivo con raíces folclóricas chilenas. El sitio oficial presenta la música y el universo visual de la banda."
+  },
+  {
+    "id": "ep_el_bosque",
+    "fuente": "Sitio oficial de Bototum: https://bototum.cl/",
+    "contenido": "El Bosque es el primer EP conceptual de Bototum. Su orden de canciones y especies asociadas es: Boldo, Peumus boldus; Pehuén, Araucaria araucana; Alerce, Fitzroya cupressoides; Arrayán, Luma apiculata; Coihue, Nothofagus dombeyi; y Lenga, Nothofagus pumilio. El recorrido reúne seis canciones inspiradas en árboles nativos de Chile y dura 23 minutos y 35 segundos en total."
+  },
+  {
+    "id": "cancion_boldo",
+    "fuente": "Sitio oficial de Bototum: https://bototum.cl/ — ficha de Boldo",
+    "contenido": "La primera canción del EP El Bosque se titula Boldo. Su nombre botánico es Peumus boldus y dura 3 minutos y 10 segundos. La ficha artística dice: Raíz, pulso y memoria abren el sendero."
+  },
+  {
+    "id": "cancion_pehuen",
+    "fuente": "Sitio oficial de Bototum: https://bototum.cl/ — ficha de Pehuén",
+    "contenido": "La segunda canción del EP El Bosque se titula Pehuén. Está asociada a la especie Araucaria araucana y dura 5 minutos y 53 segundos. La ficha artística menciona altura, tensión y permanencia sobre la cordillera."
+  },
+  {
+    "id": "cancion_alerce",
+    "fuente": "Sitio oficial de Bototum: https://bototum.cl/ — ficha de Alerce",
+    "contenido": "La tercera canción del EP El Bosque se titula Alerce. Está asociada a Fitzroya cupressoides y dura 4 minutos y 29 segundos."
+  },
+  {
+    "id": "cancion_arrayan",
+    "fuente": "Sitio oficial de Bototum: https://bototum.cl/ — ficha de Arrayán",
+    "contenido": "La cuarta canción del EP El Bosque se titula Arrayán. Está asociada a Luma apiculata y dura 3 minutos y 42 segundos."
+  },
+  {
+    "id": "cancion_coihue",
+    "fuente": "Sitio oficial de Bototum: https://bototum.cl/ — ficha de Coihue",
+    "contenido": "La quinta canción del EP El Bosque se titula Coihue. Está asociada a Nothofagus dombeyi y dura 3 minutos y 27 segundos."
+  },
+  {
+    "id": "cancion_lenga",
+    "fuente": "Sitio oficial de Bototum: https://bototum.cl/ — ficha de Lenga",
+    "contenido": "La sexta canción del EP El Bosque se titula Lenga. Está asociada a Nothofagus pumilio y dura 2 minutos y 54 segundos."
+  },
+  {
+    "id": "prensa_supersonic",
+    "fuente": "Supersonic Press, nota sobre Bototum, publicada el 27-11-2026: https://supersonicpress.cl/nota?id=bototum-rock-progresivo-y-folclor-chileno-en-un-viaje-por-el-bosque-nativo",
+    "contenido": "Supersonic Press presentó a Bototum como un power dúo que lanzó El Bosque, un EP conceptual de seis canciones que combina rock progresivo y folclor chileno, con inspiración en la naturaleza y árboles nativos. Esta es una síntesis atribuida de la cobertura periodística, no una declaración oficial de la banda."
+  }
+]

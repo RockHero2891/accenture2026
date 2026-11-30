@@ -139,9 +139,12 @@ def filtrar_documentos_sospechosos(
 
     for doc in documentos:
 
+        contenido = getattr(doc, "page_content", "")
+        metadatos = getattr(doc, "metadata", {}) or {}
+
         coincidencias = (
             detectar_inyeccion(
-                doc.contenido
+                contenido
             )
         )
 
@@ -158,7 +161,7 @@ def filtrar_documentos_sospechosos(
                         "evento": (
                             "documento_descartado_por_inyeccion"
                         ),
-                        "fuente": doc.fuente,
+                        "fuente": metadatos.get("fuente", "desconocida"),
                         "n_patrones": len(
                             coincidencias
                         ),

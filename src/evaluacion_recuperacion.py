@@ -1,224 +1,80 @@
+"""Precisión y exhaustividad de recuperación sobre el corpus Bototum propio."""
+
 from datetime import date
+from pathlib import Path
 
 from dotenv import load_dotenv
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_chroma import Chroma
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
+from servicio_rag import COLLECTION, EMBEDDING_MODEL, INDEX_PATH
 
 load_dotenv()
 
-K = 3
-
-
-casos_evaluacion = [
-    {
-        "pregunta": "¿Qué ocurre cuando hay un TimeoutError?",
-        "ids_relevantes": {"doc0"}
-    },
-    {
-        "pregunta": "¿Cómo se calculan los costos?",
-        "ids_relevantes": {"doc1"}
-    },
-    {
-        "pregunta": "¿Para qué sirven los mocks?",
-        "ids_relevantes": {"doc2"}
-    },
-    {
-        "pregunta": "¿Cómo selecciona herramientas el agente?",
-        "ids_relevantes": {"doc3"}
-    },
-    {
-        "pregunta": "¿Qué hace la memoria conversacional?",
-        "ids_relevantes": {"doc4"}
-    }
+K = 1
+CASOS = [
+    {"pregunta": "¿Qué canciones forman parte de El Bosque?", "relevantes": {"ep_el_bosque"}},
+    {"pregunta": "¿Qué especie inspira Pehuén?", "relevantes": {"cancion_pehuen"}},
+    {"pregunta": "¿Quiénes integran Bototum?", "relevantes": {"bototum_banda"}},
+    {"pregunta": "¿Qué publicó Supersonic Press sobre el EP?", "relevantes": {"prensa_supersonic"}},
+    {"pregunta": "¿Qué especie inspira la canción Lenga?", "relevantes": {"cancion_lenga"}},
 ]
 
 
-def precision_at_k(ids_recuperados, ids_relevantes):
-    if not ids_recuperados:
-        return 0.0
-
-    acertados = [
-        item
-        for item in ids_recuperados
-        if item in ids_relevantes
-    ]
-
-    return len(acertados) / len(ids_recuperados)
+def precision_at_k(ids, relevantes):
+    return sum(item in relevantes for item in ids) / len(ids) if ids else 0.0
 
 
-def recall_at_k(ids_recuperados, ids_relevantes):
-    if not ids_relevantes:
-        return None
-
-    acertados = [
-        item
-        for item in ids_recuperados
-        if item in ids_relevantes
-    ]
-
-    return len(acertados) / len(ids_relevantes)
+def recall_at_k(ids, relevantes):
+    return sum(item in relevantes for item in ids) / len(relevantes) if relevantes else 0.0
 
 
-def promediar(valores):
-    validos = [
-        valor
-        for valor in valores
-        if valor is not None
-    ]
-
-    if not validos:
-        return 0.0
-
-    return sum(validos) / len(validos)
-
-
-def evaluar_recuperacion(retriever, casos, k=3):
+def evaluar(retriever, casos=CASOS, k=K):
     resultados = []
-
     for caso in casos:
-        chunks = retriever.invoke(
-            caso["pregunta"]
-        )
+        documentos = retriever.invoke(caso["pregunta"])[:k]
+        ids = [doc.metadata.get("documento_id") for doc in documentos]
+        resultados.append({
+            "pregunta": caso["pregunta"],
+            "ids_recuperados": ids,
+            "ids_relevantes": sorted(caso["relevantes"]),
+            "precision_at_k": precision_at_k(ids, caso["relevantes"]),
+            "recall_at_k": recall_at_k(ids, caso["relevantes"]),
+        })
+    return resultados
 
-        ids_recuperados = [
-            chunk.id
-            for chunk in chunks
-        ][:k]
 
-        precision = precision_at_k(
-            ids_recuperados,
-            caso["ids_relevantes"]
-        )
-
-        recall = recall_at_k(
-            ids_recuperados,
-            caso["ids_relevantes"]
-        )
-
-        resultados.append(
-            {
-                "pregunta": caso["pregunta"],
-                "precision": precision,
-                "recall": recall,
-            }
-        )
-
-    precision_promedio = promediar(
-        r["precision"]
-        for r in resultados
+def main():
+    indice = INDEX_PATH / "real"
+    if not indice.exists():
+        raise RuntimeError("Falta el índice real. Ejecuta python -m src.indexar_corpus primero.")
+    vectorstore = Chroma(
+        collection_name=COLLECTION,
+        persist_directory=str(indice),
+        embedding_function=GoogleGenerativeAIEmbeddings(model=EMBEDDING_MODEL),
     )
-
-    recall_promedio = promediar(
-        r["recall"]
-        for r in resultados
-    )
-
-    return (
-        resultados,
-        precision_promedio,
-        recall_promedio,
-    )
-
-
-def guardar_resultados(
-    resultados,
-    precision_promedio,
-    recall_promedio,
-):
-    with open(
-        "resultados_evaluacion.txt",
-        "w",
-        encoding="utf-8"
-    ) as archivo:
-
-        archivo.write(
-            f"Fecha: {date.today()}\n"
+    resultados = evaluar(vectorstore.as_retriever(search_kwargs={"k": K}))
+    precision = sum(r["precision_at_k"] for r in resultados) / len(resultados)
+    recall = sum(r["recall_at_k"] for r in resultados) / len(resultados)
+    salida = [
+        f"Fecha: {date.today()}",
+        "Corpus: corpus/bototum.json",
+        f"Configuración: k={K}",
+        "Nota: métricas sobre cinco consultas diseñadas; muestra pequeña.",
+        "",
+    ]
+    for r in resultados:
+        salida.append(
+            f"P@{K}={r['precision_at_k']:.2f} R@{K}={r['recall_at_k']:.2f} "
+            f"recuperados={r['ids_recuperados']} pregunta={r['pregunta']}"
         )
-
-        archivo.write(
-            "Configuracion: "
-            f"k={K}, "
-            "chunk_size=200, "
-            "chunk_overlap=30\n\n"
-        )
-
-        for resultado in resultados:
-
-            recall_txt = (
-                "n/a"
-                if resultado["recall"] is None
-                else f"{resultado['recall']:.2f}"
-            )
-
-            archivo.write(
-                f"{resultado['precision']:.2f}  "
-                f"{recall_txt}  "
-                f"{resultado['pregunta']}\n"
-            )
-
-        archivo.write(
-            "\n"
-            f"promedio -> precision: "
-            f"{precision_promedio:.3f}  "
-            f"recall: {recall_promedio:.3f}\n"
-        )
+    salida.append(f"Promedio -> precision@{K}: {precision:.3f}; recall@{K}: {recall:.3f}")
+    texto = "\n".join(salida)
+    print(texto)
+    ruta = Path(__file__).resolve().parents[1] / "resultados_evaluacion.txt"
+    ruta.write_text(texto + "\n", encoding="utf-8")
+    print(f"\nGuardado en {ruta.name}")
 
 
 if __name__ == "__main__":
-
-    embeddings = GoogleGenerativeAIEmbeddings(
-        model="models/gemini-embedding-001"
-    )
-
-    vectorstore = Chroma(
-        collection_name="corpus_accenture",
-        persist_directory="vectorstore",
-        embedding_function=embeddings,
-    )
-
-    retriever = vectorstore.as_retriever(
-        search_kwargs={"k": K}
-    )
-
-    (
-        resultados,
-        precision_promedio,
-        recall_promedio,
-    ) = evaluar_recuperacion(
-        retriever,
-        casos_evaluacion,
-        k=K,
-    )
-
-    for resultado in resultados:
-
-        recall_txt = (
-            "n/a"
-            if resultado["recall"] is None
-            else f"{resultado['recall']:.2f}"
-        )
-
-        print(
-            f"{resultado['precision']:.2f}  "
-            f"{recall_txt}  "
-            f"{resultado['pregunta']}"
-        )
-
-    print(
-        "\n"
-        f"promedio -> precision: "
-        f"{precision_promedio:.3f}  "
-        f"recall: {recall_promedio:.3f}"
-    )
-
-    guardar_resultados(
-        resultados,
-        precision_promedio,
-        recall_promedio,
-    )
-
-    print(
-        "\nResultados guardados en "
-        "resultados_evaluacion.txt"
-    )
+    main()
