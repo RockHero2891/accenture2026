@@ -3,7 +3,8 @@
 from fastapi import FastAPI
 
 from servicio import logica
-from servicio.esquemas import Consulta, Respuesta
+from servicio.errores import registrar
+from servicio.esquemas import Consulta, ErrorRespuesta, Respuesta
 
 app = FastAPI(
     title="Asistente informativo de Bototum",
@@ -13,9 +14,24 @@ app = FastAPI(
         "recuperada de fuentes del proyecto."
     ),
 )
+registrar(app)
+
+ERRORES_CONSULTA = {
+    405: {"model": ErrorRespuesta, "description": "Método HTTP no permitido."},
+    422: {"model": ErrorRespuesta, "description": "La entrada no cumple las reglas."},
+    500: {"model": ErrorRespuesta, "description": "Error interno sin detalles sensibles."},
+}
+ERRORES_SALUD = {
+    405: {"model": ErrorRespuesta, "description": "Método HTTP no permitido."},
+}
 
 
-@app.get("/salud", tags=["sistema"], summary="Comprobar el servicio")
+@app.get(
+    "/salud",
+    tags=["sistema"],
+    summary="Comprobar el servicio",
+    responses=ERRORES_SALUD,
+)
 def salud():
     """Indica que la API está disponible."""
     return {"estado": "ok"}
@@ -26,6 +42,7 @@ def salud():
     response_model=Respuesta,
     tags=["consultas"],
     summary="Consultar información de Bototum",
+    responses=ERRORES_CONSULTA,
 )
 def consultar(consulta: Consulta):
     """Devuelve una respuesta y las fuentes recuperadas."""

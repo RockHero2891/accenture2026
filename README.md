@@ -89,6 +89,32 @@ python verificar_servicio.py
 
 El verificador usa respuestas controladas para comprobar el contrato HTTP sin hacer llamadas pagadas al modelo. No reemplaza la prueba de una consulta real.
 
+### Validación y pruebas (Bloque 36)
+
+La API recorta espacios y acepta preguntas entre 3 y 500 caracteres. Los errores de entrada, HTTP e internos usan un JSON común (`codigo`, `mensaje` y, si corresponde, `campos`); los errores 500 no devuelven el detalle de la excepción. Las respuestas posibles están descritas en `/docs`.
+
+La tabla adaptada al proyecto contiene casos válidos e inválidos. Para ejecutar las pruebas dentro de la aplicación:
+
+```powershell
+python -m pytest -q
+```
+
+Para ejecutar la misma tabla por HTTP real sin consumir Gemini, activa el modo simulado en la terminal del servidor y levántalo:
+
+```powershell
+$env:BOTOTUM_MODO_SIMULADO = "1"
+python -m uvicorn servicio.main:app --reload
+```
+
+En otra terminal, desde la raíz del repositorio:
+
+```powershell
+python cliente_externo.py
+python registrar_pruebas.py
+```
+
+El último comando genera `docs/registro_pruebas.md`; el registro debe mostrar todos los casos como `PASA`. El modo simulado es solo para pruebas reproducibles. Para usar Gemini, cambia `BOTOTUM_MODO_SIMULADO` a `0` y configura una clave válida en `.env`.
+
 La salida presenta eventos JSON con el mismo `trace_id`, seguidos del resultado del servicio:
 
 ```json
@@ -159,6 +185,10 @@ Los documentos oficiales se basan en el contenido del sitio de Bototum; la nota 
 servicio_rag.py              Servicio ejecutable de Gate 2
 main.py                      Alias de entrada opcional
 servicio/                    Modelos, lógica adaptadora y API FastAPI
+casos.py                     Tabla reutilizable de casos HTTP válidos e inválidos
+tests/test_api.py            Suite pytest de casos y errores
+cliente_externo.py           Ejecución de la tabla contra Uvicorn por HTTP real
+registrar_pruebas.py         Genera docs/registro_pruebas.md
 verificar_servicio.py        Comprobación de documentación y criterios de la API
 corpus/bototum.json           Documentos fuente con IDs estables
 src/indexar_corpus.py         Carga/validación e indexación incremental
