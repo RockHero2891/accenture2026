@@ -1,0 +1,13 @@
+.env
+.git
+.venv
+.venv-viejo
+venv
+__pycache__
+*.pyc
+.pytest_cache
+tests
+docs
+vectorstore
+*.log
+*.sqlite3
