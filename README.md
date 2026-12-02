@@ -214,6 +214,77 @@ Los otros archivos del repositorio conservan ejercicios de los bloques previos. 
 - La supervisión implementada controla la activación de una versión de prompt. El prototipo no ejecuta acciones externas ni administra la web de Bototum.
 - El precio informado es estimado y puede variar según modalidad, plan, región y cambios del proveedor.
 
+## Requisitos
+
+Para ejecutar la entrega del Bloque 38 necesitas Git, Docker Desktop con Docker Compose y conexión a Internet durante la primera construcción de las imágenes. El modo simulado se inicia sin cuenta Gemini y no genera consumo. Para respuestas reales configura una API key propia de Google AI Studio.
+
+## Configuración
+
+Copia `.env.example` a `.env` en la raíz del proyecto. El archivo `.env` es local y está excluido de Git.
+
+| Variable | Uso |
+|---|---|
+| `GEMINI_API_KEY` | Clave privada necesaria para ejecutar el RAG real. Déjala vacía para el modo simulado. |
+| `ENTORNO` | Nombre informativo del entorno que se muestra en la salud de la API. |
+| `GEMINI_MODEL` | Modelo generativo configurado para respuestas reales. |
+| `GEMINI_EMBEDDING_MODEL` | Modelo de embeddings para indexar y recuperar en el RAG real. |
+| `GEMINI_INPUT_USD_PER_MILLION` | Precio de referencia usado en la estimación de tokens de entrada. |
+| `GEMINI_OUTPUT_USD_PER_MILLION` | Precio de referencia para tokens de salida. |
+| `GEMINI_EMBEDDING_USD_PER_MILLION` | Precio de referencia para embeddings. |
+| `BOTOTUM_MODO_SIMULADO` | `1` ejecuta una demostración reproducible sin Gemini; `0` permite usar la clave y los modelos reales. |
+
+El `.env.example` deja `BOTOTUM_MODO_SIMULADO=1` para que una instalación limpia funcione sin secretos.
+
+## Cómo arrancar
+
+Desde la raíz del repositorio, crea `.env` copiando `.env.example` y levanta la aplicación:
+
+```powershell
+Copy-Item .env.example .env
+docker compose up -d --build --wait
+```
+
+La API se publica en `http://localhost:8000` y su documentación en `http://localhost:8000/docs`. La interfaz web queda en `http://localhost:8080`. En el modo simulado, el campo de pregunta ya contiene un ejemplo listo para enviar.
+
+## Cómo comprobar que funciona
+
+Abre `http://localhost:8080`, pregunta qué canciones forman parte del EP *El Bosque* y confirma que la respuesta muestre sus fuentes. La API también se puede revisar en `http://localhost:8000/salud` y consultar desde `http://localhost:8000/docs`.
+
+Para ejecutar las verificaciones reproducibles desde Python 3.14 con el entorno virtual activo:
+
+```powershell
+python verificar_dockerfile.py
+python verificar_dockerfile.py interfaz/Dockerfile
+python verificar_imagen.py bototum-rag/api:0.3
+python verificar_stack.py
+python buscar_secretos.py bototum-rag/api:0.3
+python verificar_entrega.py
+```
+
+`verificar_stack.py` usa el modo simulado y detiene el stack al terminar. `verificar_imagen.py` borra su contenedor temporal al finalizar.
+
+## Cómo detener
+
+Detén ambos servicios desde la raíz:
+
+```powershell
+docker compose down
+```
+
+Los volúmenes locales conservan el índice RAG y el registro de versiones de prompt entre reinicios. Para borrarlos también, ejecuta `docker compose down --volumes`.
+
+## Problemas frecuentes
+
+- **Docker no está iniciado:** abre Docker Desktop y comprueba `docker info` antes del comando Compose.
+- **El puerto 8000 o 8080 ya está ocupado:** detén la aplicación que lo utiliza y vuelve a ejecutar `docker compose up -d --build --wait`.
+- **La interfaz indica que la API no está disponible:** revisa `docker compose ps` y los registros con `docker compose logs api interfaz`.
+- **Gemini indica configuración incompleta:** confirma que `.env` contiene una clave válida y `BOTOTUM_MODO_SIMULADO=0`; no compartas la clave en capturas ni en Git.
+- **La primera construcción tarda:** Docker descarga la imagen de Python e instala las dependencias; las siguientes compilaciones reutilizan la caché.
+
+### Estructura del despliegue controlado
+
+`compose.yaml` arranca `api` e `interfaz` como contenedores separados. La interfaz espera a que la API supere su comprobación de salud y se comunica con ella por la red privada de Compose. Cada imagen usa una etiqueta fija, ejecuta como usuario sin privilegios y tiene un `HEALTHCHECK`.
+
 ## Autor
 
 Gabriel Muñoz — Especialización en Inteligencia Artificial, Accenture 2026.

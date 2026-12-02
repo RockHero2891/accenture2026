@@ -2,6 +2,7 @@
 
 from fastapi import FastAPI
 
+from servicio import config
 from servicio import logica
 from servicio.errores import registrar
 from servicio.esquemas import Consulta, ErrorRespuesta, Respuesta
@@ -34,7 +35,11 @@ ERRORES_SALUD = {
 )
 def salud():
     """Indica que la API está disponible."""
-    return {"estado": "ok"}
+    return {
+        "estado": "ok",
+        "entorno": config.entorno(),
+        "modelo": "configurado" if config.modelo_configurado() else "sin clave",
+    }
 
 
 @app.post(

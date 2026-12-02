@@ -12,6 +12,7 @@ import uuid
 from pathlib import Path
 
 from dotenv import load_dotenv
+from servicio.config import clave_modelo
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_core.embeddings import DeterministicFakeEmbedding
@@ -72,12 +73,10 @@ def filtrar_documentos_sospechosos(documentos):
 
 def cargar_indice(simulado=False):
     """Abre el índice persistido e incorpora solo IDs nuevos o modificados."""
-    if not simulado and not os.getenv("GEMINI_API_KEY"):
-        raise RuntimeError("Falta GEMINI_API_KEY. Define la clave en .env para indexar con Gemini.")
     embeddings = (
         DeterministicFakeEmbedding(size=768)
         if simulado
-        else GoogleGenerativeAIEmbeddings(model=EMBEDDING_MODEL)
+        else GoogleGenerativeAIEmbeddings(model=EMBEDDING_MODEL, google_api_key=clave_modelo())
     )
     indice_path = INDEX_PATH / ("simulado" if simulado else "real")
     collection = COLLECTION + ("_simulado" if simulado else "")
@@ -143,10 +142,9 @@ def _crear_modelo(simulado, respuesta_simulada=None):
             "citas": [1],
         }, ensure_ascii=False)
         return FakeListLLM(responses=[respuesta])
-    if not os.getenv("GEMINI_API_KEY"):
-        raise RuntimeError("Falta GEMINI_API_KEY. Define la clave en .env para usar Gemini.")
     return ChatGoogleGenerativeAI(
         model=CHAT_MODEL,
+        google_api_key=clave_modelo(),
         response_mime_type="application/json",
         response_schema={
             "type": "OBJECT",

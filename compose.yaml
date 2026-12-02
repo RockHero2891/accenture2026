@@ -1,0 +1,31 @@
+name: bototum-rag
+
+services:
+  api:
+    build: .
+    image: bototum-rag/api:0.3
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      ENTORNO: ${ENTORNO:-desarrollo}
+      BOTOTUM_MODO_SIMULADO: ${BOTOTUM_MODO_SIMULADO:-1}
+      VECTORSTORE_DIR: /app/vectorstore
+    volumes:
+      - vectorstore:/app/vectorstore
+      - registro_prompts:/app/prompts
+    ports:
+      - "8000:8000"
+
+  interfaz:
+    build: ./interfaz
+    image: bototum-rag/interfaz:0.1
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "8080:8000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  vectorstore:
+  registro_prompts:

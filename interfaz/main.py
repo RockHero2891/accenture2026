@@ -1,0 +1,63 @@
+"""Interfaz web pequeña que envía consultas a la API del proyecto."""
+
+import json
+import os
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
+
+API_URL = os.getenv("API_URL", "http://api:8000").rstrip("/")
+app = FastAPI(title="Interfaz del asistente Bototum", version="0.1.0")
+
+
+@app.get("/salud")
+def salud():
+    return {"estado": "ok"}
+
+
+@app.get("/", response_class=HTMLResponse)
+def inicio():
+    return """<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Asistente Bototum</title>
+<main><h1>Asistente informativo de Bototum</h1>
+<p>Pregunta por la banda o el EP <i>El Bosque</i>. Las respuestas incluyen sus fuentes.</p>
+<form id="consulta"><label for="pregunta">Tu pregunta</label>
+<input id="pregunta" minlength="3" maxlength="500" required
+ value="¿Qué canciones forman parte del EP El Bosque?">
+<button>Preguntar</button></form><pre id="resultado" aria-live="polite"></pre></main>
+<script>
+document.querySelector('#consulta').addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  const resultado = document.querySelector('#resultado');
+  resultado.textContent = 'Consultando…';
+  try {
+    const url = '/preguntar?' + new URLSearchParams({texto: document.querySelector('#pregunta').value});
+    const response = await fetch(url);
+    const body = await response.json();
+    resultado.textContent = response.ok
+      ? body.respuesta + (body.fuentes.length ? '\\n\\nFuentes: ' + body.fuentes.join(', ') : '')
+      : body.detalle;
+  } catch (_) { resultado.textContent = 'No fue posible conectar con el servicio.'; }
+});
+</script></html>"""
+
+
+@app.get("/preguntar")
+def preguntar(texto: str):
+    datos = json.dumps({"pregunta": texto}, ensure_ascii=False).encode("utf-8")
+    peticion = Request(
+        f"{API_URL}/consultas", data=datos,
+        headers={"Content-Type": "application/json"}, method="POST",
+    )
+    try:
+        with urlopen(peticion, timeout=60) as respuesta:
+            return json.loads(respuesta.read().decode("utf-8"))
+    except HTTPError as error:
+        detalle = error.read().decode("utf-8", errors="replace")
+        raise HTTPException(status_code=error.code, detail=detalle) from error
+    except (URLError, TimeoutError) as error:
+        raise HTTPException(status_code=502, detail="La API no está disponible.") from error
