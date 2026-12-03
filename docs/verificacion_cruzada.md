@@ -43,3 +43,22 @@ Sin hallazgos pendientes en la instalación ni en la repetibilidad de escenarios
 ## Revisoría
 
 Autorrevisión diferida de Gabriel Muñoz, con asistencia técnica, realizada el 3 de diciembre de 2026.
+
+# Verificación cruzada — Core Bloque 41
+
+## Procedimiento
+
+Se clonó el repositorio publicado en `98a33db`, se creó `.env` desde `.env.example` y se siguió el README con modo simulado. En el clon se ejecutaron `verificar_ejecucion.py` y `verificar_registro.py`; al terminar se detuvo Compose. La revisión fue autorrevisión diferida con asistencia técnica, no una revisión atribuida a otra persona.
+
+| Verificador | Resultado en clon limpio |
+|---|---|
+| E2E | 5 de 5; 14 de 14 escenarios, corridas repetibles. |
+| Registro | 6 de 6; commit, cifras y manuales coherentes. |
+
+## Hallazgos y decisiones
+
+Sin hallazgos pendientes en el procedimiento de clon, ejecución simulada ni lectura del registro. El registro identifica la recuperación y el modelo como simulados; la revisión no afirma que se haya probado Gemini real.
+
+## Revisoría
+
+Autorrevisión diferida de Gabriel Muñoz, con asistencia técnica, realizada el 3 de diciembre de 2026.
