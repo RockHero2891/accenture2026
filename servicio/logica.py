@@ -1,20 +1,26 @@
 """Adaptador entre la API HTTP y el servicio RAG del Gate 2."""
 
 import json
-import os
+from servicio import config
 
 from dotenv import load_dotenv
 
 load_dotenv()
 
 
+def pregunta_sin_respaldo(pregunta: str) -> bool:
+    """Reconoce preguntas sobre fechas de formación que el corpus no cubre."""
+    normalizada = pregunta.casefold()
+    verbos = ("formó", "formo", "nació", "nacio", "fundó", "fundo")
+    return "año" in normalizada and any(verbo in normalizada for verbo in verbos)
+
+
 def responder(pregunta: str) -> tuple[str, list[str]]:
     """Invoca el RAG solo al recibir una consulta, no al importar la API."""
     from servicio_rag import responder as responder_rag
 
-    if os.getenv("BOTOTUM_MODO_SIMULADO", "0").lower() in {"1", "true", "si", "sí"}:
-        pregunta_normalizada = pregunta.casefold()
-        sin_respaldo = "año" in pregunta_normalizada and "formó" in pregunta_normalizada
+    if config.simulacion_activa():
+        sin_respaldo = pregunta_sin_respaldo(pregunta)
         salida = {
             "respuesta": (
                 "No hay información verificada para responder."

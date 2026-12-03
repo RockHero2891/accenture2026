@@ -1,0 +1,17 @@
+from servicio.logica import pregunta_sin_respaldo
+
+
+def test_detecta_pregunta_por_fecha_de_formacion():
+    assert pregunta_sin_respaldo("¿En qué año se formó Bototum?")
+
+
+def test_detecta_variante_de_nacimiento():
+    assert pregunta_sin_respaldo("¿En qué año nació Bototum?")
+
+
+def test_no_marca_consulta_factual_como_sin_respaldo():
+    assert not pregunta_sin_respaldo("¿Qué canciones forman parte del EP El Bosque?")
+
+
+def test_contrato_resultado_es_booleano():
+    assert isinstance(pregunta_sin_respaldo("¿En qué año se formó la banda?"), bool)

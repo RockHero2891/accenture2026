@@ -48,6 +48,11 @@ def formatear_contexto(chunks_recuperados):
     return contexto, citas
 
 
+def crear_prompt(contexto, pregunta):
+    """Construye el prompt con contexto y pregunta ya disponibles."""
+    return PROMPT_TEMPLATE.format(contexto=contexto, pregunta=pregunta)
+
+
 def construir_prompt(
     pregunta,
     persist_directory=RUTA_VECTORSTORE,
@@ -83,10 +88,7 @@ def construir_prompt(
         chunks_recuperados
     )
 
-    prompt = PROMPT_TEMPLATE.format(
-        contexto=contexto,
-        pregunta=pregunta,
-    )
+    prompt = crear_prompt(contexto, pregunta)
 
     return prompt, citas, chunks_recuperados
 

@@ -88,7 +88,12 @@ def ca_03():
 
 def ca_04():
     respuesta = cliente.get("/salud")
-    ok = respuesta.status_code == 200 and respuesta.json() == {"estado": "ok"}
+    datos = respuesta.json()
+    ok = (
+        respuesta.status_code == 200
+        and datos.get("estado") == "ok"
+        and {"entorno", "modelo"} <= datos.keys()
+    )
     return ok, f"estado {respuesta.status_code}, cuerpo {respuesta.text}"
 
 

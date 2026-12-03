@@ -13,6 +13,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from servicio.config import clave_modelo
+from servicio import cadena
+from servicio.contratos import Fragmento, exigir
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_core.embeddings import DeterministicFakeEmbedding
@@ -180,28 +182,14 @@ def responder(pregunta, vectorstore=None, simulado=False, respuesta_simulada=Non
         evento(auditoria, estado_indice, version_prompt=version_prompt)
 
         inicio_retrieval = time.perf_counter()
-        if simulado and respuesta_simulada is None:
-            # La embedding determinística ejercita el pipeline, pero no es
-            # semántica. Recuperación léxica reproducible para la demo local.
-            todos = vectorstore.get(include=["documents", "metadatas"])
-            palabras = set(re.findall(r"[\wáéíóúñ]+", pregunta.lower()))
-            candidatos = [
-                Document(page_content=texto, metadata=metadata)
-                for texto, metadata in zip(todos["documents"], todos["metadatas"])
-            ]
-            candidatos.sort(
-                key=lambda doc: sum(
-                    palabra in doc.page_content.lower()
-                    for palabra in palabras if len(palabra) > 2
-                ),
-                reverse=True,
-            )
-            recuperados = candidatos[:RAG_TOP_K]
-        else:
-            recuperados = vectorstore.as_retriever(search_kwargs={"k": RAG_TOP_K}).invoke(pregunta.strip())
+        recuperados = cadena.recuperar_documentos(
+            vectorstore, pregunta, simulado=simulado, k=RAG_TOP_K
+        )
+        exigir(list[Fragmento], recuperados, "recuperar")
         tiempos["recuperacion_ms"] = round((time.perf_counter() - inicio_retrieval) * 1000, 2)
         evento(auditoria, "documentos_recuperados", n=len(recuperados))
         limpios, descartados = filtrar_documentos_sospechosos(recuperados)
+        exigir(list[Fragmento], limpios, "filtrar_documentos")
         if descartados:
             evento(auditoria, "documentos_descartados", n=len(descartados))
         if not limpios:
@@ -213,53 +201,21 @@ def responder(pregunta, vectorstore=None, simulado=False, respuesta_simulada=Non
                 "simulado": simulado,
             }
 
-        contexto_lineas, fuentes = [], []
-        for indice, documento in enumerate(limpios, start=1):
-            fuente = documento.metadata.get("fuente", "fuente sin identificar")
-            contexto_lineas.append(f"[{indice}] Fuente: {fuente}\n{documento.page_content}")
-            fuentes.append(fuente)
-        contexto = "\n\n".join(contexto_lineas)
-        prompt = PROMPT_TEMPLATE.format(contexto=contexto, pregunta=pregunta.strip())
+        contexto = cadena.construir_contexto(limpios)
+        prompt = cadena.construir_prompt(contexto, pregunta.strip(), PROMPT_TEMPLATE)
+        exigir(str, prompt, "construir_prompt")
 
         inicio_generacion = time.perf_counter()
         modelo = _crear_modelo(simulado, respuesta_simulada)
         mensaje = modelo.invoke(prompt)
         tiempos["generacion_ms"] = round((time.perf_counter() - inicio_generacion) * 1000, 2)
-        contenido = getattr(mensaje, "content", mensaje)
-        if isinstance(contenido, list):
-            contenido = "".join(
-                bloque.get("text", "")
-                for bloque in contenido
-                if isinstance(bloque, dict) and bloque.get("type") == "text"
-            )
-        try:
-            salida = json.loads(contenido)
-            texto = salida["respuesta"].strip()
-            abstencion = bool(salida.get("abstencion", False))
-            indices_citados = salida.get("citas", [])
-        except (TypeError, json.JSONDecodeError, KeyError):
-            raise RuntimeError("El modelo no devolvió el JSON requerido por el esquema del servicio.")
-
-        if not texto:
-            raise RuntimeError("El modelo devolvió una respuesta vacía.")
-        if not isinstance(indices_citados, list) or any(not isinstance(indice, int) for indice in indices_citados):
-            raise RuntimeError("Gemini devolvió índices de cita inválidos.")
-        indices_citados = sorted(set(indice for indice in indices_citados if 1 <= indice <= len(limpios)))
-        if not abstencion and not indices_citados:
-            abstencion = True
-            texto = SIN_CONTEXTO
-        if abstencion:
-            fuentes = []
-            citas_fuentes = []
-        else:
-            citas_fuentes = [
-                {"indice": indice, "fuente": limpios[indice - 1].metadata.get("fuente", "fuente sin identificar")}
-                for indice in indices_citados
-            ]
-            fuentes = list(dict.fromkeys(item["fuente"] for item in citas_fuentes))
-            texto = f"{texto}\nFuentes: " + " ".join(
-                f"[{item['indice']}] {item['fuente']}" for item in citas_fuentes
-            )
+        texto, abstencion, indices_citados = cadena.interpretar_salida(
+            getattr(mensaje, "content", mensaje), len(limpios)
+        )
+        exigir(str, texto, "generar")
+        texto, fuentes, citas_fuentes, abstencion = cadena.empaquetar_respuesta(
+            texto, abstencion, indices_citados, limpios, SIN_CONTEXTO
+        )
 
         uso = getattr(mensaje, "usage_metadata", None) or {}
         total_tokens = uso.get("total_tokens")
