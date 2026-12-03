@@ -55,6 +55,14 @@ def commit_vigente(texto):
     codigo, _ = git("cat-file", "-e", f"{hash_}^{{commit}}")
     if codigo:
         return False, f"no existe el commit {hash_}"
+    _, pendientes = git("status", "--porcelain", "--untracked-files=all")
+    codigo_pendiente = [
+        linea[3:].replace("\\", "/")
+        for linea in pendientes.splitlines()
+        if not linea[3:].replace("\\", "/").startswith("docs/")
+    ]
+    if codigo_pendiente:
+        return False, f"hay cambios de código sin confirmar: {codigo_pendiente[:3]}"
     _, cambiado = git("diff", "--name-only", hash_, "HEAD")
     archivos_codigo = [ruta for ruta in cambiado.splitlines() if not ruta.startswith("docs/")]
     if archivos_codigo:
