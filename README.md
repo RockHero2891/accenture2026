@@ -311,6 +311,27 @@ python verificar_ejecucion.py
 
 Los escenarios recorren por defecto la interfaz del puerto 8080; `python ejecutar_escenarios.py --destino api` los envía directamente a la API del puerto 8000. Las categorías incluyen consultas frecuentes, variantes, preguntas fuera de alcance, errores esperados y controles. Los ajustes medidos, incluido el experimento descartado, quedan en `docs/bitacora_ajustes.md`.
 
+### Registro de evidencia completa (Bloque 41)
+
+Con el stack simulado levantado y `python verificar_ejecucion.py` en 5/5, confirma primero el código y ejecuta:
+
+```powershell
+git status --short
+git add -A
+git commit -m "solucion lista para registrar la ejecucion"
+python registrar_ejecucion.py
+```
+
+Completa en `docs/registro_ejecucion.md` las secciones “Qué se observó”, “Qué no se probó” y “Siguiente paso”; conserva intacta la zona entre `AUTO:INICIO` y `AUTO:FIN`. Verifica y guarda la evidencia:
+
+```powershell
+python verificar_ejecucion.py
+python verificar_registro.py
+git add docs/ registrar_ejecucion.py verificar_registro.py
+git commit -m "registra la evidencia de ejecucion completa"
+git push
+```
+
 ## Autor
 
 Gabriel Muñoz — Especialización en Inteligencia Artificial, Accenture 2026.
