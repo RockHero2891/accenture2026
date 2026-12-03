@@ -20,3 +20,26 @@ Sin hallazgos pendientes. La revisión funcional se ejecutó con modo simulado p
 ## Revisoría
 
 Autorrevisión diferida de Gabriel Muñoz, con asistencia técnica, realizada el 2 de diciembre de 2026. Se informa la modalidad de revisión para que el evaluador distinga autorrevisión de una revisión por pares.
+
+# Verificación cruzada — Bloque 40
+
+## Procedimiento
+
+Se descargó el commit `a28ee6d` en un clon temporal limpio, se creó `.env` solo desde `.env.example` y se ejecutó Compose con el modo simulado, sin copiar credenciales locales. Se siguió el README y se ejecutaron los escenarios dos veces por la interfaz y el verificador de extremo a extremo. La revisión fue autorrevisión diferida con asistencia técnica; no se presenta como revisión de una tercera persona.
+
+| ID | Comprobación desde el clon | Resultado | Hallazgo |
+|---|---|---|---|
+| VC-1 | Construcción de las imágenes con configuración de ejemplo | PASA | API e interfaz quedan saludables. |
+| VC-2 | Escenarios por la interfaz | PASA | 14 de 14; segunda corrida idéntica. |
+| VC-3 | Escenarios por API directa | PASA | 14 de 14; segunda corrida idéntica. |
+| VC-4 | Verificador E2E | PASA | 5 de 5; bitácora coherente con 14 de 14. |
+| VC-5 | Uso de credenciales locales | PASA | No se necesitó `.env` real ni llamada a Gemini. |
+| VC-6 | Limpieza final | PASA | Los contenedores temporales se detuvieron al terminar. |
+
+## Hallazgos y decisiones
+
+Sin hallazgos pendientes en la instalación ni en la repetibilidad de escenarios. La prueba usa el modo simulado y valida contratos y recorrido de interfaz/API; no evalúa la calidad de respuestas de Gemini real.
+
+## Revisoría
+
+Autorrevisión diferida de Gabriel Muñoz, con asistencia técnica, realizada el 3 de diciembre de 2026.
