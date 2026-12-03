@@ -11,7 +11,10 @@ load_dotenv()
 def pregunta_sin_respaldo(pregunta: str) -> bool:
     """Reconoce preguntas sobre fechas de formación que el corpus no cubre."""
     normalizada = pregunta.casefold()
-    verbos = ("formó", "formo", "nació", "nacio", "fundó", "fundo")
+    verbos = (
+        "formó", "formo", "nació", "nacio", "fundó", "fundo",
+        "comenzó", "comenzo", "partió", "partio",
+    )
     return "año" in normalizada and any(verbo in normalizada for verbo in verbos)
 
 

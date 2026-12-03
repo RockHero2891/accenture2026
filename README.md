@@ -285,6 +285,32 @@ Los volúmenes locales conservan el índice RAG y el registro de versiones de pr
 
 `compose.yaml` arranca `api` e `interfaz` como contenedores separados. La interfaz espera a que la API supere su comprobación de salud y se comunica con ella por la red privada de Compose. Cada imagen usa una etiqueta fija, ejecuta como usuario sin privilegios y tiene un `HEALTHCHECK`.
 
+### Pruebas parciales y contratos (Bloque 39)
+
+Las pruebas por componente se ejecutan localmente y no requieren Docker, red ni una clave Gemini:
+
+```powershell
+python -m pytest tests/parciales -q
+python diagnostico.py
+python verificar_parciales.py
+```
+
+El plan está en `docs/pruebas_parciales.md`. `verificar_parciales.py` vuelve a introducir defectos controlados en copias temporales para comprobar que las pruebas los detectan.
+
+### Ejecución end-to-end simulada (Bloque 40)
+
+Con el entorno virtual activo y Docker iniciado, habilita el modo simulado y reconstruye la composición. El modo simulado no llama a Gemini:
+
+```powershell
+$env:BOTOTUM_MODO_SIMULADO = "1"
+docker compose up -d --build --wait --wait-timeout 120
+python -m pytest -q
+python ejecutar_escenarios.py --dos-veces
+python verificar_ejecucion.py
+```
+
+Los escenarios recorren por defecto la interfaz del puerto 8080; `python ejecutar_escenarios.py --destino api` los envía directamente a la API del puerto 8000. Las categorías incluyen consultas frecuentes, variantes, preguntas fuera de alcance, errores esperados y controles. Los ajustes medidos, incluido el experimento descartado, quedan en `docs/bitacora_ajustes.md`.
+
 ## Autor
 
 Gabriel Muñoz — Especialización en Inteligencia Artificial, Accenture 2026.
