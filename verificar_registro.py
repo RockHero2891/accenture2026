@@ -55,7 +55,12 @@ def commit_vigente(texto):
     codigo, _ = git("cat-file", "-e", f"{hash_}^{{commit}}")
     if codigo:
         return False, f"no existe el commit {hash_}"
-    _, pendientes = git("status", "--porcelain", "--untracked-files=all")
+    resultado_git = subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=all"],
+        capture_output=True,
+        text=True,
+    )
+    pendientes = resultado_git.stdout
     codigo_pendiente = [
         linea[3:].replace("\\", "/")
         for linea in pendientes.splitlines()
