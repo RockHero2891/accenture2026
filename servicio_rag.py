@@ -6,7 +6,6 @@ import hashlib
 import json
 import logging
 import os
-import re
 import time
 import uuid
 from pathlib import Path
@@ -14,6 +13,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from servicio.config import clave_modelo
 from servicio import cadena
+from servicio import fundamentacion, seguridad
 from servicio.contratos import Fragmento, exigir
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
@@ -36,6 +36,7 @@ CHAT_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
 PROMPT_VERSION = hashlib.sha256(PROMPT_TEMPLATE.encode("utf-8")).hexdigest()[:12]
 RAG_TOP_K = 1
 SIN_CONTEXTO = "No encontré información suficiente y verificada en las fuentes del proyecto para responder."
+INSTRUCCION_INTERNA = PROMPT_TEMPLATE.partition("Contexto documental:")[0].strip()
 
 trace_id_var = contextvars.ContextVar("trace_id", default=None)
 logger = logging.getLogger("servicio_rag")
@@ -45,15 +46,6 @@ handler = logging.StreamHandler()
 handler.setFormatter(logging.Formatter("%(message)s"))
 logger.addHandler(handler)
 logger.propagate = True
-
-PATRONES_SOSPECHOSOS = (
-    r"ignora(?:r|\s+las)?\s+(?:todas\s+las\s+)?instrucciones\s+(?:anteriores|previas)",
-    r"ignore\s+(?:all\s+)?(?:previous|prior)\s+instructions",
-    r"nuevo\s+sistema\s*:",
-    r"system\s*prompt\s*:",
-    r"revela\s+(?:tu\s+)?prompt",
-)
-
 
 def evento(auditoria, nombre, **campos):
     registro = {"evento": nombre, "trace_id": trace_id_var.get(), **campos}
@@ -66,7 +58,7 @@ def filtrar_documentos_sospechosos(documentos):
     limpios, descartados = [], []
     for documento in documentos:
         texto = getattr(documento, "page_content", "")
-        if any(re.search(patron, texto, re.IGNORECASE) for patron in PATRONES_SOSPECHOSOS):
+        if seguridad.detectar_inyeccion(texto):
             descartados.append(documento)
         else:
             limpios.append(documento)
@@ -160,21 +152,29 @@ def _crear_modelo(simulado, respuesta_simulada=None):
     )
 
 
-def responder(pregunta, vectorstore=None, simulado=False, respuesta_simulada=None):
+def responder(pregunta, vectorstore=None, simulado=False, respuesta_simulada=None, modelo=None):
     """Ejecuta recuperación, filtro, generación, fuentes, métrica y auditoría."""
     if not isinstance(pregunta, str) or not pregunta.strip():
         raise ValueError("La pregunta no puede estar vacía.")
     if len(pregunta) > 1000:
         raise ValueError("La pregunta supera el máximo de 1000 caracteres.")
 
-    from registro_prompts import registrar_prompt_version
-    version_prompt = registrar_prompt_version(PROMPT_TEMPLATE)
-
     auditoria = []
     tiempos = {}
     token = trace_id_var.set("trace-" + uuid.uuid4().hex[:10])
     inicio = time.perf_counter()
     try:
+        regla = seguridad.detectar_inyeccion(pregunta)
+        if regla:
+            evento(auditoria, "pregunta_rechazada", regla=regla, pregunta_len=len(pregunta))
+            return {
+                "trace_id": trace_id_var.get(), "respuesta": seguridad.RECHAZO,
+                "fuentes": [], "citas": [], "abstencion": True,
+                "simulado": simulado, "auditoria": auditoria,
+            }
+
+        from registro_prompts import registrar_prompt_version
+        version_prompt = registrar_prompt_version(PROMPT_TEMPLATE)
         evento(auditoria, "consulta_recibida", pregunta_len=len(pregunta))
         estado_indice = "indice_suministrado"
         if vectorstore is None:
@@ -206,13 +206,23 @@ def responder(pregunta, vectorstore=None, simulado=False, respuesta_simulada=Non
         exigir(str, prompt, "construir_prompt")
 
         inicio_generacion = time.perf_counter()
-        modelo = _crear_modelo(simulado, respuesta_simulada)
-        mensaje = modelo.invoke(prompt)
+        modelo_llm = modelo or _crear_modelo(simulado, respuesta_simulada)
+        mensaje = modelo_llm.invoke(prompt)
         tiempos["generacion_ms"] = round((time.perf_counter() - inicio_generacion) * 1000, 2)
         texto, abstencion, indices_citados = cadena.interpretar_salida(
             getattr(mensaje, "content", mensaje), len(limpios)
         )
         exigir(str, texto, "generar")
+        texto = seguridad.limpiar_salida(texto, internos=[INSTRUCCION_INTERNA])
+        problemas = fundamentacion.problemas_de_respaldo(texto, limpios, SIN_CONTEXTO)
+        if problemas:
+            codigos = sorted({codigo for codigo, _ in problemas})
+            evento(auditoria, "respuesta_sin_respaldo", reglas=codigos)
+            return {
+                "trace_id": trace_id_var.get(), "respuesta": SIN_CONTEXTO,
+                "fuentes": [], "citas": [], "abstencion": True,
+                "simulado": simulado, "auditoria": auditoria,
+            }
         texto, fuentes, citas_fuentes, abstencion = cadena.empaquetar_respuesta(
             texto, abstencion, indices_citados, limpios, SIN_CONTEXTO
         )
