@@ -24,6 +24,10 @@ def test_no_confunde_cifra_en_nombre_de_archivo_con_dato():
     assert codigos("El EP dura 23 minutos según disco_2024.pdf.", EP) == ["fuente_inventada"]
 
 
+def test_no_toma_indice_de_cita_como_cifra_de_contenido():
+    assert codigos("Bototum está integrada por Luma y Litre [1].", [{"fuente": "sitio", "texto": "Bototum está integrada por Luma y Litre."}]) == []
+
+
 def test_detecta_respuesta_sin_fragmentos():
     assert codigos("Sí, vende tarjetas de regalo.", []) == ["sin_respaldo"]
 

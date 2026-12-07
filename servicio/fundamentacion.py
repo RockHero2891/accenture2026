@@ -4,6 +4,7 @@ import re
 
 CIFRAS = re.compile(r"\d+")
 DOCUMENTOS = re.compile(r"[\w\-]+\.(?:pdf|docx?|txt|md)", re.I)
+CITAS = re.compile(r"\[\s*\d+\s*\]")
 
 
 def _texto(fragmento):
@@ -26,7 +27,8 @@ def problemas_de_respaldo(respuesta, fragmentos, sin_informacion):
     apoyo = " ".join(_texto(f) for f in fragmentos)
     cifras_apoyo = set(CIFRAS.findall(apoyo))
     sin_nombres = DOCUMENTOS.sub("", respuesta)
-    for cifra in dict.fromkeys(CIFRAS.findall(sin_nombres)):
+    sin_citas = CITAS.sub("", sin_nombres)
+    for cifra in dict.fromkeys(CIFRAS.findall(sin_citas)):
         if cifra not in cifras_apoyo:
             problemas.append(("cifra_inventada", f"{cifra} no aparece en el apoyo"))
     fuentes = {_fuente(f) for f in fragmentos}
