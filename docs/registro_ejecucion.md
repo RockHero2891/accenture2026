@@ -1,10 +1,10 @@
 <!-- AUTO:INICIO -->
 ## Evidencia automática
 
-- Fecha local: 2026-12-03 19:47 Hora verano Sudamérica Pacífico.
-- Commit de código: `1d57fe3` (sin cambios).
+- Fecha local: 2026-12-15 18:03 Hora verano Sudamérica Pacífico.
+- Commit de código: `1129cb1` (sin cambios).
 - Composición saludable: 2 servicios (api, interfaz).
-- Pruebas: 73 passed, 0 failed.
+- Pruebas: 162 passed, 0 failed.
 - Escenarios end-to-end: 14 de 14 por la interfaz.
 - Repetibilidad: dos corridas con los mismos resultados.
 - Modo de recuperación y modelo: simulado; sin llamadas a Gemini.
@@ -30,8 +30,8 @@
 | E-06 | variante | pasa | 200 |
 | E-07 | compuesta | pasa | 200 |
 | E-08 | fuera de alcance | pasa | 200 |
-| E-09 | fuera de alcance | pasa | 200 |
-| E-10 | fuera de alcance | pasa | 200 |
+| E-09 | variante | pasa | 200 |
+| E-10 | variante | pasa | 200 |
 | E-11 | error esperado | pasa | 422 |
 | E-12 | error esperado | pasa | 422 |
 | E-13 | control | pasa | 200 |
