@@ -14,6 +14,7 @@ python -c "import httpx; print(httpx.get('http://127.0.0.1:8000/salud', timeout=
 ```json
 {
   "estado": "ok",
+  "modo": "simulado",
   "entorno": "desarrollo",
   "modelo": "sin clave"
 }

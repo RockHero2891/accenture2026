@@ -23,6 +23,14 @@ def inicio():
     return """<!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Asistente Bototum</title>
+<style>
+body{background:#eef3ed;color:#183828;font:17px/1.5 system-ui;margin:6vh auto;padding:1rem;max-width:760px}
+main{background:white;border-top:6px solid #317052;padding:clamp(18px,5vw,44px);border-radius:16px}
+h1{font: bold 2em Georgia;margin:0}label{display:block;font-weight:600}
+input,button{font:inherit;padding:10px;border:1px solid #729381;border-radius:6px}
+input{width:100%;box-sizing:border-box;margin:6px 0 14px}button{background:#16543a;color:white;cursor:pointer}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#16543a}
+</style>
 <main><h1>Asistente informativo de Bototum</h1>
 <p>Pregunta por la banda o el álbum <i>El Bosque</i>. Las respuestas incluyen sus fuentes.</p>
 <form id="consulta"><label for="pregunta">Tu pregunta</label>
@@ -39,8 +47,8 @@ document.querySelector('#consulta').addEventListener('submit', async (evento) =>
     const response = await fetch(url);
     const body = await response.json();
     resultado.textContent = response.ok
-      ? body.respuesta + (body.fuentes.length ? '\\n\\nFuentes: ' + body.fuentes.join(', ') : '')
-      : body.detalle;
+      ? body.respuesta
+      : body.detail || body.detalle || "Consulta fallida";
     const whatsapp = 'https://wa.me/56976543406';
     if (response.ok && body.respuesta.includes(whatsapp)) {
       const enlace = document.createElement('a');
@@ -63,7 +71,7 @@ def preguntar(texto: str):
         headers={"Content-Type": "application/json"}, method="POST",
     )
     try:
-        with urlopen(peticion, timeout=60) as respuesta:
+        with urlopen(peticion, timeout=240) as respuesta:
             return json.loads(respuesta.read().decode("utf-8"))
     except HTTPError as error:
         detalle = error.read().decode("utf-8", errors="replace")

@@ -11,7 +11,7 @@ import uuid
 from pathlib import Path
 
 from dotenv import load_dotenv
-from servicio.config import clave_modelo
+from servicio.config import clave_modelo, modelos, ModeloNoDisponible
 from servicio import cadena
 from servicio import fundamentacion, seguridad
 from servicio.contratos import Fragmento, exigir
@@ -128,7 +128,7 @@ def cargar_indice(simulado=False):
     return vectorstore, embeddings, estado
 
 
-def _crear_modelo(simulado, respuesta_simulada=None):
+def _crear_modelo(simulado, respuesta_simulada=None, nombre=None):
     if simulado:
         respuesta = respuesta_simulada or json.dumps({
             "respuesta": "Respuesta demostrativa basada en el contexto recuperado.",
@@ -137,7 +137,7 @@ def _crear_modelo(simulado, respuesta_simulada=None):
         }, ensure_ascii=False)
         return FakeListLLM(responses=[respuesta])
     return ChatGoogleGenerativeAI(
-        model=CHAT_MODEL,
+        model=nombre or CHAT_MODEL, timeout=15, max_retries=1,
         google_api_key=clave_modelo(),
         response_mime_type="application/json",
         response_schema={
@@ -150,6 +150,22 @@ def _crear_modelo(simulado, respuesta_simulada=None):
             "required": ["respuesta", "abstencion", "citas"],
         },
     )
+
+
+def generar(prompt, auditoria):
+    clave_modelo()
+    for nombre in modelos(CHAT_MODEL):
+        try:
+            mensaje = _crear_modelo(False, nombre=nombre).invoke(prompt)
+            if not mensaje.content:
+                raise ModeloNoDisponible()
+            evento(auditoria, "modelo_utilizado", modelo=nombre)
+            return mensaje, nombre
+        except Exception as exc:
+            evento(auditoria, "modelo_fallido", modelo=nombre, tipo=type(exc).__name__)
+            if getattr(exc, "code", None) in (401, 403):
+                break
+    raise ModeloNoDisponible("Gemini no está disponible.") from None
 
 
 def responder(pregunta, vectorstore=None, simulado=False, respuesta_simulada=None, modelo=None):
@@ -216,8 +232,11 @@ def responder(pregunta, vectorstore=None, simulado=False, respuesta_simulada=Non
                 "abstencion": abstener,
                 "citas": [] if abstener else [1],
             }, ensure_ascii=False)
-        modelo_llm = modelo or _crear_modelo(simulado, respuesta_simulada)
-        mensaje = modelo_llm.invoke(prompt)
+        if simulado or modelo is not None:
+            mensaje = (modelo or _crear_modelo(True, respuesta_simulada)).invoke(prompt)
+            usado = "simulado" if simulado else "inyectado"
+        else:
+            mensaje, usado = generar(prompt, auditoria)
         tiempos["generacion_ms"] = round((time.perf_counter() - inicio_generacion) * 1000, 2)
         texto, abstencion, indices_citados = cadena.interpretar_salida(
             getattr(mensaje, "content", mensaje), len(limpios)
@@ -240,12 +259,14 @@ def responder(pregunta, vectorstore=None, simulado=False, respuesta_simulada=Non
         uso = getattr(mensaje, "usage_metadata", None) or {}
         total_tokens = uso.get("total_tokens")
         costos = calcular_costos(uso, pregunta, simulado)
+        if not simulado and usado != CHAT_MODEL:
+            costos.update(generacion_usd=None, total_usd=None, nota="Sin tarifa del respaldo")
         evento(
             auditoria, "consumo_llm",
             input_tokens=uso.get("input_tokens"),
             output_tokens=uso.get("output_tokens"),
             total_tokens=total_tokens,
-            modelo=("simulado" if simulado else CHAT_MODEL),
+            modelo=usado,
             costo_usd_estimado=costos["total_usd"],
         )
         latencia = round((time.perf_counter() - inicio) * 1000, 2)
@@ -257,7 +278,7 @@ def responder(pregunta, vectorstore=None, simulado=False, respuesta_simulada=Non
             "citas": citas_fuentes,
             "abstencion": abstencion,
             "version_prompt": version_prompt,
-            "modelo": "simulado" if simulado else CHAT_MODEL,
+            "modelo": usado,
             "simulado": simulado,
             "tokens": {"entrada": uso.get("input_tokens"), "salida": uso.get("output_tokens"), "total": total_tokens},
             "latencia_ms": latencia,

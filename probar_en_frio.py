@@ -131,6 +131,18 @@ def recorrido():
                 return resultados
         informar(resultados, "FRIO-2", "instalación", True, f"{len(comandos) - 1} comandos de Python completados")
 
+        consola = lineas_de_codigo(texto, "instalacion", "servicio_rag.py")
+        import shlex
+        if not consola or "--simulado" not in consola[0]:
+            informar(resultados, "FRIO-3", "consola", False, "Falta la consulta sin clave")
+            return resultados
+        args = shlex.split(consola[0])
+        cli = subprocess.run([orden("python", clon)[0], *args[1:]], cwd=clon, env=entorno,
+                             capture_output=True, encoding="utf8", timeout=90)
+        if cli.returncode or "Roble" not in cli.stdout:
+            informar(resultados, "FRIO-3", "consola", False, "La CLI no devolvió Roble")
+            return resultados
+        print("Consola simulada del README correcta")
         pruebas = lineas_de_codigo(texto, "pruebas", "pytest")
         if not pruebas:
             informar(resultados, "FRIO-3", "pruebas", False, "Falta pytest en el README")

@@ -20,6 +20,7 @@ registrar(app)
 ERRORES_CONSULTA = {
     405: {"model": ErrorRespuesta, "description": "Método HTTP no permitido."},
     422: {"model": ErrorRespuesta, "description": "La entrada no cumple las reglas."},
+    503: {"model": ErrorRespuesta, "description": "Gemini no disponible."},
     500: {"model": ErrorRespuesta, "description": "Error interno sin detalles sensibles."},
 }
 ERRORES_SALUD = {
@@ -37,6 +38,7 @@ def salud():
     """Indica que la API está disponible."""
     return {
         "estado": "ok",
+        "modo": "simulado" if config.simulacion_activa() else "real",
         "entorno": config.entorno(),
         "modelo": "configurado" if config.modelo_configurado() else "sin clave",
     }
@@ -51,5 +53,11 @@ def salud():
 )
 def consultar(consulta: Consulta):
     """Devuelve una respuesta y las fuentes recuperadas."""
-    texto, fuentes = logica.responder(consulta.pregunta)
+    from servicio.config import ModeloNoDisponible
+    try:
+        texto, fuentes = logica.responder(consulta.pregunta)
+    except Exception as exc:
+        if not config.simulacion_activa() and type(exc).__module__.startswith(("google.", "langchain_google_genai", "httpx")):
+            raise ModeloNoDisponible() from None
+        raise
     return Respuesta(respuesta=texto, fuentes=fuentes)

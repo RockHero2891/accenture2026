@@ -7,6 +7,15 @@ class ConfiguracionIncompleta(RuntimeError):
     """La aplicación no tiene una variable necesaria para el modo solicitado."""
 
 
+class ModeloNoDisponible(RuntimeError):
+    """No hay un generador disponible para esta consulta."""
+
+
+def modelos(principal):
+    otros = os.getenv("GEMINI_RESPALDOS", "gemini-3.8-flash,gemini-3.5-flash-lite")
+    return list(dict.fromkeys(x.strip() for x in [principal, *otros.split(",")] if x.strip()))
+
+
 def entorno() -> str:
     return os.getenv("ENTORNO", "desarrollo")
 

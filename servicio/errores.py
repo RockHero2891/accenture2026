@@ -53,7 +53,14 @@ async def error_interno(request, exc: Exception):
     return error(500, "error_interno", "Ocurrió un error inesperado.")
 
 
+async def sin_modelo(request, exc):
+    return error(503, "modelo_no_disponible", "Revisa la clave, la cuota y la conexión con Gemini.")
+
+
 def registrar(app):
+    from servicio.config import ConfiguracionIncompleta, ModeloNoDisponible
+    app.add_exception_handler(ConfiguracionIncompleta, sin_modelo)
+    app.add_exception_handler(ModeloNoDisponible, sin_modelo)
     app.add_exception_handler(RequestValidationError, entrada_invalida)
     app.add_exception_handler(StarletteHTTPException, error_http)
     app.add_exception_handler(Exception, error_interno)

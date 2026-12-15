@@ -48,4 +48,4 @@ La recuperación y el modelo corrieron en modo simulado, sin llamadas a Gemini. 
 
 ## Siguiente paso
 
-En una próxima sesión, activar el modo real con la clave Gemini local y repetir primero una consulta controlada, revisando su fuente y costo antes de ejecutar toda la matriz.
+Contrastar más consultas en modo real con la fuente recuperada y medir por separado los fallos de recuperación y de generación.
