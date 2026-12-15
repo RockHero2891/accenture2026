@@ -15,6 +15,8 @@ from servicio.logica import responder
     ("¿Tienen WhatsApp?", "https://wa.me/56976543406", "facilitado por Bototum"),
     ("¿Cómo los contrato?", "+56 9 7654 3406", "facilitado por Bototum"),
     ("¿Tocan a beneficio?", "requiere confirmación", "entrevista"),
+    ("¿Por qué se llaman Luma y Litre?", "personalidad", "entrevista"),
+    ("¿Qué canciones forman parte del álbum?", "5. Roble, 6. Coihue y 7. Lenga", "entrevista"),
     ("¿Qué significa Bototum?", "bototos", "entrevista"),
     ("¿Qué significa pangui en Pehuén?", "puma", "entrevista"),
     ("¿Por qué dura tanto Roble?", "cuatro movimientos", "entrevista"),

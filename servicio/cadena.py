@@ -8,9 +8,9 @@ from servicio.seguridad import normalizar
 
 # Vocabulario del sitio para la búsqueda local sin embeddings de Gemini.
 TEMAS = {
-    "nombre": "significa bototum|nombre (de )?bototum|nombre de la banda|por que (se llaman|bototum)|bototos|chaquetum|brototum",
+    "nombre": "significa bototum|nombre (de )?bototum|nombre de la banda|por que (se llaman bototum|bototum)|bototos|chaquetum|brototum",
     "encuentro": "conocieron|banda anterior|tocaban juntos",
-    "alias": "apodos|seudonimos|nombres artisticos|por que .*luma|eligieron .*litre",
+    "alias": "apodos|seudonimos|nombres artisticos|por que .*(luma|litre)|eligieron .*(luma|litre)",
     "influencias": "influencias|jaivas|referentes",
     "componer": "componen|composicion|primero|eligieron .*arbol|seleccionaron|escogieron|proceso creativo|surgio el bosque",
     "mensaje": "mensaje|transmitir|conciencia|cuidado del bosque",
