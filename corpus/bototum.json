@@ -6,43 +6,48 @@
   },
   {
     "id": "ep_el_bosque",
-    "fuente": "Sitio oficial de Bototum: https://bototum.cl/",
-    "contenido": "El Bosque es el primer EP conceptual de Bototum. Su orden de canciones y especies asociadas es: Boldo, Peumus boldus; Pehuén, Araucaria araucana; Alerce, Fitzroya cupressoides; Arrayán, Luma apiculata; Coihue, Nothofagus dombeyi; y Lenga, Nothofagus pumilio. El recorrido reúne seis canciones inspiradas en árboles nativos de Chile y dura 23 minutos y 35 segundos en total."
+    "fuente": "Bototum · entrevista con Gabriel Muñoz · orden de los audios de la banda",
+    "contenido": "El Bosque es el primer álbum conceptual de Bototum. La versión de la banda reúne siete canciones inspiradas en árboles nativos de Chile. El orden es 1. Boldo, 2. Pehuén, 3. Alerce, 4. Arrayán, 5. Roble, 6. Coihue y 7. Lenga. Los siete audios suman aproximadamente 33 minutos y 15 segundos. La edición anterior de seis temas duraba 23:35."
   },
   {
     "id": "cancion_boldo",
     "fuente": "Sitio oficial de Bototum: https://bototum.cl/ — ficha de Boldo",
-    "contenido": "La primera canción del EP El Bosque se titula Boldo. Su nombre botánico es Peumus boldus y dura 3 minutos y 10 segundos. La ficha artística dice: Raíz, pulso y memoria abren el sendero."
+    "contenido": "La primera canción del álbum El Bosque se titula Boldo. Su nombre botánico es Peumus boldus y dura 3 minutos y 10 segundos. La ficha artística dice: Raíz, pulso y memoria abren el sendero."
   },
   {
     "id": "cancion_pehuen",
     "fuente": "Sitio oficial de Bototum: https://bototum.cl/ — ficha de Pehuén",
-    "contenido": "La segunda canción del EP El Bosque se titula Pehuén. Está asociada a la especie Araucaria araucana y dura 5 minutos y 53 segundos. La ficha artística menciona altura, tensión y permanencia sobre la cordillera."
+    "contenido": "La segunda canción del álbum El Bosque se titula Pehuén. Está asociada a la especie Araucaria araucana y dura 5 minutos y 53 segundos. La ficha artística menciona altura, tensión y permanencia sobre la cordillera."
   },
   {
     "id": "cancion_alerce",
     "fuente": "Sitio oficial de Bototum: https://bototum.cl/ — ficha de Alerce",
-    "contenido": "La tercera canción del EP El Bosque se titula Alerce. Está asociada a Fitzroya cupressoides y dura 4 minutos y 29 segundos. Su imagen es el tiempo profundo entre capas de sonido."
+    "contenido": "La tercera canción del álbum El Bosque se titula Alerce. Está asociada a Fitzroya cupressoides y dura 4 minutos y 29 segundos. Su imagen es el tiempo profundo entre capas de sonido."
   },
   {
     "id": "cancion_arrayan",
     "fuente": "Sitio oficial de Bototum: https://bototum.cl/ — ficha de Arrayán",
-    "contenido": "La cuarta canción del EP El Bosque se titula Arrayán. Está asociada a Luma apiculata y dura 3 minutos y 42 segundos. Evoca una corteza encendida en un bosque húmedo."
+    "contenido": "La cuarta canción del álbum El Bosque se titula Arrayán. Está asociada a Luma apiculata y dura 3 minutos y 42 segundos. Evoca una corteza encendida en un bosque húmedo."
+  },
+  {
+    "id": "cancion_roble",
+    "contenido": "Roble (Nothofagus obliqua) ya está disponible para escuchar. Es la quinta canción de El Bosque y dura unos 9 minutos y 37 segundos. Su suite de cuatro movimientos recorre etapas de crecimiento del bosque y los nombres que reciben en distintos saberes, incluido el mapudungun. Su final invita a seguir, por eso enlaza Arrayán con Coihue.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz"
   },
   {
     "id": "cancion_coihue",
-    "fuente": "Sitio oficial de Bototum: https://bototum.cl/ — ficha de Coihue",
-    "contenido": "La quinta canción del EP El Bosque se titula Coihue. Está asociada a Nothofagus dombeyi y dura 3 minutos y 27 segundos. Evoca masa, viento y movimiento."
+    "fuente": "Bototum · actualización de la banda y orden de los siete archivos de audio · Sitio oficial de Bototum: https://bototum.cl/ — ficha de Coihue",
+    "contenido": "La sexta canción del álbum El Bosque se titula Coihue. Está asociada a Nothofagus dombeyi y dura 3 minutos y 27 segundos. Evoca masa, viento y movimiento."
   },
   {
     "id": "cancion_lenga",
-    "fuente": "Sitio oficial de Bototum: https://bototum.cl/ — ficha de Lenga",
-    "contenido": "La sexta canción del EP El Bosque se titula Lenga. Está asociada a Nothofagus pumilio y dura 2 minutos y 54 segundos. Cierra el recorrido con el límite del bosque y las brasas."
+    "fuente": "Bototum · actualización de la banda y orden de los siete archivos de audio · Sitio oficial de Bototum: https://bototum.cl/ — ficha de Lenga",
+    "contenido": "La séptima canción del álbum El Bosque se titula Lenga. Está asociada a Nothofagus pumilio y dura 2 minutos y 54 segundos. Cierra el recorrido con el límite del bosque y las brasas."
   },
   {
     "id": "prensa_supersonic",
     "fuente": "Supersonic Press, nota sobre Bototum, publicada el 27-11-2026: https://supersonicpress.cl/nota?id=bototum-rock-progresivo-y-folclor-chileno-en-un-viaje-por-el-bosque-nativo",
-    "contenido": "Supersonic Press presentó a Bototum como un power dúo que lanzó El Bosque, un EP conceptual de seis canciones que combina rock progresivo y folclor chileno, con inspiración en la naturaleza y árboles nativos. Esta es una síntesis atribuida de la cobertura periodística, no una declaración oficial de la banda."
+    "contenido": "Supersonic Press presentó a Bototum como un power dúo que lanzó El Bosque, entonces un EP conceptual de seis canciones que combina rock progresivo y folclor chileno, con inspiración en la naturaleza y árboles nativos. Esta es una síntesis atribuida de la cobertura periodística, no una declaración oficial de la banda."
   },
   {
     "id": "origen",
@@ -51,8 +56,8 @@
   },
   {
     "id": "futuro",
-    "fuente": "Supersonic Press, nota sobre Bototum, publicada el 27-11-2026: https://supersonicpress.cl/nota?id=bototum-rock-progresivo-y-folclor-chileno-en-un-viaje-por-el-bosque-nativo",
-    "contenido": "El 27 de noviembre de 2026, Supersonic Press informó que había un séptimo tema en desarrollo. La nota no confirma título ni fecha de estreno. El medio también menciona el CD como posibilidad, sin anunciar su venta."
+    "fuente": "Supersonic Press, nota sobre Bototum, publicada el 27-11-2026: https://supersonicpress.cl/nota?id=bototum-rock-progresivo-y-folclor-chileno-en-un-viaje-por-el-bosque-nativo · actualización de Bototum",
+    "contenido": "El 27 de noviembre de 2026, Supersonic Press informó que había un séptimo tema en desarrollo. La banda confirmó después que ese tema, Roble, ya está terminado y ocupa el quinto lugar. El medio también menciona el CD como posibilidad, sin anunciar su venta."
   },
   {
     "id": "roles",
@@ -66,13 +71,13 @@
   },
   {
     "id": "escucha",
-    "fuente": "Sitio oficial de Bototum: https://bototum.cl/",
-    "contenido": "Puedes escuchar El Bosque completo en https://bototum.cl/ con el botón Escuchar el EP. Las grabaciones del sitio son demos en desarrollo y pueden cambiar. El reproductor permite ver letras, ajustar volumen, cambiar el orden y repetir una canción o el EP."
+    "fuente": "Bototum · entrevista con Gabriel Muñoz · https://bototum.cl/",
+    "contenido": "Puedes escuchar El Bosque en https://bototum.cl/. Roble ya está disponible. El reproductor permite ver letras, ajustar el volumen, cambiar el orden y repetir una canción o el álbum."
   },
   {
     "id": "pelicula",
     "fuente": "Sitio oficial de Bototum: https://bototum.cl/",
-    "contenido": "La película de El Bosque anima la portada y acompaña las seis canciones sin cortes con imágenes de paisaje, bosque y fuego. Puedes verla desde la sección Película de bototum.cl o en YouTube: https://www.youtube.com/watch?v=x9SoOFpPmtM"
+    "contenido": "La película de El Bosque anima la portada y acompaña las seis canciones de la versión original sin cortes con imágenes de paisaje, bosque y fuego. Puedes verla desde la sección Película de bototum.cl o en YouTube: https://www.youtube.com/watch?v=x9SoOFpPmtM"
   },
   {
     "id": "fisico",
@@ -131,8 +136,8 @@
   },
   {
     "id": "glosa_pangue",
-    "contenido": "Pangue es un nombre de la planta conocida como nalca. Pangi significa puma. Son voces distintas. La letra de Pehuén usa pangue.",
-    "fuente": "Ministerio del Medio Ambiente · https://metadatos.mma.gob.cl/sinia/Documento_Fichas.pdf#page=46 · Diccionario mapudungun-español, Biblioteca Nacional de Chile · https://www.bibliotecanacional.gob.cl/sites/www.bibliotecanacional.gob.cl/files/2022-08/Diccionario-mapudungun-espanol-espanol-mapudungun.pdf#page=206"
+    "contenido": "En Pehuén, «Manque, pangui» evoca al cóndor y al puma. La banda confirma que pangui se refiere al puma. El diccionario registra la forma pangi. Pangue también designa la nalca en otro contexto.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz · Ministerio del Medio Ambiente · https://metadatos.mma.gob.cl/sinia/Documento_Fichas.pdf#page=46 · Diccionario mapudungun-español, Biblioteca Nacional de Chile · https://www.bibliotecanacional.gob.cl/sites/www.bibliotecanacional.gob.cl/files/2022-08/Diccionario-mapudungun-espanol-espanol-mapudungun.pdf#page=206"
   },
   {
     "id": "glosa_lawan",
@@ -152,7 +157,7 @@
   {
     "id": "lectura_pehuen",
     "fuente": "Lectura creativa propuesta para Bototum · docs/bosque.md · https://github.com/RockHero2891/accenture2026/blob/main/docs/bosque.md#lecturas",
-    "contenido": "Lectura artística propuesta para Pehuén. La semilla empuja la roca. Entre el vuelo del cóndor y la hoja de pangue que recoge la lluvia cabe un bosque entero. Mongen es aquí el instante en que algo pequeño se atreve a nacer."
+    "contenido": "Lectura artística propuesta para Pehuén. La semilla empuja la roca. Entre el vuelo del cóndor y el paso silencioso del puma cabe un bosque entero. Mongen es aquí el instante en que algo pequeño se atreve a nacer."
   },
   {
     "id": "lectura_alerce",
@@ -181,7 +186,7 @@
   },
   {
     "id": "identidad",
-    "contenido": "Bototum es un power dúo independiente chileno de Michaihue y Hualpén, en el Biobío. Nació en diciembre de 2025. Para el EP El Bosque, Gabriel Muñoz se presenta como Luma y Felipe Pradel como Litre. El dúo busca un sonido expansivo con dos músicos y combina rock progresivo y folclor chileno.",
+    "contenido": "Bototum es un power dúo independiente chileno de San Pedro de la Paz y Hualpén, en el Biobío. Nació en diciembre de 2025. Para el álbum El Bosque, Gabriel Muñoz se presenta como Luma y Felipe Pradel como Litre. El dúo busca un sonido expansivo con dos músicos y combina rock progresivo y folclor chileno.",
     "fuente": "Bototum · presentación de El Bosque aportada por la banda"
   },
   {
@@ -191,7 +196,82 @@
   },
   {
     "id": "narrativa",
-    "contenido": "Bototum concibió El Bosque como una historia en seis capítulos. Boldo abre con raíz, pulso y memoria. Pehuén aporta altura, tensión y permanencia. Alerce evoca el tiempo profundo. Arrayán une corteza encendida y bosque húmedo. Coihue trae masa, viento y movimiento. Lenga marca el límite del bosque y cierra el viaje.",
+    "contenido": "Bototum concibió El Bosque como una historia en siete capítulos. Boldo abre con raíz, pulso y memoria. Pehuén aporta altura, tensión y permanencia. Alerce evoca el tiempo profundo. Arrayán une corteza encendida y bosque húmedo. Roble ocupa el quinto lugar. Coihue trae masa, viento y movimiento. Lenga marca el límite del bosque y cierra el viaje.",
     "fuente": "Bototum · presentación de El Bosque aportada por la banda"
+  },
+  {
+    "id": "nombre",
+    "contenido": "El nombre Bototum nació en 2025 como un saludo entre Gabriel y Felipe. Los dos llegaron con bototos idénticos y luego con chaquetas iguales. Jugaban a latinizar palabras, de ahí «Bototum» y «Chaquetum». A Gabriel le quedó sonando Bototum. El nombre acompaña al dúo más allá de El Bosque.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz"
+  },
+  {
+    "id": "encuentro",
+    "contenido": "Gabriel Muñoz y Felipe Pradel se conocieron en 2024 en otra banda de rock progresivo. Gabriel llevaba años allí como guitarrista principal y corista, y participaba en la instrumentación, los arreglos y la producción musical y visual.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz"
+  },
+  {
+    "id": "alias",
+    "contenido": "Gabriel eligió Luma y Litre para El Bosque por cómo suenan juntos y por los rasgos que reconocía en cada árbol y en la personalidad de cada músico. Luma es Gabriel Muñoz y Litre es Felipe Pradel.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz"
+  },
+  {
+    "id": "influencias",
+    "contenido": "Luma destaca la música de tradición escrita de distintos períodos. Entre las influencias de Litre están Los Jaivas.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz"
+  },
+  {
+    "id": "componer",
+    "contenido": "Litre llevaba tiempo imaginando El Bosque. Primero vino el concepto, después la música y finalmente las letras. Al escuchar los arreglos, Litre iba reconociendo el árbol que le sugería cada pieza y consideraba su lugar en los relatos y la cosmovisión mapuche.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz"
+  },
+  {
+    "id": "mensaje",
+    "contenido": "Bototum invita a reconocer y cuidar el bosque nativo. Busca que quien escucha perciba su fragilidad y descubra también su belleza, su musicalidad, su historia, su peso cultural y su poesía.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz"
+  },
+  {
+    "id": "proyectos",
+    "contenido": "El Bosque es el primer álbum conceptual de Bototum. Podrían sumarse más árboles. El dúo también quiere explorar otros conceptos en obras futuras.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz"
+  },
+  {
+    "id": "directo",
+    "contenido": "En vivo, Luma toca la guitarra y canta. Litre toca el bajo y hace coros. El dúo usa pistas de acompañamiento para reproducir las demás capas de la instrumentación.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz"
+  },
+  {
+    "id": "viajes",
+    "contenido": "Bototum sale desde Hualpén y San Pedro de la Paz. Hay disposición para viajar al extranjero. El traslado se acuerda con la organización. Para coordinar, llama al +56 9 7654 3406 o escribe por WhatsApp a https://wa.me/56976543406.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz"
+  },
+  {
+    "id": "duracion_show",
+    "contenido": "La presentación en vivo se estima en 30 a 40 minutos. El formato y la duración pueden adaptarse al evento. Para coordinar, llama al +56 9 7654 3406 o escribe por WhatsApp a https://wa.me/56976543406.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz"
+  },
+  {
+    "id": "beneficio",
+    "contenido": "Bototum evalúa invitaciones a beneficio según su disponibilidad. Puede apoyar causas de salud, recuperación de espacios públicos, actividades para niños y ayuda a personas en situación de calle. Cada participación requiere confirmación. Para coordinar, llama al +56 9 7654 3406 o escribe por WhatsApp a https://wa.me/56976543406.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz"
+  },
+  {
+    "id": "equipo",
+    "contenido": "Bototum cuenta con equipo propio. Idealmente, la organización facilita un backline básico para dos músicos y el traslado. Los detalles técnicos y logísticos son conversables. Para coordinar, llama al +56 9 7654 3406 o escribe por WhatsApp a https://wa.me/56976543406.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz"
+  },
+  {
+    "id": "tarifas",
+    "contenido": "Bototum no publica una tarifa de referencia. La banda conversa directamente con la organización para evaluar el presupuesto disponible y las condiciones del evento. Para coordinar, llama al +56 9 7654 3406 o escribe por WhatsApp a https://wa.me/56976543406.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz"
+  },
+  {
+    "id": "agenda",
+    "contenido": "Conviene contactar con la mayor anticipación posible. Bototum también puede evaluar reemplazos de última hora según disponibilidad. Para coordinar, llama al +56 9 7654 3406 o escribe por WhatsApp a https://wa.me/56976543406.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz"
+  },
+  {
+    "id": "eventos",
+    "contenido": "Bototum recibe propuestas para todo tipo de eventos y se reserva la decisión de participar en cada uno. Para coordinar, llama al +56 9 7654 3406 o escribe por WhatsApp a https://wa.me/56976543406.",
+    "fuente": "Bototum · entrevista con Gabriel Muñoz"
   }
 ]

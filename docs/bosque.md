@@ -50,9 +50,9 @@ Manque en Pehuén puede leerse como mañke, cóndor. Se conserva la escritura de
 
 Diccionario mapudungun.cl · https://mapudungun.cl/nemul/ma%C3%B1ke.html
 
-## Pangue
+## Pangui
 
-Pangue es un nombre de la planta conocida como nalca. Pangi significa puma. Son voces distintas. La letra de Pehuén usa pangue.
+En Pehuén, «Manque, pangui» evoca al cóndor y al puma. La banda confirma que pangui se refiere al puma. El diccionario registra la forma pangi. Pangue también designa la nalca en otro contexto.
 
 Ministerio del Medio Ambiente · https://metadatos.mma.gob.cl/sinia/Documento_Fichas.pdf#page=46 · Diccionario mapudungun-español, Biblioteca Nacional de Chile · https://www.bibliotecanacional.gob.cl/sites/www.bibliotecanacional.gob.cl/files/2022-08/Diccionario-mapudungun-espanol-espanol-mapudungun.pdf#page=206
 
@@ -68,13 +68,19 @@ Ketri y kolumamüll aparecen en Arrayán. La UMCE registra Quëtri y colli-mamë
 
 Jardín Botánico UMCE · https://jardinbotanico.umce.cl/images/fichas-especies-umce/Fichas%20especies-UMCE-Arrayan.pdf#page=1
 
+## Roble
+
+Roble (Nothofagus obliqua) ya está disponible para escuchar. Es la quinta canción de El Bosque y dura unos 9 minutos y 37 segundos. Su suite de cuatro movimientos recorre etapas de crecimiento del bosque y los nombres que reciben en distintos saberes, incluido el mapudungun. Su final invita a seguir, por eso enlaza Arrayán con Coihue.
+
+Bototum · entrevista con Gabriel Muñoz
+
 ## Lecturas
 
 Propuestas creativas para las canciones. No se atribuyen a la tradición mapuche ni a una declaración previa de los músicos.
 
 Lectura artística propuesta para Boldo. Antes de oír el bosque se oye un latido bajo la tierra. Boldo abre el viaje como si una raíz tanteara el suelo en busca de la memoria de quienes pasaron por ahí.
 
-Lectura artística propuesta para Pehuén. La semilla empuja la roca. Entre el vuelo del cóndor y la hoja de pangue que recoge la lluvia cabe un bosque entero. Mongen es aquí el instante en que algo pequeño se atreve a nacer.
+Lectura artística propuesta para Pehuén. La semilla empuja la roca. Entre el vuelo del cóndor y el paso silencioso del puma cabe un bosque entero. Mongen es aquí el instante en que algo pequeño se atreve a nacer.
 
 Lectura artística propuesta para Alerce. Lawán es un abuelo al que le hacemos preguntas demasiado breves. Para escuchar una sola de sus respuestas tendríamos que quedarnos quietos durante siglos.
 

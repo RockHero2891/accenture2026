@@ -15,7 +15,7 @@ from pathlib import Path
 from verificar_readme import cuerpo_de
 
 PUERTO = 8000
-PREGUNTA = "¿Qué canciones forman parte del EP El Bosque?"
+PREGUNTA = "¿Qué canciones forman parte del álbum El Bosque?"
 
 
 def lineas_de_codigo(texto, clave, contiene=None):
@@ -158,7 +158,7 @@ def recorrido():
                 return resultados
             respuesta = pedir("/consultas", {"pregunta": PREGUNTA})
             fuentes = respuesta.get("fuentes", [])
-            informar(resultados, "FRIO-5", "consulta", bool(respuesta.get("respuesta")) and any("https://bototum.cl/" in fuente for fuente in fuentes), f"respuesta recibida; {len(fuentes)} fuente(s)")
+            informar(resultados, "FRIO-5", "consulta", bool(respuesta.get("respuesta")) and "Roble" in respuesta["respuesta"] and any("orden de los audios" in fuente for fuente in fuentes), f"respuesta recibida; {len(fuentes)} fuente(s)")
         except Exception as error:
             informar(resultados, "FRIO-5", "consulta", False, f"{type(error).__name__}: {error}")
         finally:

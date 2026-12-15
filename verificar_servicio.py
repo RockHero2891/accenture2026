@@ -56,13 +56,13 @@ def ca_01():
         return ok, f"estado {respuesta.status_code}, campos {sorted(datos)}"
 
     return _con_respuesta_simulada(
-        {"respuesta": "El Bosque contiene seis canciones.", "fuentes": ["Sitio oficial de Bototum: https://bototum.cl/"]},
+        {"respuesta": "El Bosque contiene siete canciones.", "fuentes": ["Bototum · entrevista con Gabriel Muñoz · orden de los audios de la banda"]},
         prueba,
     )
 
 
 def ca_02():
-    referencia = "Sitio oficial de Bototum: https://bototum.cl/"
+    referencia = "Bototum · entrevista con Gabriel Muñoz · orden de los audios de la banda"
 
     def prueba():
         respuesta = cliente.post("/consultas", json={"pregunta": "¿Qué contiene el EP?"})
@@ -70,7 +70,7 @@ def ca_02():
         return referencia in fuentes, f"fuentes: {fuentes}"
 
     return _con_respuesta_simulada(
-        {"respuesta": "El EP contiene seis canciones.", "fuentes": [referencia]}, prueba
+        {"respuesta": "El álbum contiene siete canciones.", "fuentes": [referencia]}, prueba
     )
 
 

@@ -24,10 +24,10 @@ def inicio():
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Asistente Bototum</title>
 <main><h1>Asistente informativo de Bototum</h1>
-<p>Pregunta por la banda o el EP <i>El Bosque</i>. Las respuestas incluyen sus fuentes.</p>
+<p>Pregunta por la banda o el álbum <i>El Bosque</i>. Las respuestas incluyen sus fuentes.</p>
 <form id="consulta"><label for="pregunta">Tu pregunta</label>
 <input id="pregunta" minlength="3" maxlength="500" required
- value="¿Qué canciones forman parte del EP El Bosque?">
+ value="¿Qué canciones forman parte del álbum El Bosque?">
 <button>Preguntar</button></form><pre id="resultado" aria-live="polite"></pre></main>
 <script>
 document.querySelector('#consulta').addEventListener('submit', async (evento) => {

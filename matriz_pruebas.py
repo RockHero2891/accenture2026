@@ -4,7 +4,7 @@ Los resultados esperados se derivan de docs/ficha_diseno_funcional.md y del
 contrato de la API. Se ejecuta en memoria, en modo simulado y sin Gemini.
 """
 
-FUENTE_OFICIAL = "Sitio oficial de Bototum: https://bototum.cl/"
+FUENTE_OFICIAL = "Bototum · entrevista con Gabriel Muñoz · orden de los audios de la banda"
 
 MATRIZ = [
     {
@@ -14,7 +14,7 @@ MATRIZ = [
         "peticion": {
             "metodo": "POST",
             "ruta": "/consultas",
-            "json": {"pregunta": "  ¿QUÉ CANCIONES FORMAN PARTE DEL EP EL BOSQUE?  "},
+            "json": {"pregunta": "  ¿QUÉ CANCIONES FORMAN PARTE DEL ÁLBUM EL BOSQUE?  "},
         },
         "esperado": {
             "estado": 200,

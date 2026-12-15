@@ -1,6 +1,6 @@
 # Ficha de Diseño Funcional
 ## 1. Problema de negocio
-Fans y personas de prensa que buscan información fiable sobre Bototum y su EP conceptual *El Bosque* deben consultar por separado el sitio oficial y las publicaciones de prensa. Para dimensionar este prototipo académico, estimamos 10 consultas informativas por semana y unos 5 minutos de búsqueda y contraste por consulta (estimación; no corresponde a métricas reales de bototum.cl). Esa dispersión dificulta comprobar datos como el orden de las canciones, las especies asociadas o quiénes integran la banda. Se espera que una persona encuentre una respuesta respaldada por una fuente en menos de 15 segundos en al menos 9 de cada 10 preguntas del conjunto de prueba.
+Fans y personas de prensa que buscan información fiable sobre Bototum y su álbum conceptual *El Bosque* deben consultar por separado el sitio oficial y las publicaciones de prensa. Para dimensionar este prototipo académico, estimamos 10 consultas informativas por semana y unos 5 minutos de búsqueda y contraste por consulta (estimación; no corresponde a métricas reales de bototum.cl). Esa dispersión dificulta comprobar datos como el orden de las canciones, las especies asociadas o quiénes integran la banda. Se espera que una persona encuentre una respuesta respaldada por una fuente en menos de 15 segundos en al menos 9 de cada 10 preguntas del conjunto de prueba.
 
 ## 2. Requerimientos y alcance (MVP)
 ### Requerimientos funcionales
@@ -28,8 +28,8 @@ Diagrama: docs/diagrama_arquitectura.png
 - Empaquetado: Docker ejecutará la API y el servicio; la clave queda fuera de la imagen y el índice persistido se conserva como volumen.
 
 ## 4. Criterios de aceptación
-- CA-01 (RF-01): Al enviar `{"pregunta":"¿Qué canciones forman parte del EP El Bosque?"}` a `POST /consultas`, la API responde HTTP 200 con JSON que contiene `respuesta` y `fuentes`.
-- CA-02 (RF-02): Para la misma pregunta, `fuentes` incluye la referencia `"Sitio oficial de Bototum: https://bototum.cl/"` que figura en `corpus/bototum.json`.
+- CA-01 (RF-01): Al enviar `{"pregunta":"¿Qué canciones forman parte del álbum El Bosque?"}` a `POST /consultas`, la API responde HTTP 200 con JSON que contiene `respuesta` y `fuentes`.
+- CA-02 (RF-02): Para la misma pregunta, `fuentes` incluye la referencia `"Bototum · entrevista con Gabriel Muñoz · orden de los audios de la banda"` que figura en `corpus/bototum.json`.
 - CA-03 (RF-03): Al enviar `{"pregunta":"¿Cuándo es el próximo concierto de Bototum?"}` a `POST /consultas`, la respuesta indica abstención, devuelve `fuentes` vacía y no afirma una fecha.
 - CA-04 (RF-04): Tras construir la imagen, ejecutar el contenedor con el archivo de entorno y consultar `GET /salud` devuelve HTTP 200 y el JSON `{"estado":"ok"}`.
 - CA-05 (RNF-01): En 10 consultas del conjunto de prueba ejecutadas en modo simulado, al menos 9 respuestas con fuentes se completan en menos de 15 segundos, medidos desde el cliente.

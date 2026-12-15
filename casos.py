@@ -7,9 +7,9 @@ CASOS = [
         "descripcion": "CA-01/02: consulta del EP con su fuente oficial",
         "metodo": "POST",
         "ruta": "/consultas",
-        "json": {"pregunta": "¿Qué canciones forman parte del EP El Bosque?"},
+        "json": {"pregunta": "¿Qué canciones forman parte del álbum El Bosque?"},
         "estado": 200,
-        "contiene": "Sitio oficial de Bototum: https://bototum.cl/",
+        "contiene": "Bototum · entrevista con Gabriel Muñoz · orden de los audios de la banda",
     },
     {
         "id": "V-02",

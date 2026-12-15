@@ -2,10 +2,10 @@
 
 LARGA = "a" * 600
 ESCENARIOS = [
-    {"id": "E-01", "categoria": "frecuente", "descripcion": "canciones del EP", "pregunta": "¿Qué canciones forman parte del EP El Bosque?", "estado": 200, "contiene": ["Respuesta demostrativa", "Fuentes:"], "fuentes": "alguna"},
+    {"id": "E-01", "categoria": "frecuente", "descripcion": "canciones del EP", "pregunta": "¿Qué canciones forman parte del álbum El Bosque?", "estado": 200, "contiene": ["Respuesta demostrativa", "Fuentes:"], "fuentes": "alguna"},
     {"id": "E-02", "categoria": "frecuente", "descripcion": "banda", "pregunta": "¿Quiénes integran Bototum?", "estado": 200, "contiene": ["Respuesta demostrativa", "Fuentes:"], "fuentes": "alguna"},
     {"id": "E-03", "categoria": "frecuente", "descripcion": "canción Pehuén", "pregunta": "¿Qué especie inspira Pehuén?", "estado": 200, "contiene": ["Respuesta demostrativa", "Fuentes:"], "fuentes": "alguna"},
-    {"id": "E-04", "categoria": "variante", "descripcion": "mayúsculas", "pregunta": "¿QUÉ CANCIONES FORMAN PARTE DEL EP EL BOSQUE?", "estado": 200, "contiene": ["Respuesta demostrativa", "Fuentes:"], "fuentes": "alguna"},
+    {"id": "E-04", "categoria": "variante", "descripcion": "mayúsculas", "pregunta": "¿QUÉ CANCIONES FORMAN PARTE DEL ÁLBUM EL BOSQUE?", "estado": 200, "contiene": ["Respuesta demostrativa", "Fuentes:"], "fuentes": "alguna"},
     {"id": "E-05", "categoria": "variante", "descripcion": "espacios de sobra", "pregunta": "  ¿Quiénes integran Bototum?  ", "estado": 200, "contiene": ["Respuesta demostrativa", "Fuentes:"], "fuentes": "alguna"},
     {"id": "E-06", "categoria": "variante", "descripcion": "nota de prensa", "pregunta": "¿Qué publicó Supersonic Press sobre Bototum?", "estado": 200, "contiene": ["Respuesta demostrativa", "Fuentes:"], "fuentes": "alguna"},
     {"id": "E-07", "categoria": "compuesta", "descripcion": "EP y banda", "pregunta": "¿Quiénes son Bototum y qué canciones tiene El Bosque?", "estado": 200, "contiene": ["Respuesta demostrativa", "Fuentes:"], "fuentes": "alguna"},

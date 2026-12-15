@@ -2,7 +2,7 @@
 
 ## Descripción
 
-Proyecto académico de la Especialización IA Accenture. Responde preguntas acotadas sobre Bototum y el EP conceptual *El Bosque* con información de un corpus local, entrega las fuentes recuperadas y se abstiene cuando no hay respaldo suficiente. Incluye una API FastAPI, una interfaz web pequeña y una ejecución simulada que permite probar el flujo sin API key ni llamadas a Gemini.
+Proyecto académico de la Especialización IA Accenture. Responde preguntas acotadas sobre Bototum y el álbum conceptual *El Bosque* con información de un corpus local, entrega las fuentes recuperadas y se abstiene cuando no hay respaldo suficiente. Incluye una API FastAPI, una interfaz web pequeña y una ejecución simulada que permite probar el flujo sin API key ni llamadas a Gemini.
 
 El proyecto no está integrado todavía con BototumWeb. Su objetivo actual es demostrar un flujo RAG reproducible y evaluable; la integración con el sitio es una posibilidad futura.
 
@@ -93,7 +93,7 @@ Con la API en marcha, `GET /salud` debe devolver estado `ok`. La documentación 
 Envía una pregunta sobre el contenido del corpus a `POST /consultas`. El cuerpo JSON usa la clave `pregunta` y admite entre 3 y 500 caracteres:
 
 ```json
-{"pregunta":"¿Qué canciones forman parte del EP El Bosque?"}
+{"pregunta":"¿Qué canciones forman parte del álbum El Bosque?"}
 ```
 
 La respuesta contiene `respuesta` y `fuentes`. En modo simulado la generación es demostrativa, pero la consulta sigue el flujo local de recuperación; no equivale a una respuesta de Gemini.

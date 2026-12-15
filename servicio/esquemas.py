@@ -9,8 +9,8 @@ class Consulta(BaseModel):
     pregunta: str = Field(
         min_length=3,
         max_length=500,
-        description="Pregunta sobre Bototum y el EP El Bosque, entre 3 y 500 caracteres.",
-        examples=["¿Qué canciones forman parte del EP El Bosque?"],
+        description="Pregunta sobre Bototum y el álbum El Bosque, entre 3 y 500 caracteres.",
+        examples=["¿Qué canciones forman parte del álbum El Bosque?"],
     )
 
 

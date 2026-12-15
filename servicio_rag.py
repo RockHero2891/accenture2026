@@ -349,7 +349,7 @@ def main():
 
     pregunta = args.pregunta
     if pregunta is None:
-        print("Servicio RAG de Bototum — consulta información del EP El Bosque con fuentes.")
+        print("Servicio RAG de Bototum — consulta información del álbum El Bosque con fuentes.")
         print("Escribe /ejemplos para ayuda o /salir para terminar.\n")
         while True:
             try:

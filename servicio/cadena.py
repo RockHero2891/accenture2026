@@ -8,12 +8,28 @@ from servicio.seguridad import normalizar
 
 # Vocabulario del sitio para la búsqueda local sin embeddings de Gemini.
 TEMAS = {
+    "nombre": "significa bototum|nombre (de )?bototum|nombre de la banda|por que (se llaman|bototum)|bototos|chaquetum|brototum",
+    "encuentro": "conocieron|banda anterior|tocaban juntos",
+    "alias": "apodos|seudonimos|nombres artisticos|por que .*luma|eligieron .*litre",
+    "influencias": "influencias|jaivas|referentes",
+    "componer": "componen|composicion|primero|eligieron .*arbol|seleccionaron|escogieron|proceso creativo|surgio el bosque",
+    "mensaje": "mensaje|transmitir|conciencia|cuidado del bosque",
+    "proyectos": "mas arboles|otros conceptos|proximos discos|futuros|otro album|mas canciones",
+    "viajes": "viaj|extranjero|desplazan|trasladan",
+    "duracion_show": "(dura|tiempo|minutos|duracion).*(show|concierto|presentacion|tocata|en vivo|directo)|formatos de duracion",
+    "beneficio": "benefic|solidari|caridad|gratis|gratuit",
+    "equipo": "backline|equipamiento|equipos|rider|requisitos tecnicos",
+    "tarifas": "cobran|tarifa|presupuesto|cachet|cuanto cuesta contratar|precio del show",
+    "agenda": "anticipacion|antelacion|urgente|ultima hora|reemplaz|parchar",
+    "eventos": "tipo de evento|aceptan|eventos privados|escolares|municipales",
+
+    "directo": "backing|pistas de apoyo|en vivo|en directo|en el escenario",
     "contrataciones": "whatsapp|whats app|wasap|wsp|contrat|booking|book the band|cobran|precio del show|tarifa|benefic|presupuesto|invita|cotiz|telefono|celular|llamar|festival|evento|tocata|disponibilidad|presentacion en vivo",
     "contacto": "correo|contact|entrevista|email|mail",
-    "futuro": "septimo|septima|nuevo tema|nueva cancion|cd",
+    "futuro": "nuevo tema|nueva cancion|cd",
     "identidad": "de donde|michaihue|hualpen|seudonimo|alias|nombres artisticos|por que un duo|por que un power duo|donde nacio|donde se formo|de que ciudad",
     "herida": "la herida|incendio|devastacion|fuego|tension ambiental",
-    "narrativa": "capitulos|recorrido narrativo|que historia|cada cancion|cada arbol|seis arboles",
+    "narrativa": "capitulos|recorrido narrativo|que historia|cada cancion|cada arbol|siete arboles",
     "origen": "formo|formaron|nacio|fund|comenzo|partio|origen|biobio|nombre real|nombres reales|gabriel|felipe|desde cuando",
     "prensa_supersonic": "prensa|supersonic|publico",
     "fisico": "vinilo|librillo|fisic|preventa|comprar",
@@ -22,13 +38,17 @@ TEMAS = {
     "roles": "bajo|arreglos|produccion|instrument|escribe|compone|que hace|roles|quien toca",
     "escucha": "escuchar|reproductor|demo|letras|reproducir",
     "concepto": "significa|representa|concepto|fuego|inspiracion|trata",
-    "ep_el_bosque": "canciones|orden|tracklist|cuantos temas|dura el ep|duracion del ep",
+    "ep_el_bosque": "album|cuantos arboles|cuantas pistas|quinta cancion|quinto tema|septima cancion|septimo tema|canciones|orden|tracklist|cuantos temas|dura el ep|duracion del ep",
     "bototum_banda": "integran|integrantes|quienes|duo|genero|estilo|que es bototum",
 }
 
 
 def tema_de(pregunta):
     texto = normalizar(pregunta)
+    if re.search(r"\b(pangui|pangi|puma)\b", texto):
+        return "glosa_pangue"
+    if re.search(r"\broble\b", texto):
+        return "cancion_roble"
     arboles = ("boldo", "pehuen", "alerce", "arrayan", "coihue", "lenga")
     if re.search("interpreta|lectura artistica|simboliza|sentido poetico|representa|inspiracion|trata", texto):
         for arbol in arboles:
@@ -37,7 +57,7 @@ def tema_de(pregunta):
     for nombre, formas in {
         "ketri": "ketri|quetri|kolumamull|kollumamull|palo rojo",
         "mongen": "mongen", "manque": "manque|manke",
-        "pangue": "pangue|pangi", "lawan": "lawan|lahuan|lahual",
+        "pangue": "pangue|pangui|pangi|puma", "lawan": "lawan|lahuan|lahual",
     }.items():
         if re.search(r"\b(?:" + formas + r")\b", texto):
             return "glosa_" + nombre

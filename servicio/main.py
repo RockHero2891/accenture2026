@@ -11,7 +11,7 @@ app = FastAPI(
     title="Asistente informativo de Bototum",
     version="0.1.0",
     description=(
-        "Responde consultas sobre Bototum y el EP El Bosque con información "
+        "Responde consultas sobre Bototum y el álbum El Bosque con información "
         "recuperada de fuentes del proyecto."
     ),
 )
