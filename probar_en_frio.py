@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import textwrap
+import shutil
 import time
 import urllib.request
 from pathlib import Path
@@ -27,9 +28,18 @@ def lineas_de_codigo(texto, clave, contiene=None):
     return []
 
 
+def orden(comando, carpeta):
+    partes = comando.split()
+    if partes[0] != "python":
+        raise ValueError("Se esperaba una orden de Python")
+    interprete = carpeta / "venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    partes[0] = sys.executable if partes[1:3] == ["-m", "venv"] else str(interprete)
+    return partes
+
+
 def ejecutar(comando, carpeta, entorno):
     resultado = subprocess.run(
-        comando.split(), shell=False, cwd=carpeta, env=entorno,
+        orden(comando, carpeta), shell=False, cwd=carpeta, env=entorno,
         capture_output=True, text=True, encoding="utf-8", errors="replace",
     )
     lineas = [linea for linea in (resultado.stdout + resultado.stderr).splitlines() if linea.strip()]
@@ -104,9 +114,10 @@ def recorrido():
         entorno.pop("VIRTUAL_ENV", None)
         entorno.pop("GEMINI_API_KEY", None)
         entorno["PYTHONUTF8"] = "1"
-        entorno["BOTOTUM_MODO_SIMULADO"] = "1"
+        entorno.pop("BOTOTUM_MODO_SIMULADO", None)
         entorno["VECTORSTORE_DIR"] = str(temporal / "vectorstore")
 
+        shutil.copyfile(clon / ".env.example", clon / ".env")
         comandos = lineas_de_codigo(texto, "instalacion")
         if not comandos:
             informar(resultados, "FRIO-2", "instalación", False, "README sin comandos de instalación")
@@ -118,7 +129,7 @@ def recorrido():
             if codigo:
                 informar(resultados, "FRIO-2", "instalación", False, f"{comando!r}: {ultima}")
                 return resultados
-        informar(resultados, "FRIO-2", "instalación", True, f"{len(comandos)} comandos completados")
+        informar(resultados, "FRIO-2", "instalación", True, f"{len(comandos) - 1} comandos de Python completados")
 
         pruebas = lineas_de_codigo(texto, "pruebas", "pytest")
         if not pruebas:
@@ -137,7 +148,7 @@ def recorrido():
             informar(resultados, "FRIO-4", "arranque", False, "README sin comando local de Uvicorn")
             return resultados
         servidor = subprocess.Popen(
-            arranque[0].split(), shell=False, cwd=clon, env=entorno,
+            orden(arranque[0], clon), shell=False, cwd=clon, env=entorno,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         try:
