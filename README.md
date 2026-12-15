@@ -6,6 +6,10 @@ Proyecto académico de la Especialización IA Accenture. Responde preguntas acot
 
 El proyecto no está integrado todavía con BototumWeb. Su objetivo actual es demostrar un flujo RAG reproducible y evaluable; la integración con el sitio es una posibilidad futura.
 
+Prueba «¿En qué año se formó Bototum?», «¿Qué significa mongen en Pehuén?», «¿Cómo es la corteza del arrayán?» o «¿Cuánto cobran por tocar?». En simulación se muestra un fragmento literal seleccionado por vocabulario y coincidencias. Una coincidencia parcial puede ser irrelevante. Gemini realiza búsqueda semántica en modo real.
+
+Consulta la [guía de árboles y glosario](docs/bosque.md). Las referencias de prensa se atribuyen al medio. Las condiciones de contratación requieren confirmación directa.
+
 ## Requisitos
 
 - Python 3.14, la misma versión que utiliza `Dockerfile`.

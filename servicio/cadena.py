@@ -3,6 +3,50 @@
 import json
 import re
 
+from servicio.seguridad import normalizar
+
+
+# Vocabulario del sitio para la búsqueda local sin embeddings de Gemini.
+TEMAS = {
+    "contacto": "correo|contact|contrat|booking|book the band|cobran|precio del show|tarifa|benefic|presupuesto|entrevista|invitar|cotiz|email|mail",
+    "futuro": "septimo|septima|nuevo tema|nueva cancion|cd",
+    "origen": "formo|formaron|nacio|fund|comenzo|partio|origen|de donde|biobio|nombre real|nombres reales|gabriel|felipe|desde cuando",
+    "prensa_supersonic": "prensa|supersonic|publico",
+    "fisico": "vinilo|librillo|fisic|preventa|comprar",
+    "pelicula": "pelicula|video|audiovisual|animacion|portada",
+    "redes": "redes|instagram|facebook|youtube|seguirlos",
+    "roles": "bajo|arreglos|produccion|instrument|escribe|compone|que hace|roles|quien toca",
+    "escucha": "escuchar|reproductor|demo|letras|reproducir",
+    "concepto": "significa|representa|concepto|fuego|inspiracion|trata",
+    "ep_el_bosque": "canciones|orden|tracklist|cuantos temas|dura el ep|duracion del ep",
+    "bototum_banda": "integran|integrantes|quienes|duo|genero|estilo|que es bototum",
+}
+
+
+def tema_de(pregunta):
+    texto = normalizar(pregunta)
+    arboles = ("boldo", "pehuen", "alerce", "arrayan", "coihue", "lenga")
+    if re.search("interpreta|lectura artistica|simboliza|sentido poetico|representa|inspiracion|trata", texto):
+        for arbol in arboles:
+            if re.search(r"\b" + arbol + r"\b", texto):
+                return "lectura_" + arbol
+    for nombre, formas in {
+        "ketri": "ketri|quetri|kolumamull|kollumamull|palo rojo",
+        "mongen": "mongen", "manque": "manque|manke",
+        "pangue": "pangue|pangi", "lawan": "lawan|lahuan|lahual",
+    }.items():
+        if re.search(r"\b(?:" + formas + r")\b", texto):
+            return "glosa_" + nombre
+    for arbol in arboles:
+        if re.search(r"\b" + arbol + r"\b", texto):
+            if re.search("arbol|hoja|corteza|botanica|pinon|semilla|follaje|significa|que es|nombre cientifico|caduc|perenne", texto):
+                return "arbol_" + arbol
+            return "cancion_" + arbol
+    for clave, patron in TEMAS.items():
+        if re.search(r"\b(?:" + patron + ")", texto):
+            return clave
+    return "ep_el_bosque" if "el bosque" in texto else None
+
 
 def recuperar_documentos(vectorstore, pregunta, simulado=False, k=1):
     """Devuelve documentos ordenados por relevancia del índice recibido."""
@@ -10,12 +54,13 @@ def recuperar_documentos(vectorstore, pregunta, simulado=False, k=1):
         return vectorstore.as_retriever(search_kwargs={"k": k}).invoke(pregunta.strip())
 
     todos = vectorstore.get(include=["documents", "metadatas"])
+    tema = tema_de(pregunta)
     palabras = {
         palabra for palabra in re.findall(r"[\wáéíóúñ]+", pregunta.casefold())
         if len(palabra) > 2
     }
     candidatos = [
-        (sum(palabra in texto.casefold() for palabra in palabras), texto, metadata)
+        ((100 if tema and metadata.get("documento_id") == tema else 0) + sum(palabra in texto.casefold() for palabra in palabras), texto, metadata)
         for texto, metadata in zip(todos["documents"], todos["metadatas"])
     ]
     candidatos.sort(key=lambda item: item[0], reverse=True)

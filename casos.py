@@ -16,7 +16,7 @@ CASOS = [
         "descripcion": "CA-03: pregunta sin respaldo, el servicio se abstiene",
         "metodo": "POST",
         "ruta": "/consultas",
-        "json": {"pregunta": "¿En qué año se formó Bototum?"},
+        "json": {"pregunta": "¿Cuándo es el próximo concierto de Bototum?"},
         "estado": 200,
         "contiene": '"fuentes":[]',
     },

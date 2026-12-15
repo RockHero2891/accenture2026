@@ -30,7 +30,7 @@ Diagrama: docs/diagrama_arquitectura.png
 ## 4. Criterios de aceptación
 - CA-01 (RF-01): Al enviar `{"pregunta":"¿Qué canciones forman parte del EP El Bosque?"}` a `POST /consultas`, la API responde HTTP 200 con JSON que contiene `respuesta` y `fuentes`.
 - CA-02 (RF-02): Para la misma pregunta, `fuentes` incluye la referencia `"Sitio oficial de Bototum: https://bototum.cl/"` que figura en `corpus/bototum.json`.
-- CA-03 (RF-03): Al enviar `{"pregunta":"¿En qué año se formó Bototum?"}` a `POST /consultas`, la respuesta indica abstención, devuelve `fuentes` vacía y no afirma un año.
+- CA-03 (RF-03): Al enviar `{"pregunta":"¿Cuándo es el próximo concierto de Bototum?"}` a `POST /consultas`, la respuesta indica abstención, devuelve `fuentes` vacía y no afirma una fecha.
 - CA-04 (RF-04): Tras construir la imagen, ejecutar el contenedor con el archivo de entorno y consultar `GET /salud` devuelve HTTP 200 y el JSON `{"estado":"ok"}`.
 - CA-05 (RNF-01): En 10 consultas del conjunto de prueba ejecutadas en modo simulado, al menos 9 respuestas con fuentes se completan en menos de 15 segundos, medidos desde el cliente.
 - CA-06 (RNF-02): Después de ejecutar 10 consultas identificables, ninguna línea de los logs contiene una pregunta completa ni el contenido completo de un documento; los eventos conservan metadatos, longitudes y conteos.

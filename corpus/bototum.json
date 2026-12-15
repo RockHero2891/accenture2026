@@ -22,26 +22,156 @@
   {
     "id": "cancion_alerce",
     "fuente": "Sitio oficial de Bototum: https://bototum.cl/ — ficha de Alerce",
-    "contenido": "La tercera canción del EP El Bosque se titula Alerce. Está asociada a Fitzroya cupressoides y dura 4 minutos y 29 segundos."
+    "contenido": "La tercera canción del EP El Bosque se titula Alerce. Está asociada a Fitzroya cupressoides y dura 4 minutos y 29 segundos. Su imagen es el tiempo profundo entre capas de sonido."
   },
   {
     "id": "cancion_arrayan",
     "fuente": "Sitio oficial de Bototum: https://bototum.cl/ — ficha de Arrayán",
-    "contenido": "La cuarta canción del EP El Bosque se titula Arrayán. Está asociada a Luma apiculata y dura 3 minutos y 42 segundos."
+    "contenido": "La cuarta canción del EP El Bosque se titula Arrayán. Está asociada a Luma apiculata y dura 3 minutos y 42 segundos. Evoca una corteza encendida en un bosque húmedo."
   },
   {
     "id": "cancion_coihue",
     "fuente": "Sitio oficial de Bototum: https://bototum.cl/ — ficha de Coihue",
-    "contenido": "La quinta canción del EP El Bosque se titula Coihue. Está asociada a Nothofagus dombeyi y dura 3 minutos y 27 segundos."
+    "contenido": "La quinta canción del EP El Bosque se titula Coihue. Está asociada a Nothofagus dombeyi y dura 3 minutos y 27 segundos. Evoca masa, viento y movimiento."
   },
   {
     "id": "cancion_lenga",
     "fuente": "Sitio oficial de Bototum: https://bototum.cl/ — ficha de Lenga",
-    "contenido": "La sexta canción del EP El Bosque se titula Lenga. Está asociada a Nothofagus pumilio y dura 2 minutos y 54 segundos."
+    "contenido": "La sexta canción del EP El Bosque se titula Lenga. Está asociada a Nothofagus pumilio y dura 2 minutos y 54 segundos. Cierra el recorrido con el límite del bosque y las brasas."
   },
   {
     "id": "prensa_supersonic",
     "fuente": "Supersonic Press, nota sobre Bototum, publicada el 27-11-2026: https://supersonicpress.cl/nota?id=bototum-rock-progresivo-y-folclor-chileno-en-un-viaje-por-el-bosque-nativo",
     "contenido": "Supersonic Press presentó a Bototum como un power dúo que lanzó El Bosque, un EP conceptual de seis canciones que combina rock progresivo y folclor chileno, con inspiración en la naturaleza y árboles nativos. Esta es una síntesis atribuida de la cobertura periodística, no una declaración oficial de la banda."
+  },
+  {
+    "id": "origen",
+    "fuente": "Supersonic Press, nota sobre Bototum, publicada el 27-11-2026: https://supersonicpress.cl/nota?id=bototum-rock-progresivo-y-folclor-chileno-en-un-viaje-por-el-bosque-nativo",
+    "contenido": "Según Supersonic Press, Bototum se formó en diciembre de 2025. El medio sitúa la propuesta en el Biobío, Chile. Gabriel Muñoz es Luma y Felipe Pradel es Litre."
+  },
+  {
+    "id": "futuro",
+    "fuente": "Supersonic Press, nota sobre Bototum, publicada el 27-11-2026: https://supersonicpress.cl/nota?id=bototum-rock-progresivo-y-folclor-chileno-en-un-viaje-por-el-bosque-nativo",
+    "contenido": "El 27 de noviembre de 2026, Supersonic Press informó que había un séptimo tema en desarrollo. La nota no confirma título ni fecha de estreno. El medio también menciona el CD como posibilidad, sin anunciar su venta."
+  },
+  {
+    "id": "roles",
+    "fuente": "Sitio oficial de Bototum: https://bototum.cl/",
+    "contenido": "Luma se encarga de la instrumentación, los arreglos y la producción musical y visual. Litre escribe las letras y toca el bajo."
+  },
+  {
+    "id": "concepto",
+    "fuente": "Sitio oficial de Bototum: https://bototum.cl/",
+    "contenido": "El Bosque está pensado para escucharse en orden, desde Boldo hasta Lenga. Cada canción explora la fuerza y espiritualidad de un árbol nativo chileno. El fuego y la devastación del paisaje al final de la obra recuerdan la fragilidad del bosque."
+  },
+  {
+    "id": "escucha",
+    "fuente": "Sitio oficial de Bototum: https://bototum.cl/",
+    "contenido": "Puedes escuchar El Bosque completo en https://bototum.cl/ con el botón Escuchar el EP. Las grabaciones del sitio son demos en desarrollo y pueden cambiar. El reproductor permite ver letras, ajustar volumen, cambiar el orden y repetir una canción o el EP."
+  },
+  {
+    "id": "pelicula",
+    "fuente": "Sitio oficial de Bototum: https://bototum.cl/",
+    "contenido": "La película de El Bosque anima la portada y acompaña las seis canciones sin cortes con imágenes de paisaje, bosque y fuego. Puedes verla desde la sección Película de bototum.cl o en YouTube: https://www.youtube.com/watch?v=x9SoOFpPmtM"
+  },
+  {
+    "id": "fisico",
+    "fuente": "Sitio oficial de Bototum: https://bototum.cl/",
+    "contenido": "La edición física de El Bosque está en desarrollo. Bototum explora un vinilo, arte por especie y un librillo editorial. Las imágenes son conceptuales. No hay preventa ni fecha de lanzamiento confirmada en el sitio. La maqueta 3D del librillo es privada."
+  },
+  {
+    "id": "contacto",
+    "fuente": "Sitio oficial de Bototum: https://bototum.cl/",
+    "contenido": "El correo oficial de contacto de Bototum es bototumoficial@gmail.com. Para proponer una presentación o entrevista puedes escribir a esa dirección. El sitio no confirma tarifas, disponibilidad ni condiciones para eventos a beneficio."
+  },
+  {
+    "id": "redes",
+    "fuente": "Sitio oficial de Bototum: https://bototum.cl/",
+    "contenido": "Canales oficiales de Bototum: Instagram https://www.instagram.com/bototumoficial/ · YouTube https://www.youtube.com/@BototumOficial · Facebook https://www.facebook.com/profile.php?id=61593289470020"
+  },
+  {
+    "id": "arbol_boldo",
+    "contenido": "Boldo (Peumus boldus). Conserva las hojas todo el año. Crecen enfrentadas de dos en dos y de ellas se obtiene la boldina.",
+    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_peumus_boldus.html"
+  },
+  {
+    "id": "arbol_pehuen",
+    "contenido": "Pehuén (Araucaria araucana). Pehuén es un nombre de la araucaria. Sus semillas comestibles son los piñones, ricos en almidón.",
+    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_araucaria_araucana.html"
+  },
+  {
+    "id": "arbol_alerce",
+    "contenido": "Alerce (Fitzroya cupressoides). Es una conífera de hojas persistentes y diminutas, semejantes a escamas. También se conoce como Lahual o Lahuén.",
+    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_fitzroya_cupressoides.html"
+  },
+  {
+    "id": "arbol_arrayan",
+    "contenido": "Arrayán (Luma apiculata). También se llama palo colorado. Su corteza lisa y rojiza se desprende por sectores y deja manchas claras.",
+    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_luma_apiculata.html"
+  },
+  {
+    "id": "arbol_coihue",
+    "contenido": "Coihue (Nothofagus dombeyi). También se escribe coigüe. Mantiene su follaje todo el año. Sus hojas pequeñas crecen alternadas en las ramas.",
+    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_nothofagus_dombeyi.html"
+  },
+  {
+    "id": "arbol_lenga",
+    "contenido": "Lenga (Nothofagus pumilio). A diferencia del coihue, pierde sus hojas cada año. Sus hojas son pequeñas, de forma elíptica y con el borde dentado.",
+    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_nothofagus_pumilio.html"
+  },
+  {
+    "id": "glosa_mongen",
+    "contenido": "Mongen puede entenderse como vida o vivir. En la letra de Pehuén aparece junto a la imagen de una semilla.",
+    "fuente": "Diccionario mapudungun-español, Biblioteca Nacional de Chile · https://www.bibliotecanacional.gob.cl/sites/www.bibliotecanacional.gob.cl/files/2022-08/Diccionario-mapudungun-espanol-espanol-mapudungun.pdf#page=167"
+  },
+  {
+    "id": "glosa_manque",
+    "contenido": "Manque en Pehuén puede leerse como mañke, cóndor. Se conserva la escritura de la letra.",
+    "fuente": "Diccionario mapudungun.cl · https://mapudungun.cl/nemul/ma%C3%B1ke.html"
+  },
+  {
+    "id": "glosa_pangue",
+    "contenido": "Pangue es un nombre de la planta conocida como nalca. Pangi significa puma. Son voces distintas. La letra de Pehuén usa pangue.",
+    "fuente": "MINSAL · https://www.minsal.cl/sites/default/files/files/Libro%20MHT%202010.pdf#page=124 · Diccionario mapudungun-español, Biblioteca Nacional de Chile · https://www.bibliotecanacional.gob.cl/sites/www.bibliotecanacional.gob.cl/files/2022-08/Diccionario-mapudungun-espanol-espanol-mapudungun.pdf#page=206"
+  },
+  {
+    "id": "glosa_lawan",
+    "contenido": "Lawán es la forma usada en la letra de Alerce para dirigirse al árbol. La ficha botánica documenta los nombres Lahual y Lahuén. La grafía de la canción se conserva como uso artístico.",
+    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_fitzroya_cupressoides.html"
+  },
+  {
+    "id": "glosa_ketri",
+    "contenido": "Ketri y kolumamüll aparecen en Arrayán. La UMCE registra Quëtri y colli-mamëll para el arrayán. Esta última expresión se traduce como palo colorado. Se distingue la escritura cantada de la registrada en la ficha.",
+    "fuente": "Jardín Botánico UMCE · https://jardinbotanico.umce.cl/images/fichas-especies-umce/Fichas%20especies-UMCE-Arrayan.pdf#page=1"
+  },
+  {
+    "id": "lectura_boldo",
+    "fuente": "Lectura creativa propuesta para Bototum · docs/bosque.md · https://github.com/RockHero2891/accenture2026/blob/main/docs/bosque.md#lecturas",
+    "contenido": "Lectura artística propuesta para Boldo. Antes de oír el bosque se oye un latido bajo la tierra. Boldo abre el viaje como si una raíz tanteara el suelo en busca de la memoria de quienes pasaron por ahí."
+  },
+  {
+    "id": "lectura_pehuen",
+    "fuente": "Lectura creativa propuesta para Bototum · docs/bosque.md · https://github.com/RockHero2891/accenture2026/blob/main/docs/bosque.md#lecturas",
+    "contenido": "Lectura artística propuesta para Pehuén. La semilla empuja la roca. Entre el vuelo del cóndor y la hoja de pangue que recoge la lluvia cabe un bosque entero. Mongen es aquí el instante en que algo pequeño se atreve a nacer."
+  },
+  {
+    "id": "lectura_alerce",
+    "fuente": "Lectura creativa propuesta para Bototum · docs/bosque.md · https://github.com/RockHero2891/accenture2026/blob/main/docs/bosque.md#lecturas",
+    "contenido": "Lectura artística propuesta para Alerce. Lawán es un abuelo al que le hacemos preguntas demasiado breves. Para escuchar una sola de sus respuestas tendríamos que quedarnos quietos durante siglos."
+  },
+  {
+    "id": "lectura_arrayan",
+    "fuente": "Lectura creativa propuesta para Bototum · docs/bosque.md · https://github.com/RockHero2891/accenture2026/blob/main/docs/bosque.md#lecturas",
+    "contenido": "Lectura artística propuesta para Arrayán. Ketri y kolumamüll suenan como dos llamadas al mismo árbol. Al desprenderse la corteza, el rojo deja asomar otra piel. La memoria también cambia de color."
+  },
+  {
+    "id": "lectura_coihue",
+    "fuente": "Lectura creativa propuesta para Bototum · docs/bosque.md · https://github.com/RockHero2891/accenture2026/blob/main/docs/bosque.md#lecturas",
+    "contenido": "Lectura artística propuesta para Coihue. Un golpe de bajo parece venir de un tronco, hasta que le contestan todas las copas. Coihue imagina cómo sonaría un bosque si pudiera respirar a la vez."
+  },
+  {
+    "id": "lectura_lenga",
+    "fuente": "Lectura creativa propuesta para Bototum · docs/bosque.md · https://github.com/RockHero2891/accenture2026/blob/main/docs/bosque.md#lecturas",
+    "contenido": "Lectura artística propuesta para Lenga. En el límite del bosque, el cobre del otoño se confunde con el resplandor de un incendio. La última nota deja una pregunta abierta. ¿Qué paisaje recibirá la próxima semilla?"
   }
 ]

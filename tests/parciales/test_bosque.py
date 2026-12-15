@@ -1,0 +1,21 @@
+import pytest
+from servicio.logica import responder
+
+
+@pytest.mark.parametrize("pregunta, dato, fuente", [
+    ("¿Cuándo se formó Bototum?", "diciembre de 2025", "supersonicpress.cl"),
+    ("¿Qué significa mongen en Pehuén?", "vida", "bibliotecanacional.gob.cl"),
+    ("¿Qué significa kolumamüll?", "palo colorado", "umce.cl"),
+    ("¿Qué significa Manque?", "cóndor", "mapudungun.cl"),
+    ("¿Qué significa pangue?", "nalca", "minsal.cl"),
+    ("¿Quién es Lawán?", "Alerce", "chilebosque.cl"),
+    ("¿Cómo es la corteza del arrayán?", "rojiza", "chilebosque.cl"),
+    ("¿Qué simboliza Arrayán?", "Lectura artística propuesta", "docs/bosque.md"),
+    ("¿Cuánto dura Arrayán?", "42 segundos", "bototum.cl"),
+    ("¿Cómo los contrato?", "bototumoficial@gmail.com", "bototum.cl"),
+    ("¿Está en preventa el vinilo?", "No hay preventa", "bototum.cl"),
+])
+def test_consulta_publica(monkeypatch, pregunta, dato, fuente):
+    monkeypatch.setenv("BOTOTUM_MODO_SIMULADO", "1")
+    texto, fuentes = responder(pregunta)
+    assert dato in texto and fuente in fuentes[0]

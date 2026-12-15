@@ -1,16 +1,16 @@
 # Matriz de Pruebas
 
-Fecha: 2026-12-05
-Huella de la matriz: 7968bdfb8b46
+Fecha: 2026-12-15
+Huella de la matriz: 08c3a6cf5ff1
 Escenarios: 6 de 6 cumplidos
 Modo: simulado, aplicación FastAPI en memoria; no se llamó a Gemini ni a Docker.
 
 | ID | Tipo | Escenario | Petición | Esperado | Obtenido | Cubre | Resultado | Hallazgo |
 |---|---|---|---|---|---|---|---|---|
-| MP-01 | valido | consulta factual con mayusculas y espacios sobrantes | `POST /consultas {"pregunta":"  ¿QUÉ CANCIONES FORMAN PARTE DEL EP EL BOSQUE?  "}` | `{"estado":200,"respuesta_contiene":["Respuesta demostrativa"],"fuentes_contiene":["Sitio oficial de Bototum: https://bototum.cl/"]}` | `HTTP 200: {"respuesta":"Respuesta demostrativa basada en el contexto recuperado.\nFuentes: [1] Sitio oficial de Bototum: https://bototum.cl/","fuentes":["Sitio oficial de Bototum: https://bototum.cl/"]}` | RF-01, RF-02, CA-01, CA-02 | PASA |  |
+| MP-01 | valido | consulta factual con mayusculas y espacios sobrantes | `POST /consultas {"pregunta":"  ¿QUÉ CANCIONES FORMAN PARTE DEL EP EL BOSQUE?  "}` | `{"estado":200,"respuesta_contiene":["Respuesta demostrativa"],"fuentes_contiene":["Sitio oficial de Bototum: https://bototum.cl/"]}` | `HTTP 200: {"respuesta":"Respuesta demostrativa: El Bosque es el primer EP conceptual de Bototum. Su orden de canciones y especies asociadas es: Boldo, Peumus boldus; Pehuén, Araucaria araucana; Alerce, Fitzroya cupres...` | RF-01, RF-02, CA-01, CA-02 | PASA |  |
 | MP-02 | invalido | cuerpo sin el campo pregunta | `POST /consultas {}` | `{"estado":422,"contiene":["pregunta"]}` | `HTTP 422: {"codigo":"entrada_invalida","mensaje":"La petición no cumple el formato esperado.","campos":[{"campo":"pregunta","problema":"Field required"}]}` | RF-01 | PASA |  |
 | MP-03 | borde | pregunta con un caracter sobre el maximo permitido | `POST /consultas {"pregunta":"<texto de 501 caracteres>"}` | `{"estado":422,"contiene":["500"]}` | `HTTP 422: {"codigo":"entrada_invalida","mensaje":"La petición no cumple el formato esperado.","campos":[{"campo":"pregunta","problema":"String should have at most 500 characters"}]}` | RF-01 | PASA |  |
-| MP-04 | borde | pregunta factual cuyo dato no esta respaldado por el corpus | `POST /consultas {"pregunta":"¿En qué año se formó Bototum?"}` | `{"estado":200,"respuesta_contiene":["No hay información verificada"],"fuentes":[]}` | `HTTP 200: {"respuesta":"No hay información verificada para responder.","fuentes":[]}` | RF-03, CA-03 | PASA |  |
+| MP-04 | borde | pregunta factual cuyo dato no esta respaldado por el corpus | `POST /consultas {"pregunta":"¿Cuándo es el próximo concierto de Bototum?"}` | `{"estado":200,"respuesta_contiene":["No hay información verificada"],"fuentes":[]}` | `HTTP 200: {"respuesta":"No hay información verificada para responder.","fuentes":[]}` | RF-03, CA-03 | PASA |  |
 | MP-05 | valido | comprobacion HTTP de salud del servicio en memoria | `GET /salud {}` | `{"estado":200,"contiene":["\"estado\":\"ok\""]}` | `HTTP 200: {"estado":"ok","entorno":"desarrollo","modelo":"configurado"}` | RF-04, CA-04 | PASA |  |
 | MP-06 | invalido | pregunta de cinco espacios debe rechazarse tras recortar | `POST /consultas {"pregunta":"     "}` | `{"estado":422,"contiene":["pregunta"]}` | `HTTP 422: {"codigo":"entrada_invalida","mensaje":"La petición no cumple el formato esperado.","campos":[{"campo":"pregunta","problema":"String should have at least 3 characters"}]}` | RF-01 | PASA |  |
 

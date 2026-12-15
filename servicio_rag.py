@@ -206,6 +206,16 @@ def responder(pregunta, vectorstore=None, simulado=False, respuesta_simulada=Non
         exigir(str, prompt, "construir_prompt")
 
         inicio_generacion = time.perf_counter()
+        if simulado and respuesta_simulada is None and modelo is None:
+            from servicio.logica import pregunta_sin_respaldo
+
+            abstener = pregunta_sin_respaldo(pregunta)
+            respuesta_simulada = json.dumps({
+                "respuesta": ("No hay información verificada para responder." if abstener
+                              else "Respuesta demostrativa: " + limpios[0].page_content),
+                "abstencion": abstener,
+                "citas": [] if abstener else [1],
+            }, ensure_ascii=False)
         modelo_llm = modelo or _crear_modelo(simulado, respuesta_simulada)
         mensaje = modelo_llm.invoke(prompt)
         tiempos["generacion_ms"] = round((time.perf_counter() - inicio_generacion) * 1000, 2)
@@ -351,7 +361,7 @@ def main():
                 print("Sesión finalizada.")
                 return 0
             if pregunta.lower() in {"/ejemplos", "/help", "ayuda"}:
-                print("Preguntas sugeridas:\n- ¿Qué canciones forman parte de El Bosque?\n- ¿Qué especie inspira Pehuén?\n- ¿Quiénes integran Bototum?\n- ¿Qué publicó Supersonic Press?\n- ¿En qué año se formó Bototum? (debería abstenerse)\n")
+                print("Preguntas sugeridas:\n- ¿Qué canciones forman parte de El Bosque?\n- ¿Qué especie inspira Pehuén?\n- ¿Quiénes integran Bototum?\n- ¿Qué publicó Supersonic Press?\n- ¿Cuándo es el próximo concierto de Bototum? (debería abstenerse)\n")
                 continue
             break
     try:

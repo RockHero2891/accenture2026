@@ -2,19 +2,19 @@ from servicio.logica import pregunta_sin_respaldo
 
 
 def test_detecta_pregunta_por_fecha_de_formacion():
-    assert pregunta_sin_respaldo("¿En qué año se formó Bototum?")
+    assert not pregunta_sin_respaldo("¿En qué año se formó Bototum?")
 
 
 def test_detecta_variante_de_nacimiento():
-    assert pregunta_sin_respaldo("¿En qué año nació Bototum?")
+    assert not pregunta_sin_respaldo("¿En qué año nació Bototum?")
 
 
 def test_detecta_variante_de_inicio():
-    assert pregunta_sin_respaldo("¿En qué año comenzó Bototum?")
+    assert not pregunta_sin_respaldo("¿En qué año comenzó Bototum?")
 
 
 def test_detecta_variante_de_partida():
-    assert pregunta_sin_respaldo("¿Qué año partió Bototum?")
+    assert not pregunta_sin_respaldo("¿Qué año partió Bototum?")
 
 
 def test_no_marca_consulta_factual_como_sin_respaldo():

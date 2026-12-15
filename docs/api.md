@@ -32,7 +32,7 @@ python -c "import httpx; print(httpx.post('http://127.0.0.1:8000/consultas', jso
 
 ```json
 {
-  "respuesta": "Respuesta demostrativa basada en el contexto recuperado.\nFuentes: [1] Sitio oficial de Bototum: https://bototum.cl/",
+  "respuesta": "Respuesta demostrativa: Bototum es un power dúo chileno integrado por Luma y Litre. Su propuesta combina rock progresivo con raíces folclóricas chilenas. El sitio oficial presenta la música y el universo visual de la banda.\nFuentes: [1] Sitio oficial de Bototum: https://bototum.cl/",
   "fuentes": [
     "Sitio oficial de Bototum: https://bototum.cl/"
   ]
@@ -46,8 +46,8 @@ Consultar información de Bototum
 JSON obligatorio con pregunta de 3 a 500 caracteres.
 
 ```bash
-curl -i http://127.0.0.1:8000/consultas -H 'Content-Type: application/json' -d '{"pregunta": "¿En qué año se formó Bototum?"}'
-python -c "import httpx; print(httpx.post('http://127.0.0.1:8000/consultas', json={'pregunta': '¿En qué año se formó Bototum?'}, timeout=60).json())"
+curl -i http://127.0.0.1:8000/consultas -H 'Content-Type: application/json' -d '{"pregunta": "¿Cuándo es el próximo concierto de Bototum?"}'
+python -c "import httpx; print(httpx.post('http://127.0.0.1:8000/consultas', json={'pregunta': '¿Cuándo es el próximo concierto de Bototum?'}, timeout=60).json())"
 ```
 
 ```json
@@ -105,7 +105,27 @@ python -c "import httpx; print(httpx.post('http://127.0.0.1:8000/consultas', jso
 }
 ```
 
-## E-06 · GET /consultas · HTTP 405
+## E-06 · POST /consultas · HTTP 200
+
+Consultar información de Bototum
+
+JSON obligatorio con pregunta de 3 a 500 caracteres.
+
+```bash
+curl -i http://127.0.0.1:8000/consultas -H 'Content-Type: application/json' -d '{"pregunta": "¿En qué año se formó Bototum?"}'
+python -c "import httpx; print(httpx.post('http://127.0.0.1:8000/consultas', json={'pregunta': '¿En qué año se formó Bototum?'}, timeout=60).json())"
+```
+
+```json
+{
+  "respuesta": "Respuesta demostrativa: Según Supersonic Press, Bototum se formó en diciembre de 2025. El medio sitúa la propuesta en el Biobío, Chile. Gabriel Muñoz es Luma y Felipe Pradel es Litre.\nFuentes: [1] Supersonic Press, nota sobre Bototum, publicada el 27-11-2026: https://supersonicpress.cl/nota?id=bototum-rock-progresivo-y-folclor-chileno-en-un-viaje-por-el-bosque-nativo",
+  "fuentes": [
+    "Supersonic Press, nota sobre Bototum, publicada el 27-11-2026: https://supersonicpress.cl/nota?id=bototum-rock-progresivo-y-folclor-chileno-en-un-viaje-por-el-bosque-nativo"
+  ]
+}
+```
+
+## E-07 · GET /consultas · HTTP 405
 
 Método no permitido
 

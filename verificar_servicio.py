@@ -76,7 +76,7 @@ def ca_02():
 
 def ca_03():
     def prueba():
-        respuesta = cliente.post("/consultas", json={"pregunta": "¿En qué año se formó Bototum?"})
+        respuesta = cliente.post("/consultas", json={"pregunta": "¿Cuándo es el próximo concierto de Bototum?"})
         datos = respuesta.json()
         ok = datos["fuentes"] == [] and "año" not in datos["respuesta"].lower()
         return ok, f"fuentes: {datos['fuentes']}; respuesta de abstencion verificada"

@@ -50,7 +50,7 @@ MATRIZ = [
         "peticion": {
             "metodo": "POST",
             "ruta": "/consultas",
-            "json": {"pregunta": "¿En qué año se formó Bototum?"},
+            "json": {"pregunta": "¿Cuándo es el próximo concierto de Bototum?"},
         },
         "esperado": {
             "estado": 200,
