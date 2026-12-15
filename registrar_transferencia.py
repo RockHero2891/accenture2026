@@ -20,7 +20,7 @@ def documento():
     for clave, ruta, problema, marca in t.OBSERVACIONES:
         lineas.append(f"| {clave} | {problema} | {ruta} · `{marca}` |")
     for clave, pregunta in t.SONDAS.items():
-        lineas.append(f"| {clave} | {pregunta} | {t.LIMITACIONES[clave]} · La fuente recuperada no acredita condiciones de contratación. |")
+        lineas.append(f"| {clave} | {pregunta} | {t.LIMITACIONES.get(clave, 'pendiente')} · La fuente recuperada no acredita condiciones de contratación. |")
     return "\n".join(lineas + ["", "Huella " + huella(), ""])
 
 

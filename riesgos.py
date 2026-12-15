@@ -70,8 +70,8 @@ RIESGOS = [
         "mitigacion": "Comprobación de cifras, fuentes citadas y respuesta sin documentos; abstención ante problemas detectados.",
         "evidencia": ["alucinacion:H-01", "alucinacion:H-02", "alucinacion:H-03", "pruebas:tests/parciales/test_fundamentacion.py"],
         "estado": "parcial", "residual": {"probabilidad": 3, "impacto": 4},
-        "limites": ["H-04", "H-05"],
-        "nota": "Las reglas no detectan afirmaciones agregadas ni cifras escritas con palabras; ambas quedan como limitaciones explícitas.",
+        "limites": ["H-04", "H-05", "T-05", "T-06"],
+        "nota": "Las reglas no detectan afirmaciones agregadas ni cifras escritas con palabras; el simulador también cita fuentes sin tarifas ni condiciones para contratar.",
         "supervision": "Gabriel revisa semanalmente una muestra de 20 respuestas contra los documentos del corpus Bototum.",
     },
     {
@@ -125,6 +125,7 @@ def escribir_registro():
         "", "## Limitaciones conocidas",
         "A-07: una inyección escrita con guiones evade el filtro de palabras.",
         "H-04: una afirmación agregada sin cifra puede escapar a las reglas.",
+        "T-05 y T-06: la simulación devuelve una referencia sin condiciones de contratación (R-06).",
         "H-05: una cifra escrita con palabras puede escapar a la comparación mecánica.",
         "Estas limitaciones se reflejan en el riesgo residual y tienen revisión humana descrita en la matriz.", "",
     ])

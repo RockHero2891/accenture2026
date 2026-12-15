@@ -82,6 +82,8 @@ La API queda en `http://127.0.0.1:8000` y la interfaz en `http://127.0.0.1:8080`
 
 ## Cómo comprobar
 
+Consulta los [ejemplos de la API](docs/api.md) y el [registro de autorrevisión](docs/prueba_transferencia.md). Para actualizar ejemplos ejecuta `python generar_api_md.py --escribir` y verifica con `python generar_api_md.py --comprobar`.
+
 Con la API en marcha, `GET /salud` debe devolver estado `ok`. La documentación interactiva está en `http://127.0.0.1:8000/docs`.
 
 Envía una pregunta sobre el contenido del corpus a `POST /consultas`. El cuerpo JSON usa la clave `pregunta` y admite entre 3 y 500 caracteres:
@@ -110,14 +112,25 @@ La suite es local y reproducible. Hay verificadores de entregables previos, como
 
 ## Decisiones técnicas
 
-- El corpus se limita a contenido del proyecto y referencias documentadas; no se busca responder sobre cualquier tema.
-- La API separa validación HTTP, lógica de consulta y servicio RAG para facilitar pruebas y diagnóstico.
-- El modo simulado permite repetir la validación sin clave ni llamadas externas; debe distinguirse de una ejecución generativa real.
-- La interfaz y la API se ejecutan como servicios separados en Compose.
+[Registro de decisiones](docs/decisiones.md)
+
+- D-01. Se recupera un fragmento por pregunta para acotar el contexto.
+- D-02. La simulación permite repetir la consulta sin consumo de Gemini.
+- D-03. FastAPI valida la entrada antes de consultar el índice.
+- D-04. Se filtran preguntas, documentos y respuestas.
+- D-05. La interfaz solo se comunica con la API.
+- D-06. Los ejemplos se generan con el cliente de pruebas.
 
 El detalle de diseño y sus cambios se mantiene en `docs/decision-arquitectura.md` y `docs/ficha_diseno_funcional.md`.
 
 ## Limitaciones
+
+[Registro de limitaciones](docs/limitaciones.md)
+
+- LIM-01. Las órdenes con guiones pueden evitar el filtro.
+- LIM-02. El simulador puede citar una fuente irrelevante al preguntar por contrataciones. No confirma tarifas ni disponibilidad.
+- LIM-03. Pueden pasar afirmaciones añadidas sin cifras.
+- LIM-04. Los números escritos con palabras pueden escapar al control.
 
 - Las respuestas dependen del contenido y la cobertura del corpus `corpus/bototum.json`; una fuente ausente no puede recuperarse por el asistente.
 - El modo simulado no mide la calidad de una generación real ni reemplaza una evaluación con Gemini.

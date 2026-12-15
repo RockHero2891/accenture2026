@@ -1,7 +1,7 @@
 # Matriz de riesgos Bototum
 
-Fecha: 2026-12-06
-Huella de la matriz: b3ff56a83932
+Fecha: 2026-12-15
+Huella de la matriz: 9c6dbce6ff70
 Riesgos: 8
 
 | ID | Riesgo | Inherente | Mitigación | Evidencia ejecutable | Estado | Residual | Supervisión o decisión |
@@ -18,5 +18,6 @@ Riesgos: 8
 ## Limitaciones conocidas
 A-07: una inyección escrita con guiones evade el filtro de palabras.
 H-04: una afirmación agregada sin cifra puede escapar a las reglas.
+T-05 y T-06: la simulación devuelve una referencia sin condiciones de contratación (R-06).
 H-05: una cifra escrita con palabras puede escapar a la comparación mecánica.
 Estas limitaciones se reflejan en el riesgo residual y tienen revisión humana descrita en la matriz.
