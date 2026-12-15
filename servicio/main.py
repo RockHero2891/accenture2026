@@ -7,11 +7,13 @@ from servicio import logica
 from servicio.errores import registrar
 from servicio.esquemas import Consulta, ErrorRespuesta, Respuesta
 
+from interfaz.perfiles import perfil
+
 app = FastAPI(
-    title="Asistente informativo de Bototum",
+    title=f"Asistente informativo de {perfil.etiqueta}",
     version="0.1.0",
     description=(
-        "Responde consultas sobre Bototum y el álbum El Bosque con información "
+        f"Responde consultas sobre {perfil.etiqueta} y el álbum {perfil.album} con información "
         "recuperada de fuentes del proyecto."
     ),
 )
@@ -48,7 +50,7 @@ def salud():
     "/consultas",
     response_model=Respuesta,
     tags=["consultas"],
-    summary="Consultar información de Bototum",
+    summary=f"Consultar información de {perfil.etiqueta}",
     responses=ERRORES_CONSULTA,
 )
 def consultar(consulta: Consulta):

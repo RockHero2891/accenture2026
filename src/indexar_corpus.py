@@ -5,9 +5,10 @@ from dotenv import load_dotenv
 
 
 load_dotenv()
+from interfaz.perfiles import BANDA, perfil
 
 
-RUTA_CORPUS = Path(__file__).resolve().parents[1] / "corpus" / "bototum.json"
+RUTA_CORPUS = Path(__file__).resolve().parents[1] / "corpus" / f"{BANDA}.json"
 RUTA_VECTORSTORE = Path(__file__).resolve().parents[1] / "vectorstore"
 
 
@@ -28,7 +29,7 @@ def indexar_corpus(corpus_path=RUTA_CORPUS, persist_directory=RUTA_VECTORSTORE):
     from servicio_rag import INDEX_PATH, cargar_indice
 
     if corpus_path != RUTA_CORPUS or Path(persist_directory) != RUTA_VECTORSTORE:
-        raise ValueError("El indexador Gate 2 usa corpus/bototum.json y vectorstore/real configurados.")
+        raise ValueError("El indexador Gate 2 usa el corpus activo y vectorstore/real configurados.")
     return cargar_indice(simulado=False)[0]
 
 

@@ -5,6 +5,7 @@ services:
     build: .
     image: bototum-rag/api:0.3
     environment:
+      BANDA: ${BANDA:-bototum}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       ENTORNO: ${ENTORNO:-desarrollo}
       BOTOTUM_MODO_SIMULADO: ${BOTOTUM_MODO_SIMULADO:-1}
@@ -22,6 +23,7 @@ services:
     build: ./interfaz
     image: bototum-rag/interfaz:0.1
     environment:
+      BANDA: ${BANDA:-bototum}
       API_URL: http://api:8000
     ports:
       - "8080:8000"

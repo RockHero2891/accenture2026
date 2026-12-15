@@ -9,8 +9,13 @@ from urllib.request import Request, urlopen
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 
+if __package__:
+    from .perfiles import perfil
+else:
+    from perfiles import perfil
+
 API_URL = os.getenv("API_URL", "http://api:8000").rstrip("/")
-app = FastAPI(title="Interfaz del asistente Bototum", version="0.1.0")
+app = FastAPI(title=f"Interfaz del asistente {perfil.etiqueta}", version="0.1.0")
 
 
 @app.get("/salud")
@@ -20,9 +25,9 @@ def salud():
 
 @app.get("/", response_class=HTMLResponse)
 def inicio():
-    return """<!doctype html>
+    html = """<!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Asistente Bototum</title>
+<title>Asistente @nombre@</title>
 <style>
 body{background:#eef3ed;color:#183828;font:17px/1.5 system-ui;margin:6vh auto;padding:1rem;max-width:760px}
 main{background:white;border-top:6px solid #317052;padding:clamp(18px,5vw,44px);border-radius:16px}
@@ -31,11 +36,11 @@ input,button{font:inherit;padding:10px;border:1px solid #729381;border-radius:6p
 input{width:100%;box-sizing:border-box;margin:6px 0 14px}button{background:#16543a;color:white;cursor:pointer}
 pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#16543a}
 </style>
-<main><h1>Asistente informativo de Bototum</h1>
-<p>Pregunta por la banda o el álbum <i>El Bosque</i>. Las respuestas incluyen sus fuentes.</p>
+<main><h1>Asistente informativo de @nombre@</h1>
+<p>Pregunta por la banda o el álbum <i>@album@</i>. Las respuestas incluyen sus fuentes.</p>
 <form id="consulta"><label for="pregunta">Tu pregunta</label>
 <input id="pregunta" minlength="3" maxlength="500" required
- value="¿Qué canciones forman parte del álbum El Bosque?">
+ value="¿Qué canciones forman parte del álbum @album@?">
 <button>Preguntar</button></form><pre id="resultado" aria-live="polite"></pre></main>
 <script>
 document.querySelector('#consulta').addEventListener('submit', async (evento) => {
@@ -49,11 +54,11 @@ document.querySelector('#consulta').addEventListener('submit', async (evento) =>
     resultado.textContent = response.ok
       ? body.respuesta
       : body.detail || body.detalle || "Consulta fallida";
-    const whatsapp = 'https://wa.me/56976543406';
-    if (response.ok && body.respuesta.includes(whatsapp)) {
+    const whatsapp = '@whatsapp@';
+    if (whatsapp && response.ok && body.respuesta.includes(whatsapp)) {
       const enlace = document.createElement('a');
       enlace.href = whatsapp;
-      enlace.textContent = 'Contactar a Bototum por WhatsApp';
+      enlace.textContent = 'Contactar a @nombre@ por WhatsApp';
       enlace.target = '_blank';
       enlace.rel = 'noopener noreferrer';
       resultado.append(document.createElement('br'), enlace);
@@ -61,6 +66,8 @@ document.querySelector('#consulta').addEventListener('submit', async (evento) =>
   } catch (_) { resultado.textContent = 'No fue posible conectar con el servicio.'; }
 });
 </script></html>"""
+    return (html.replace("@nombre@", perfil.etiqueta).replace("@album@", perfil.album)
+            .replace("@whatsapp@", perfil.whatsapp))
 
 
 @app.get("/preguntar")

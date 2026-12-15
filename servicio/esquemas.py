@@ -3,14 +3,17 @@
 from pydantic import BaseModel, ConfigDict, Field
 
 
+from interfaz.perfiles import perfil
+
+
 class Consulta(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
     pregunta: str = Field(
         min_length=3,
         max_length=500,
-        description="Pregunta sobre Bototum y el álbum El Bosque, entre 3 y 500 caracteres.",
-        examples=["¿Qué canciones forman parte del álbum El Bosque?"],
+        description=f"Pregunta sobre {perfil.etiqueta} y el álbum {perfil.album}, entre 3 y 500 caracteres.",
+        examples=[perfil.pregunta],
     )
 
 

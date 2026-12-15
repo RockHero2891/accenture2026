@@ -4,6 +4,7 @@ import json
 import re
 
 from servicio.seguridad import normalizar
+from interfaz.perfiles import BANDA, PERFILES, perfil
 
 
 # Vocabulario del sitio para la búsqueda local sin embeddings de Gemini.
@@ -45,6 +46,11 @@ TEMAS = {
 
 def tema_de(pregunta):
     texto = normalizar(pregunta)
+    if BANDA != "bototum":
+        for tema, patron in perfil.temas.items():
+            if re.search(patron, texto):
+                return tema
+        return None
     if re.search(r"\b(pangui|pangi|puma)\b", texto):
         return "glosa_pangue"
     if re.search(r"\broble\b", texto):
@@ -74,11 +80,18 @@ def tema_de(pregunta):
 
 def recuperar_documentos(vectorstore, pregunta, simulado=False, k=1):
     """Devuelve documentos ordenados por relevancia del índice recibido."""
+    texto = normalizar(pregunta)
+    for clave, otro in PERFILES.items():
+        if clave != BANDA and any(normalizar(x) in texto for x in
+                                  (otro.nombre, otro.album)):
+            return []
     if not simulado:
         return vectorstore.as_retriever(search_kwargs={"k": k}).invoke(pregunta.strip())
 
     todos = vectorstore.get(include=["documents", "metadatas"])
     tema = tema_de(pregunta)
+    if BANDA != "bototum" and not tema:
+        return []
     palabras = {
         palabra for palabra in re.findall(r"[\wáéíóúñ]+", pregunta.casefold())
         if len(palabra) > 2

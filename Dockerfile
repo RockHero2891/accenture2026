@@ -9,6 +9,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY servicio/ servicio/
+COPY interfaz/perfiles.py ./interfaz/perfiles.py
+COPY corpus/mareacobre.json ./corpus/mareacobre.json
 COPY servicio_rag.py registro_prompts.py ./
 COPY src/indexar_corpus.py src/recuperacion.py ./src/
 COPY corpus/bototum.json ./corpus/bototum.json

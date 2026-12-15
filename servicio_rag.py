@@ -22,15 +22,16 @@ from langchain_core.language_models.fake import FakeListLLM
 from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from src.indexar_corpus import cargar_corpus
-from src.recuperacion import PROMPT_TEMPLATE
+from src.indexar_corpus import cargar_corpus, RUTA_CORPUS
+from interfaz.perfiles import BANDA, perfil
+from src.recuperacion import PROMPT_TEMPLATE, NOMBRE_COLECCION
 
 load_dotenv()
 
 ROOT = Path(__file__).resolve().parent
-CORPUS_PATH = ROOT / "corpus" / "bototum.json"
+CORPUS_PATH = RUTA_CORPUS
 INDEX_PATH = Path(os.getenv("VECTORSTORE_DIR", str(ROOT / "vectorstore")))
-COLLECTION = "bototum_gate2"
+COLLECTION = NOMBRE_COLECCION
 EMBEDDING_MODEL = os.getenv("GEMINI_EMBEDDING_MODEL", "models/gemini-embedding-001")
 CHAT_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
 PROMPT_VERSION = hashlib.sha256(PROMPT_TEMPLATE.encode("utf-8")).hexdigest()[:12]
@@ -190,7 +191,8 @@ def responder(pregunta, vectorstore=None, simulado=False, respuesta_simulada=Non
             }
 
         from registro_prompts import registrar_prompt_version
-        version_prompt = registrar_prompt_version(PROMPT_TEMPLATE)
+        ruta_prompt = None if BANDA == "bototum" else ROOT / "prompts" / f"registro_{BANDA}.json"
+        version_prompt = registrar_prompt_version(PROMPT_TEMPLATE, ruta_prompt)
         evento(auditoria, "consulta_recibida", pregunta_len=len(pregunta))
         estado_indice = "indice_suministrado"
         if vectorstore is None:
@@ -352,7 +354,7 @@ def ejecutar_supervision(aprobacion=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Servicio RAG informativo de Bototum para Gate 2")
+    parser = argparse.ArgumentParser(description=f"Servicio RAG informativo de {perfil.etiqueta}")
     parser.add_argument("--pregunta", help="Pregunta para ejecutar una consulta y salir")
     parser.add_argument("--simulado", action="store_true", help="Usa embeddings y LLM simulados; no consume API")
     parser.add_argument("--supervision", action="store_true", help="Demuestra pausa y reanudación con aprobación humana")
@@ -370,7 +372,7 @@ def main():
 
     pregunta = args.pregunta
     if pregunta is None:
-        print("Servicio RAG de Bototum — consulta información del álbum El Bosque con fuentes.")
+        print(f"Servicio RAG de {perfil.etiqueta} — consulta información del álbum {perfil.album} con fuentes.")
         print("Escribe /ejemplos para ayuda o /salir para terminar.\n")
         while True:
             try:
@@ -382,6 +384,9 @@ def main():
                 print("Sesión finalizada.")
                 return 0
             if pregunta.lower() in {"/ejemplos", "/help", "ayuda"}:
+                if BANDA != "bototum":
+                    print(perfil.pregunta, "¿Quiénes integran la banda?", "¿Cómo contratarla?", sep="\n")
+                    continue
                 print("Preguntas sugeridas:\n- ¿Qué canciones forman parte de El Bosque?\n- ¿Qué especie inspira Pehuén?\n- ¿Quiénes integran Bototum?\n- ¿Qué publicó Supersonic Press?\n- ¿Cuándo es el próximo concierto de Bototum? (debería abstenerse)\n")
                 continue
             break

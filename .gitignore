@@ -20,3 +20,5 @@ Thumbs.db
 
 # Logs
 *.log
+prompts/registro_mareacobre.json
+.env.demo

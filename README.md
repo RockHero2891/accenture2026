@@ -1,6 +1,8 @@
-# Asistente RAG informativo de Bototum
+# BandRAG · Asistente musical de Bototum
 
 ## Descripción
+
+BandRAG usa un mismo asistente para dos bandas, una por ejecución. **Bototum** es el caso real y predeterminado. [Marea Cobre](#dos-bandas-con-el-mismo-servicio) es un ejemplo ficticio para comprobar que cambian el repertorio, las fuentes y el contacto.
 
 Proyecto académico de la Especialización IA Accenture. Responde preguntas acotadas sobre Bototum y el álbum conceptual *El Bosque* con información de un corpus local, entrega las fuentes recuperadas y se abstiene cuando no hay respaldo suficiente. Incluye una API FastAPI, una interfaz web pequeña y una ejecución simulada que permite probar el flujo sin API key ni llamadas a Gemini.
 
@@ -86,6 +88,7 @@ La primera pregunta puede tardar mientras Gemini indexa el corpus. La generació
 | `GEMINI_INPUT_USD_PER_MILLION` | (configuración) | Precio de referencia para estimar tokens de entrada. |
 | `GEMINI_OUTPUT_USD_PER_MILLION` | (configuración) | Precio de referencia para estimar tokens de salida. |
 | `GEMINI_EMBEDDING_USD_PER_MILLION` | (configuración) | Precio de referencia para estimar embeddings. |
+| `BANDA` | (configuración) | `bototum` por defecto o `mareacobre`. Se lee al arrancar. |
 | `BOTOTUM_MODO_SIMULADO` | (configuración) | `1` activa el flujo reproducible sin Gemini; `0` solicita el modo real. |
 | `VECTORSTORE_DIR` | (configuración) | Directorio del índice persistente; por omisión, `vectorstore`. |
 
@@ -173,6 +176,30 @@ La suite es local y reproducible. Hay verificadores de entregables previos, como
 - D-06. Los ejemplos se generan con el cliente de pruebas.
 
 El detalle de diseño y sus cambios se mantiene en `docs/decision-arquitectura.md` y `docs/ficha_diseno_funcional.md`.
+
+## Dos bandas con el mismo servicio
+
+Prueba primero Bototum siguiendo la opción A. Para comparar sin consumir cuota, crea un archivo de texto llamado `.env.demo` en la raíz con estas dos líneas.
+
+```dotenv
+BANDA=mareacobre
+BOTOTUM_MODO_SIMULADO=1
+```
+
+Ejecuta `docker compose --env-file .env.demo up -d --build --wait` y recarga [la interfaz](http://127.0.0.1:8080). Si ya exportaste esas variables en la terminal, tienen prioridad sobre el archivo. También puedes cambiar `BANDA` en el archivo `.env` local para usar la consola de la opción B con `--simulado`.
+
+| Prueba | Bototum | Marea Cobre (ficticia) |
+|---|---|---|
+| Pregunta sugerida al abrir | Siete canciones de El Bosque | Muelle Azul, Radio de Niebla y Última Boya |
+| ¿Quiénes integran la banda? | Luma y Litre | Ada Bruma, Teo Duna e Inés Coral |
+| ¿Cómo contratar a la banda? | Información de contacto de Bototum | Ejemplo ficticio sin contratación real |
+| Pregunta por el álbum de la otra banda | Se abstiene | Se abstiene |
+
+Para volver a Bototum ejecuta `docker compose --env-file .env.example up -d --wait` y recarga la página. No hace falta borrar los volúmenes. Ejecuta la suite del curso con el perfil predeterminado.
+
+Cada perfil en [interfaz/perfiles.py](interfaz/perfiles.py) selecciona un JSON de [corpus](corpus), su propia colección de Chroma, el nombre en el prompt y los ejemplos de consola, web y Swagger. Para añadir otra banda registra una clave simple, crea su JSON con ese nombre y campos `id`, `fuente`, `contenido`, y cópialo en el Dockerfile. Las reglas de búsqueda simulada del perfil relacionan palabras con los identificadores del JSON. Gemini usa búsqueda vectorial.
+
+El perfil se fija al arrancar. Las dos fichas son públicas y están en la misma imagen. Las colecciones separan las búsquedas, pero no ofrecen privacidad entre clientes ni administración multiusuario.
 
 ## Limitaciones
 
