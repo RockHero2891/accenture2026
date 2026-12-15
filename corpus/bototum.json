@@ -178,5 +178,20 @@
     "id": "contrataciones",
     "fuente": "Contacto de contrataciones facilitado por Bototum · correo publicado en https://bototum.cl/",
     "contenido": "Para contrataciones, cotizaciones, festivales o invitaciones a tocar, llama al +56 9 7654 3406, escribe por WhatsApp a https://wa.me/56976543406 o envía un correo a bototumoficial@gmail.com. Indica fecha, ciudad, lugar y si el evento es pagado o a beneficio. La banda debe confirmar disponibilidad, tarifa y condiciones para cada presentación."
+  },
+  {
+    "id": "identidad",
+    "contenido": "Bototum es un power dúo independiente chileno de Michaihue y Hualpén, en el Biobío. Nació en diciembre de 2025. Para el EP El Bosque, Gabriel Muñoz se presenta como Luma y Felipe Pradel como Litre. El dúo busca un sonido expansivo con dos músicos y combina rock progresivo y folclor chileno.",
+    "fuente": "Bototum · presentación de El Bosque aportada por la banda"
+  },
+  {
+    "id": "herida",
+    "contenido": "En La herida, el fuego y la devastación interrumpen la belleza del paisaje. Bototum quiere que al escuchar El Bosque también pensemos en lo frágil que es el bosque nativo. El recorrido une la memoria del territorio, su espiritualidad y las huellas de lo que se ha perdido.",
+    "fuente": "Bototum · presentación de El Bosque aportada por la banda"
+  },
+  {
+    "id": "narrativa",
+    "contenido": "Bototum concibió El Bosque como una historia en seis capítulos. Boldo abre con raíz, pulso y memoria. Pehuén aporta altura, tensión y permanencia. Alerce evoca el tiempo profundo. Arrayán une corteza encendida y bosque húmedo. Coihue trae masa, viento y movimiento. Lenga marca el límite del bosque y cierra el viaje.",
+    "fuente": "Bototum · presentación de El Bosque aportada por la banda"
   }
 ]
