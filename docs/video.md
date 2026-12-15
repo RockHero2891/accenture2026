@@ -19,3 +19,15 @@ Pregunta «¿Cuándo es el próximo concierto de Bototum?». Enseña la abstenci
 ## 1:55–2:00 · Cierre
 
 «Una cita permite revisar la respuesta. La banda confirma las condiciones de cada evento». Los tiempos son orientativos. El respaldo de la demo contiene salidas de prueba y se identifica como tal.
+
+## Caso de borde para mostrar si usas Gemini
+
+En la prueba del 15 de diciembre de 2026 desde un clon del commit `4ce2687`, la primera consulta real terminó con «Gemini no está disponible». Al repetirla se observaron un error 503 y un tiempo de espera agotado antes de obtener una respuesta. Una ejecución posterior por consola confirmó el modelo de respaldo en el registro.
+
+```text
+python servicio_rag.py --pregunta "¿Qué canciones forman parte del álbum El Bosque?"
+```
+
+Con la clave configurada según el [README](../README.md), busca el evento `modelo_utilizado`. En la ejecución `trace-ffbd079f86` respondió `gemini-3.5-flash-lite` con Boldo, Pehuén, Alerce, Arrayán, Roble, Coihue y Lenga. Citó la entrevista sobre el orden de los audios. La respuesta y el modelo pueden variar.
+
+Si el proveedor falla durante la grabación, muestra el error y explica que los tres modelos comparten la clave. Para continuar por consola, agrega `--simulado` al comando y señala el cambio de modo. Consulta el [calendario de retirada de Google](https://ai.google.dev/gemini-api/docs/deprecations) antes de cambiar los modelos.

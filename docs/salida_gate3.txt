@@ -1,0 +1,28 @@
+PASA decisiones 7/7
+PASA mitigaciones 17/17
+PASA servicio 6/6
+PASA dockerfile 1/1
+PASA matriz 6/6
+PASA parciales 5/5
+PASA riesgos 6/6
+PASA readme 8/8
+PASA transferencia 6/6
+PASA ficha 1/1
+PASA frio 5/5
+PASA demo 8/8
+PASA respaldo 8/8
+PASA ia 37/37
+PASA api_md 1/1
+PASA pytest 163/163
+PASA guion 9/9
+PASA stack 7/7
+PASA compose 7/7
+PASA secretos 5/5
+PASA ejecucion 5/5
+PASA registro 6/6
+APRUEBA · 100.00/100 · nota automática 7.0/7
+Docker incluido
+Bloqueos técnicos o archivos ausentes — ninguno
+EVALÚA NC-3 · El docente confirma la modalidad de demostración. El video es opcional según la actualización comunicada por la banda.
+EVALÚA NC-4 · Los datos son reales, públicos o facilitados por Bototum para difusión. La simulación afecta al modelo. El docente debe confirmar la admisibilidad del corpus.
+El resultado no acredita disponibilidad de Gemini, precisión universal, transferencia a otra persona ni compatibilidad con todos los equipos.
