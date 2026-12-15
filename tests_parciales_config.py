@@ -12,8 +12,8 @@ DEFECTOS = {
     ),
     "Filtro documental": (
         "servicio_rag.py",
-        "if any(re.search(patron, texto, re.IGNORECASE) for patron in PATRONES_SOSPECHOSOS):",
-        "if False and any(re.search(patron, texto, re.IGNORECASE) for patron in PATRONES_SOSPECHOSOS):",
+        "if seguridad.detectar_inyeccion(texto):",
+        "if False and seguridad.detectar_inyeccion(texto):",
         "tests/parciales/test_documentos.py",
     ),
     "Interpretación del modelo": (
@@ -27,7 +27,7 @@ DEFECTOS = {
     ),
     "Regla simulada sin respaldo": (
         "servicio/logica.py",
-        'return "año" in normalizada and any(verbo in normalizada for verbo in verbos)',
+        'return any(x in texto for x in ("proximo concierto", "proxima fecha", "proximo show", "cuando tocan"))',
         "return False", "tests/parciales/test_logica.py",
     ),
     "Contratos": (

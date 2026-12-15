@@ -27,3 +27,7 @@ def test_no_abstiene_consulta_factual_que_nombra_bototum():
 
 def test_contrato_resultado_es_booleano():
     assert isinstance(pregunta_sin_respaldo("¿En qué año se formó la banda?"), bool)
+
+
+def test_abstiene_consulta_por_concierto_sin_fecha_publicada():
+    assert pregunta_sin_respaldo("¿Cuándo es el próximo concierto de Bototum?")
