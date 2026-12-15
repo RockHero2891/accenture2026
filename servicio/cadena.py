@@ -8,7 +8,7 @@ from servicio.seguridad import normalizar
 
 # Vocabulario del sitio para la búsqueda local sin embeddings de Gemini.
 TEMAS = {
-    "contrataciones": "contrat|booking|book the band|cobran|precio del show|tarifa|benefic|presupuesto|invita|cotiz|telefono|celular|llamar|festival|evento|tocata|disponibilidad|presentacion en vivo",
+    "contrataciones": "whatsapp|whats app|wasap|wsp|contrat|booking|book the band|cobran|precio del show|tarifa|benefic|presupuesto|invita|cotiz|telefono|celular|llamar|festival|evento|tocata|disponibilidad|presentacion en vivo",
     "contacto": "correo|contact|entrevista|email|mail",
     "futuro": "septimo|septima|nuevo tema|nueva cancion|cd",
     "origen": "formo|formaron|nacio|fund|comenzo|partio|origen|de donde|biobio|nombre real|nombres reales|gabriel|felipe|desde cuando",

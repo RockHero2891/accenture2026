@@ -12,6 +12,7 @@ from servicio.logica import responder
     ("¿Cómo es la corteza del arrayán?", "rojiza", "infor.cl"),
     ("¿Qué simboliza Arrayán?", "Lectura artística propuesta", "docs/bosque.md"),
     ("¿Cuánto dura Arrayán?", "42 segundos", "bototum.cl"),
+    ("¿Tienen WhatsApp?", "https://wa.me/56976543406", "facilitado por Bototum"),
     ("¿Cómo los contrato?", "+56 9 7654 3406", "facilitado por Bototum"),
     ("¿Tocan a beneficio?", "debe confirmar", "facilitado por Bototum"),
     ("¿Cuál es el correo?", "bototumoficial@gmail.com", "bototum.cl"),

@@ -41,6 +41,15 @@ document.querySelector('#consulta').addEventListener('submit', async (evento) =>
     resultado.textContent = response.ok
       ? body.respuesta + (body.fuentes.length ? '\\n\\nFuentes: ' + body.fuentes.join(', ') : '')
       : body.detalle;
+    const whatsapp = 'https://wa.me/56976543406';
+    if (response.ok && body.respuesta.includes(whatsapp)) {
+      const enlace = document.createElement('a');
+      enlace.href = whatsapp;
+      enlace.textContent = 'Contactar a Bototum por WhatsApp';
+      enlace.target = '_blank';
+      enlace.rel = 'noopener noreferrer';
+      resultado.append(document.createElement('br'), enlace);
+    }
   } catch (_) { resultado.textContent = 'No fue posible conectar con el servicio.'; }
 });
 </script></html>"""
