@@ -1,10 +1,10 @@
 <!-- AUTO:INICIO -->
 ## Evidencia automática
 
-- Fecha local: 2026-12-15 18:03 Hora verano Sudamérica Pacífico.
-- Commit de código: `1129cb1` (sin cambios).
+- Fecha local: 2026-12-15 18:07 Hora verano Sudamérica Pacífico.
+- Commit de código: `4ce2687` (sin cambios).
 - Composición saludable: 2 servicios (api, interfaz).
-- Pruebas: 162 passed, 0 failed.
+- Pruebas: 163 passed, 0 failed.
 - Escenarios end-to-end: 14 de 14 por la interfaz.
 - Repetibilidad: dos corridas con los mismos resultados.
 - Modo de recuperación y modelo: simulado; sin llamadas a Gemini.
