@@ -13,7 +13,7 @@ PASA demo 8/8
 PASA respaldo 8/8
 PASA ia 37/37
 PASA api_md 1/1
-PASA pytest 163/163
+PASA pytest 165/165
 PASA guion 9/9
 PASA stack 7/7
 PASA compose 7/7

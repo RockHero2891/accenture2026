@@ -1,8 +1,8 @@
-# Video opcional de Bototum
+# Video opcional de BandRAG · Bototum y Marea Cobre
 
 ## 0:00–0:15 · Objetivo
 
-«Soy Gabriel Muñoz. Un oyente quiere conocer El Bosque y un productor quiere invitar al dúo. El asistente recupera una ficha del proyecto y muestra de dónde obtiene su respuesta».
+«Soy Gabriel Muñoz. Con BandRAG, un oyente puede conocer nuestro álbum El Bosque y un productor puede contactar a Bototum. Voy a mostrar cómo el mismo asistente responde con el repertorio de otra banda».
 
 ## 0:15–0:40 · Puesta en marcha
 
@@ -10,7 +10,9 @@ Muestra el repositorio y ejecuta `docker compose up -d --build --wait` desde la 
 
 ## 0:40–1:10 · Consulta correcta
 
-Abre http://127.0.0.1:8080 y pulsa Preguntar. Enseña Roble en quinto lugar y la fuente. «La simulación muestra el texto seleccionado. Con Gemini, el modelo redacta una respuesta usando el fragmento recuperado». Si muestras una ejecución real, identifica el modo en /salud.
+Abre http://127.0.0.1:8080 y pulsa Preguntar. Enseña Roble en quinto lugar y la fuente. «La simulación muestra el texto seleccionado. Con Gemini, el modelo redacta una respuesta usando el fragmento recuperado».
+
+Inserta un corte grabado con [el perfil ficticio del README](../README.md#dos-bandas-con-el-mismo-servicio). Muestra el reinicio con `docker compose --env-file .env.demo up -d --build --wait` y recarga la interfaz. «Cambié de perfil y reinicié el servicio. Ahora aparecen tres canciones y la fuente es el libreto de Marea Cobre». Pregunta por El Bosque y muestra la abstención. Vuelve al perfil de Bototum para el siguiente segmento.
 
 ## 1:10–1:55 · Bordes y límites
 

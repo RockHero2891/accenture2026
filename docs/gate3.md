@@ -19,7 +19,7 @@ Autoevaluación técnica en simulación. La nota oficial corresponde al evaluado
 | respaldo | 8/8 | `python ensayo_demo.py --comprobar` |
 | ia | 37/37 | `python -m pytest -q test_gate2.py tests/parciales/test_recuperar.py tests/parciales/test_modelo.py tests/parciales/test_bosque.py` |
 | api_md | 1/1 | `python generar_api_md.py --comprobar` |
-| pytest | 163/163 | `python -m pytest -q` |
+| pytest | 165/165 | `python -m pytest -q` |
 | guion | 9/9 | `python medir_guion.py` |
 | stack | 7/7 | `python verificar_stack.py` |
 | compose | 7/7 | `python verificar_entrega.py` |
@@ -51,3 +51,16 @@ EVALÚA NC-3 · El docente confirma la modalidad de demostración. El video es o
 EVALÚA NC-4 · Los datos son reales, públicos o facilitados por Bototum para difusión. La simulación afecta al modelo. El docente debe confirmar la admisibilidad del corpus.
 
 El resultado no acredita disponibilidad de Gemini, precisión universal, transferencia a otra persona ni compatibilidad con todos los equipos.
+
+## Comprobaciones adicionales de BandRAG
+
+La evaluación automática anterior usa Bototum como perfil de referencia. Marea Cobre es una banda inventada para la demostración. Las siguientes consultas reales se realizaron por separado, sin guardar claves. La disponibilidad del proveedor puede cambiar.
+
+| Perfil | Modelo que respondió | Evidencia |
+|---|---|---|
+| Bototum | gemini-3.8-flash | `trace-04967c72ee` · Siete canciones de El Bosque, con Roble en quinto lugar y cita de la entrevista. |
+| Marea Cobre | gemini-3.5-flash-lite | `trace-64fcdfcaa3` · Muelle Azul, Radio de Niebla y Última Boya, con cita del libreto ficticio. |
+
+En Docker se hicieron cuatro consultas por turno al cambiar de Bototum a Marea Cobre y volver a Bototum con los mismos volúmenes. El repertorio, los integrantes y las condiciones de contratación correspondieron al perfil activo. Al preguntar por el álbum del otro perfil el servicio se abstuvo en los tres turnos. El enlace de WhatsApp solo estuvo disponible en Bototum.
+
+Para repetir la comparación consulta el [README](../README.md#dos-bandas-con-el-mismo-servicio). Las pruebas de regresión se ejecutan con `python -m pytest tests/test_bandas.py -q`.
