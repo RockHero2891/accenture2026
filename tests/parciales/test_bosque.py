@@ -7,12 +7,14 @@ from servicio.logica import responder
     ("¿Qué significa mongen en Pehuén?", "vida", "bibliotecanacional.gob.cl"),
     ("¿Qué significa kolumamüll?", "palo colorado", "umce.cl"),
     ("¿Qué significa Manque?", "cóndor", "mapudungun.cl"),
-    ("¿Qué significa pangue?", "nalca", "minsal.cl"),
-    ("¿Quién es Lawán?", "Alerce", "chilebosque.cl"),
-    ("¿Cómo es la corteza del arrayán?", "rojiza", "chilebosque.cl"),
+    ("¿Qué significa pangue?", "nalca", "mma.gob.cl"),
+    ("¿Quién es Lawán?", "Alerce", "infor.cl"),
+    ("¿Cómo es la corteza del arrayán?", "rojiza", "infor.cl"),
     ("¿Qué simboliza Arrayán?", "Lectura artística propuesta", "docs/bosque.md"),
     ("¿Cuánto dura Arrayán?", "42 segundos", "bototum.cl"),
-    ("¿Cómo los contrato?", "bototumoficial@gmail.com", "bototum.cl"),
+    ("¿Cómo los contrato?", "+56 9 7654 3406", "facilitado por Bototum"),
+    ("¿Tocan a beneficio?", "debe confirmar", "facilitado por Bototum"),
+    ("¿Cuál es el correo?", "bototumoficial@gmail.com", "bototum.cl"),
     ("¿Está en preventa el vinilo?", "No hay preventa", "bototum.cl"),
 ])
 def test_consulta_publica(monkeypatch, pregunta, dato, fuente):

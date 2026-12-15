@@ -132,7 +132,7 @@ El detalle de diseño y sus cambios se mantiene en `docs/decision-arquitectura.m
 [Registro de limitaciones](docs/limitaciones.md)
 
 - LIM-01. Las órdenes con guiones pueden evitar el filtro.
-- LIM-02. El simulador puede citar una fuente irrelevante al preguntar por contrataciones. No confirma tarifas ni disponibilidad.
+- LIM-02. El asistente facilita un contacto directo para contrataciones. No confirma tarifas ni disponibilidad.
 - LIM-03. Pueden pasar afirmaciones añadidas sin cifras.
 - LIM-04. Los números escritos con palabras pueden escapar al control.
 

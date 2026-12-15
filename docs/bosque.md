@@ -6,37 +6,37 @@ Las letras de [Bototum](https://bototum.cl/) fijan las grafías artísticas. Las
 
 Boldo (Peumus boldus). Conserva las hojas todo el año. Crecen enfrentadas de dos en dos y de ellas se obtiene la boldina.
 
-Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_peumus_boldus.html
+Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319
 
 ## Pehuén
 
 Pehuén (Araucaria araucana). Pehuén es un nombre de la araucaria. Sus semillas comestibles son los piñones, ricos en almidón.
 
-Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_araucaria_araucana.html
+Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319
 
 ## Alerce
 
 Alerce (Fitzroya cupressoides). Es una conífera de hojas persistentes y diminutas, semejantes a escamas. También se conoce como Lahual o Lahuén.
 
-Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_fitzroya_cupressoides.html
+Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319
 
 ## Arrayán
 
 Arrayán (Luma apiculata). También se llama palo colorado. Su corteza lisa y rojiza se desprende por sectores y deja manchas claras.
 
-Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_luma_apiculata.html
+Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319
 
 ## Coihue
 
 Coihue (Nothofagus dombeyi). También se escribe coigüe. Mantiene su follaje todo el año. Sus hojas pequeñas crecen alternadas en las ramas.
 
-Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_nothofagus_dombeyi.html
+Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319
 
 ## Lenga
 
 Lenga (Nothofagus pumilio). A diferencia del coihue, pierde sus hojas cada año. Sus hojas son pequeñas, de forma elíptica y con el borde dentado.
 
-Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_nothofagus_pumilio.html
+Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319
 
 ## Mongen
 
@@ -54,13 +54,13 @@ Diccionario mapudungun.cl · https://mapudungun.cl/nemul/ma%C3%B1ke.html
 
 Pangue es un nombre de la planta conocida como nalca. Pangi significa puma. Son voces distintas. La letra de Pehuén usa pangue.
 
-MINSAL · https://www.minsal.cl/sites/default/files/files/Libro%20MHT%202010.pdf#page=124 · Diccionario mapudungun-español, Biblioteca Nacional de Chile · https://www.bibliotecanacional.gob.cl/sites/www.bibliotecanacional.gob.cl/files/2022-08/Diccionario-mapudungun-espanol-espanol-mapudungun.pdf#page=206
+Ministerio del Medio Ambiente · https://metadatos.mma.gob.cl/sinia/Documento_Fichas.pdf#page=46 · Diccionario mapudungun-español, Biblioteca Nacional de Chile · https://www.bibliotecanacional.gob.cl/sites/www.bibliotecanacional.gob.cl/files/2022-08/Diccionario-mapudungun-espanol-espanol-mapudungun.pdf#page=206
 
 ## Lawán
 
 Lawán es la forma usada en la letra de Alerce para dirigirse al árbol. La ficha botánica documenta los nombres Lahual y Lahuén. La grafía de la canción se conserva como uso artístico.
 
-Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_fitzroya_cupressoides.html
+Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319
 
 ## Ketri
 

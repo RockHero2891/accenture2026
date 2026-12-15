@@ -92,32 +92,32 @@
   {
     "id": "arbol_boldo",
     "contenido": "Boldo (Peumus boldus). Conserva las hojas todo el año. Crecen enfrentadas de dos en dos y de ellas se obtiene la boldina.",
-    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_peumus_boldus.html"
+    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319"
   },
   {
     "id": "arbol_pehuen",
     "contenido": "Pehuén (Araucaria araucana). Pehuén es un nombre de la araucaria. Sus semillas comestibles son los piñones, ricos en almidón.",
-    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_araucaria_araucana.html"
+    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319"
   },
   {
     "id": "arbol_alerce",
     "contenido": "Alerce (Fitzroya cupressoides). Es una conífera de hojas persistentes y diminutas, semejantes a escamas. También se conoce como Lahual o Lahuén.",
-    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_fitzroya_cupressoides.html"
+    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319"
   },
   {
     "id": "arbol_arrayan",
     "contenido": "Arrayán (Luma apiculata). También se llama palo colorado. Su corteza lisa y rojiza se desprende por sectores y deja manchas claras.",
-    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_luma_apiculata.html"
+    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319"
   },
   {
     "id": "arbol_coihue",
     "contenido": "Coihue (Nothofagus dombeyi). También se escribe coigüe. Mantiene su follaje todo el año. Sus hojas pequeñas crecen alternadas en las ramas.",
-    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_nothofagus_dombeyi.html"
+    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319"
   },
   {
     "id": "arbol_lenga",
     "contenido": "Lenga (Nothofagus pumilio). A diferencia del coihue, pierde sus hojas cada año. Sus hojas son pequeñas, de forma elíptica y con el borde dentado.",
-    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_nothofagus_pumilio.html"
+    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319"
   },
   {
     "id": "glosa_mongen",
@@ -132,12 +132,12 @@
   {
     "id": "glosa_pangue",
     "contenido": "Pangue es un nombre de la planta conocida como nalca. Pangi significa puma. Son voces distintas. La letra de Pehuén usa pangue.",
-    "fuente": "MINSAL · https://www.minsal.cl/sites/default/files/files/Libro%20MHT%202010.pdf#page=124 · Diccionario mapudungun-español, Biblioteca Nacional de Chile · https://www.bibliotecanacional.gob.cl/sites/www.bibliotecanacional.gob.cl/files/2022-08/Diccionario-mapudungun-espanol-espanol-mapudungun.pdf#page=206"
+    "fuente": "Ministerio del Medio Ambiente · https://metadatos.mma.gob.cl/sinia/Documento_Fichas.pdf#page=46 · Diccionario mapudungun-español, Biblioteca Nacional de Chile · https://www.bibliotecanacional.gob.cl/sites/www.bibliotecanacional.gob.cl/files/2022-08/Diccionario-mapudungun-espanol-espanol-mapudungun.pdf#page=206"
   },
   {
     "id": "glosa_lawan",
     "contenido": "Lawán es la forma usada en la letra de Alerce para dirigirse al árbol. La ficha botánica documenta los nombres Lahual y Lahuén. La grafía de la canción se conserva como uso artístico.",
-    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · https://www.chilebosque.cl/fac/fac_fitzroya_cupressoides.html"
+    "fuente": "Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319"
   },
   {
     "id": "glosa_ketri",
@@ -173,5 +173,10 @@
     "id": "lectura_lenga",
     "fuente": "Lectura creativa propuesta para Bototum · docs/bosque.md · https://github.com/RockHero2891/accenture2026/blob/main/docs/bosque.md#lecturas",
     "contenido": "Lectura artística propuesta para Lenga. En el límite del bosque, el cobre del otoño se confunde con el resplandor de un incendio. La última nota deja una pregunta abierta. ¿Qué paisaje recibirá la próxima semilla?"
+  },
+  {
+    "id": "contrataciones",
+    "fuente": "Contacto de contrataciones facilitado por Bototum · correo publicado en https://bototum.cl/",
+    "contenido": "Para contrataciones, cotizaciones, festivales o invitaciones a tocar, llama al +56 9 7654 3406 o escribe a bototumoficial@gmail.com. Indica fecha, ciudad, lugar y si el evento es pagado o a beneficio. La banda debe confirmar disponibilidad, tarifa y condiciones para cada presentación."
   }
 ]
