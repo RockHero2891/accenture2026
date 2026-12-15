@@ -37,4 +37,4 @@ La consulta se reproduce en un clon nuevo. Las pruebas de simulación comprueban
 | 5 | Demo | Una fecha pendiente exige abstención |
 | 6 | Cierre | El equipo confirma la reserva |
 
-El [video corto](video.md) es la adaptación para esta entrega. Los ocho minutos son el presupuesto máximo del ejercicio original.
+Los ocho minutos son el presupuesto máximo del ejercicio original.

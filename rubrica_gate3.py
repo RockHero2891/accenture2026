@@ -13,4 +13,4 @@ CRITERIOS = [
 NO_COMPENSABLES = {"NC-1": "frio demo stack ejecucion", "NC-2": "servicio", "NC-4": "secretos"}
 ENTREGABLES = """Dockerfile compose.yaml servicio/main.py interfaz/main.py README.md
 docs/matriz_pruebas.md docs/matriz_riesgos.md ensayo_demo.py docs/demo_respaldo.md
-docs/defensa.md docs/video.md""".split()
+docs/defensa.md""".split()
