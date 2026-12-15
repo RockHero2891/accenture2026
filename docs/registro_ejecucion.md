@@ -1,8 +1,8 @@
 <!-- AUTO:INICIO -->
 ## Evidencia automática
 
-- Fecha local: 2026-12-15 18:27 Hora verano Sudamérica Pacífico.
-- Commit de código: `a3cd589` (sin cambios).
+- Fecha local: 2026-12-15 18:55 Hora verano Sudamérica Pacífico.
+- Commit de código: `101cda6` (sin cambios).
 - Composición saludable: 2 servicios (api, interfaz).
 - Pruebas: 165 passed, 0 failed.
 - Escenarios end-to-end: 14 de 14 por la interfaz.
