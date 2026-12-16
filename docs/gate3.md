@@ -17,9 +17,9 @@ Autoevaluación técnica en simulación. La nota oficial corresponde al evaluado
 | frio | 5/5 | `python probar_en_frio.py` |
 | demo | 8/8 | `python ensayo_demo.py` |
 | respaldo | 8/8 | `python ensayo_demo.py --comprobar` |
-| ia | 37/37 | `python -m pytest -q test_gate2.py tests/parciales/test_recuperar.py tests/parciales/test_modelo.py tests/parciales/test_bosque.py` |
+| ia | 58/58 | `python -m pytest -q test_gate2.py tests/parciales/test_recuperar.py tests/parciales/test_modelo.py tests/parciales/test_bosque.py` |
 | api_md | 1/1 | `python generar_api_md.py --comprobar` |
-| pytest | 165/165 | `python -m pytest -q` |
+| pytest | 186/186 | `python -m pytest -q` |
 | guion | 9/9 | `python medir_guion.py` |
 | stack | 7/7 | `python verificar_stack.py` |
 | compose | 7/7 | `python verificar_entrega.py` |
@@ -68,3 +68,9 @@ La evaluación automática anterior usa Bototum como perfil de referencia. Marea
 En Docker se hicieron cuatro consultas por turno al cambiar de Bototum a Marea Cobre y volver a Bototum con los mismos volúmenes. El repertorio, los integrantes y las condiciones de contratación correspondieron al perfil activo. Al preguntar por el álbum del otro perfil el servicio se abstuvo en los tres turnos. El enlace de WhatsApp solo estuvo disponible en Bototum.
 
 Para repetir la comparación consulta el [README](../README.md#dos-bandas-con-el-mismo-servicio). Las pruebas de regresión se ejecutan con `python -m pytest tests/test_bandas.py -q`.
+
+### Pruebas de Roble
+
+El corpus de Bototum contiene 74 fichas. La suite, sus cuatro movimientos, la interpretación y el glosario se prueban en [test_bosque.py](../tests/parciales/test_bosque.py). Se añadieron 21 casos con consultas en español, términos de la letra y variantes de escritura.
+
+En una prueba independiente con Gemini, el modelo 3.6 Flash respondió sobre Püllü, los movimientos y la tercera parte con sus fuentes. La pregunta sobre el simbolismo tuvo fallos de disponibilidad y una abstención. Tras explicitar la interpretación en el corpus, se repitió la consulta con 3.5 Flash Lite como primera opción y respondió con la lectura propuesta de la vida en comunidad después del fuego. La disponibilidad y el texto generado pueden variar.
