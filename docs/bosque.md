@@ -1,6 +1,6 @@
 # El Bosque · guía de escucha y naturaleza
 
-Las letras de [Bototum](https://bototum.cl/) fijan las grafías artísticas. Las equivalencias y los datos botánicos se contrastan con las fuentes indicadas. Las interpretaciones quedan abiertas a revisión de los autores.
+Esta guía acompaña al perfil de [Bototum](https://bototum.cl/) en BandRAG. Sigue el orden de las siete canciones de *El Bosque*. Las letras de la banda fijan las grafías artísticas. El asistente consulta las fichas del [corpus](../corpus/bototum.json), que pueden resumir solo parte de esta guía. Las equivalencias y los datos botánicos se contrastan con las fuentes indicadas. Las interpretaciones quedan abiertas a revisión de los autores.
 
 ## Boldo
 
@@ -26,6 +26,19 @@ Arrayán (Luma apiculata). También se llama palo colorado. Su corteza lisa y ro
 
 Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319
 
+## Roble
+
+El roble (*Nothofagus obliqua*) pierde sus hojas cada año. El nombre **hualle** se aplica al árbol joven y **pellín** al adulto. Esa distinción ayuda a seguir el paso del tiempo en la quinta pista, entre Arrayán y Coihue. Véase la [ficha de botánica aplicada de la Universidad de Chile, p. 103](https://repositorio.uchile.cl/bitstream/handle/2250/145584/Apunte%20de%20Botanica%20Aplicada.pdf?sequence=1#page=103).
+
+### La suite en cuatro movimientos
+
+Esta lectura propone una forma de seguir la letra facilitada por Bototum. Los títulos corresponden a la obra. Las imágenes espirituales se interpretan dentro de la canción.
+
+1. **El origen y la red subterránea.** En el claro que dejó el incendio, la semilla encuentra suelo entre los restos de otros robles. Ceniza, raíces, micelio y digüeñes amplían la escena hasta que el protagonista es toda una comunidad.
+2. **De Hualle a la adultez.** La hoja que cae devuelve un año de crecimiento a la tierra. Mientras el follaje se renueva, la madera del pellín guarda la memoria de la palabra empeñada.
+3. **De la vejez y sus reflexiones.** La caída del árbol cambia la escala del tiempo. Lo que para un individuo es el final se convierte en materia para la siguiente generación.
+4. **Pellín, anciano protector.** La voz vuelve al corazón de la madera. El duramen reúne dos imágenes que parecían incompatibles, la de un árbol que ya cayó y la de un protector que sigue presente.
+
 ## Coihue
 
 Coihue (Nothofagus dombeyi). También se escribe coigüe. Mantiene su follaje todo el año. Sus hojas pequeñas crecen alternadas en las ramas.
@@ -37,6 +50,10 @@ Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepc
 Lenga (Nothofagus pumilio). A diferencia del coihue, pierde sus hojas cada año. Sus hojas son pequeñas, de forma elíptica y con el borde dentado.
 
 Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319
+
+## Koyám
+
+En «Roble», Koyám nombra al árbol al que se dirige la voz de la suite. El [diccionario Mapudungun.cl](https://mapudungun.cl/nemul/koyam.html) registra la forma *koyam* para *Nothofagus obliqua*. Se conserva el acento de la canción. La asociación del árbol con los juramentos es una imagen de la obra.
 
 ## Mongen
 
@@ -85,6 +102,8 @@ Lectura artística propuesta para Pehuén. La semilla empuja la roca. Entre el v
 Lectura artística propuesta para Alerce. Lawán es un abuelo al que le hacemos preguntas demasiado breves. Para escuchar una sola de sus respuestas tendríamos que quedarnos quietos durante siglos.
 
 Lectura artística propuesta para Arrayán. Ketri y kolumamüll suenan como dos llamadas al mismo árbol. Al desprenderse la corteza, el rojo deja asomar otra piel. La memoria también cambia de color.
+
+Lectura artística propuesta para Roble. La semilla del primer movimiento crece sobre los restos de un pellín. Al final, ese árbol joven ya es el anciano que prepara el suelo para otra semilla. La suite podría volver al primer compás. En el álbum, la respuesta llega con las copas de Coihue.
 
 Lectura artística propuesta para Coihue. Un golpe de bajo parece venir de un tronco, hasta que le contestan todas las copas. Coihue imagina cómo sonaría un bosque si pudiera respirar a la vez.
 
