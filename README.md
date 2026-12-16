@@ -10,7 +10,7 @@ El proyecto no está integrado todavía con BototumWeb. Su objetivo actual es de
 
 Prueba «¿En qué año se formó Bototum?», «¿Qué significa mongen en Pehuén?», «¿Cómo es la corteza del arrayán?» o «¿Cuánto cobran por tocar?». En simulación se muestra un fragmento literal seleccionado por vocabulario y coincidencias. Una coincidencia parcial puede ser irrelevante. En modo real, Chroma busca por similitud usando embeddings de Gemini.
 
-Consulta la [guía de árboles y glosario](docs/bosque.md). Las referencias de prensa se atribuyen al medio. Las condiciones de contratación requieren confirmación directa.
+Consulta la [guía de árboles y glosario](docs/bosque.md). Para la quinta pista prueba «¿Qué simboliza Roble?», «¿Qué ocurre en la parte III de Roble?» o «¿Qué significa Püllü?». La [suite](docs/bosque.md#la-suite-en-cuatro-movimientos) y su [glosario](docs/bosque.md#glosario-de-roble) distinguen acepciones documentadas e interpretación artística. Las referencias de prensa se atribuyen al medio. Las condiciones de contratación requieren confirmación directa.
 
 ## Inicio rápido para el evaluador
 
@@ -172,7 +172,7 @@ flowchart TB
 
 [Ver el diagrama en PNG](docs/diagrama_arquitectura.png) · [Ficha funcional](docs/ficha_diseno_funcional.md) · [Decisiones](docs/decisiones.md)
 
-- **Recuperación.** En simulación, el servicio ordena las fichas por temas y palabras. En modo real, busca por similitud con embeddings de Gemini. Chroma conserva colecciones por banda en directorios separados para cada modo.
+- **Recuperación.** En simulación, el servicio ordena las fichas por temas y palabras. En modo real, busca por similitud con embeddings de Gemini. En el perfil Bototum, una pregunta específica sobre los movimientos, la interpretación o los términos de Roble puede acotar la búsqueda a la ficha correspondiente. Para comparar acepciones, pregunta por un término a la vez. Chroma conserva colecciones por banda en directorios separados para cada modo.
 - **Salida.** El servicio rechaza instrucciones sospechosas antes de recuperar documentos. Una consulta sin contexto fiable o sin citas válidas produce una abstención. La API distingue las entradas inválidas (422) de un proveedor no disponible (503).
 - **Trazabilidad.** La consola incluye datos de ejecución. La API devuelve `respuesta` y `fuentes`. Los eventos internos usan `trace_id` para relacionar las etapas.
 

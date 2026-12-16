@@ -44,6 +44,50 @@ TEMAS = {
 }
 
 
+# La letra conserva sus grafías. normalizar() elimina tildes y diéresis.
+GLOSARIO_ROBLE = {
+    "ngen": r"ngen(?:[\s-]+koyam)?",
+    "lemu": "lemunantu",
+    "koyam": "koyam|kollam|coyan",
+    "chemamul": "chemamull?",
+    "mawida": "mawida",
+    "kurruf": "kurr?uf",
+    "ngulumapu": "ngulumapu|gulumapu",
+    "coyangtun": "coyangtun|koyagtun",
+    "pullu": "pullu",
+    "pillan": "pillan",
+    "hualle": "hualle|pellin|apellino",
+    "diguene": "diguenes?",
+}
+
+
+def tema_roble(texto):
+    """Prioriza la parte o el término concreto frente al título de la canción."""
+    if BANDA != "bototum":
+        return None
+    if re.search(r"\broble\b", texto):
+        for i, ordinal in enumerate(("primer[oa]?|i", "segund[oa]|ii", "tercer[oa]?|iii", "cuart[oa]|iv"), 1):
+            parte = r"(?:movimiento|parte)"
+            if re.search(rf"\b(?:(?:{ordinal}|{i}) {parte}|{parte} (?:{ordinal}|{i}))\b", texto):
+                return f"roble_{i}"
+        if re.search("movimientos|partes|etapas", texto):
+            return "suite_roble"
+    for clave, formas in GLOSARIO_ROBLE.items():
+        if re.search(rf"\b(?:{formas})\b", texto):
+            return "glosa_" + clave
+    if re.search(r"\broble\b", texto):
+        if re.search("glosario|palabras|terminos", texto):
+            return "glosario_roble"
+        if re.search("mapu[dz]ungun", texto):
+            return "glosa_koyam" if re.search("significa|dice|traduce", texto) else "glosario_roble"
+        if re.search("interpreta|lectura|simboliza|sentido|representa|significa|trata|mensaje|historia|letra|comunidad", texto):
+            return "lectura_roble"
+        if re.search("nombre cientifico|especie|hojas", texto):
+            return "glosa_hualle"
+        return "cancion_roble"
+    return None
+
+
 def tema_de(pregunta):
     texto = normalizar(pregunta)
     if BANDA != "bototum":
@@ -53,8 +97,8 @@ def tema_de(pregunta):
         return None
     if re.search(r"\b(pangui|pangi|puma)\b", texto):
         return "glosa_pangue"
-    if re.search(r"\broble\b", texto):
-        return "cancion_roble"
+    if tema := tema_roble(texto):
+        return tema
     arboles = ("boldo", "pehuen", "alerce", "arrayan", "coihue", "lenga")
     if re.search("interpreta|lectura artistica|simboliza|sentido poetico|representa|inspiracion|trata", texto):
         for arbol in arboles:
@@ -86,7 +130,11 @@ def recuperar_documentos(vectorstore, pregunta, simulado=False, k=1):
                                   (otro.nombre, otro.album)):
             return []
     if not simulado:
-        return vectorstore.as_retriever(search_kwargs={"k": k}).invoke(pregunta.strip())
+        opciones = {"k": k}
+        # Una mención concreta de la suite limita la búsqueda a su ficha.
+        if (tema := tema_roble(texto)) and tema != "cancion_roble":
+            opciones["filter"] = {"documento_id": tema}
+        return vectorstore.as_retriever(search_kwargs=opciones).invoke(pregunta.strip())
 
     todos = vectorstore.get(include=["documents", "metadatas"])
     tema = tema_de(pregunta)

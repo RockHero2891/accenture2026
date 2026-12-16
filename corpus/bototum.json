@@ -273,5 +273,100 @@
     "id": "eventos",
     "contenido": "Bototum recibe propuestas para todo tipo de eventos y se reserva la decisión de participar en cada uno. Para coordinar, llama al +56 9 7654 3406 o escribe por WhatsApp a https://wa.me/56976543406.",
     "fuente": "Bototum · entrevista con Gabriel Muñoz"
+  },
+  {
+    "id": "lectura_roble",
+    "contenido": "Lectura artística propuesta para Roble. En la canción de Bototum, Roble simboliza la continuidad de la vida en comunidad después del fuego. La semilla crece sobre los restos de un pellín. Con el tiempo, el árbol joven se convierte en el anciano que prepara el suelo para otra semilla. El final de la suite da paso a Coihue.",
+    "fuente": "Bototum · letra de Roble · docs/bosque.md"
+  },
+  {
+    "id": "suite_roble",
+    "contenido": "Los cuatro movimientos de la suite Roble son I. El origen y la red subterránea, II. De Hualle a la adultez, III. De la vejez y sus reflexiones y IV. Pellín, anciano protector. La historia va de la semilla al árbol que sostiene la vida de la comunidad incluso después de caer.",
+    "fuente": "Bototum · letra de Roble · docs/bosque.md"
+  },
+  {
+    "id": "roble_1",
+    "contenido": "Roble, primer movimiento. El origen y la red subterránea. En el claro que dejó el incendio, la semilla encuentra suelo entre los restos de otros robles. Ceniza, raíces, micelio y digüeñes amplían la escena hasta que el protagonista es toda una comunidad.",
+    "fuente": "Bototum · letra de Roble · docs/bosque.md"
+  },
+  {
+    "id": "roble_2",
+    "contenido": "Roble, segundo movimiento. De Hualle a la adultez. La hoja que cae devuelve un año de crecimiento a la tierra. Mientras el follaje se renueva, la madera del pellín guarda la memoria de la palabra empeñada.",
+    "fuente": "Bototum · letra de Roble · docs/bosque.md"
+  },
+  {
+    "id": "roble_3",
+    "contenido": "Roble, tercer movimiento. De la vejez y sus reflexiones. La caída del árbol cambia la escala del tiempo. Lo que para un individuo es el final se convierte en materia para la siguiente generación.",
+    "fuente": "Bototum · letra de Roble · docs/bosque.md"
+  },
+  {
+    "id": "roble_4",
+    "contenido": "Roble, cuarto movimiento. Pellín, anciano protector. La voz vuelve al corazón de la madera. El duramen reúne dos imágenes que parecían incompatibles, la de un árbol que ya cayó y la de un protector que sigue presente.",
+    "fuente": "Bototum · letra de Roble · docs/bosque.md"
+  },
+  {
+    "id": "glosario_roble",
+    "contenido": "Glosario de la letra de Roble. Lemünantü evoca el sol del monte. Koyám nombra al roble y la letra también usa Kollam. Chemamül alude a una figura de madera. Mawida es monte o bosque y Kürruf, viento. Ngen-Koyám sugiere protección, Ngulumapu indica el oeste y Coyangtun evoca un parlamento. Püllü significa espíritu y Pillán puede aludir a un antepasado protector.",
+    "fuente": "Bototum · letra de Roble · docs/bosque.md"
+  },
+  {
+    "id": "glosa_lemu",
+    "contenido": "En Roble, Lemünantü acompaña al rayo de sol que despierta la semilla. Un glosario registra la grafía Lemunantu como «sol del monte». La luz que cruza el claro después del incendio es una imagen de la canción.",
+    "fuente": "Bototum · letra de Roble · Glosario de términos mapuches · https://mapuche.info/wps_pdf/calbucura090900.pdf#page=7"
+  },
+  {
+    "id": "glosa_koyam",
+    "contenido": "Koyám nombra al roble chileno (Nothofagus obliqua). El diccionario registra koyam. En el tercer movimiento de Roble, la letra alterna Koyám y Kollam al dirigirse al viejo pellín. Esa asociación de Kollam procede de la canción.",
+    "fuente": "Bototum · letra de Roble · Biblioteca Nacional de Chile · https://www.bibliotecanacional.gob.cl/sites/www.bibliotecanacional.gob.cl/files/2022-08/Diccionario-mapudungun-espanol-espanol-mapudungun.pdf#page=122"
+  },
+  {
+    "id": "glosa_chemamul",
+    "contenido": "La letra de Roble escribe Chemamül. Chile Patrimonios documenta el chemamüll como una figura humana tallada en madera que se colocaba sobre tumbas en antiguos cementerios mapuche. La idea del árbol protector del tiempo es una imagen de la suite.",
+    "fuente": "Bototum · letra de Roble · Chile Patrimonios · https://www.chilepatrimonios.gob.cl/index.php/ficha?doi=05SDC-5-1608"
+  },
+  {
+    "id": "glosa_mawida",
+    "contenido": "Mawida puede significar montaña, monte o bosque. En el segundo movimiento de Roble la lluvia sobre las hojas rojizas permite imaginar el bosque entero en la copa de un solo árbol.",
+    "fuente": "Bototum · letra de Roble · Mapudungun.cl · https://mapudungun.cl/nemul/mawida.html"
+  },
+  {
+    "id": "glosa_kurruf",
+    "contenido": "Kürruf es la grafía de la letra de Roble. El diccionario registra kürüf, viento o aire. En el segundo movimiento, el viento murmura entre las ramas y parece guardar saberes antiguos.",
+    "fuente": "Bototum · letra de Roble · Mapudungun.cl · https://mapudungun.cl/nemul/k%C3%BCr%C3%BCf.html"
+  },
+  {
+    "id": "glosa_ngen",
+    "contenido": "En Roble, Ngen-Koyám puede leerse como la presencia que protege al roble. Ngen’ puede designar una presencia protectora de un lugar o elemento natural y koyam significa roble. La interpretación del compuesto es poética, propia de esta letra.",
+    "fuente": "Bototum · letra de Roble · Mapudungun.cl · https://mapudungun.cl/nemul/ngen%E2%80%99.html · https://mapudungun.cl/nemul/koyam.html"
+  },
+  {
+    "id": "glosa_ngulumapu",
+    "contenido": "Ngulumapu designa el territorio occidental mapuche, al oeste de los Andes. En el segundo movimiento de Roble, la canción imagina al viejo pellín como guardián de ese territorio.",
+    "fuente": "Bototum · letra de Roble · Universidad de Chile · https://repositorio.uchile.cl/bitstream/handle/2250/146615/Capitalismo-y-colonialismo-en-la-Futawillimapu.pdf#page=19"
+  },
+  {
+    "id": "glosa_coyangtun",
+    "contenido": "En Roble, la imagen de Coyangtun evoca una reunión bajo el árbol donde importa la palabra dada. La forma documentada koyagtun se refiere a parlamentar o al parlamento. La relación con los juramentos es una lectura de la canción.",
+    "fuente": "Bototum · letra de Roble · Biblioteca Nacional de Chile · https://www.bibliotecanacional.gob.cl/sites/www.bibliotecanacional.gob.cl/files/2022-08/Diccionario-mapudungun-espanol-espanol-mapudungun.pdf#page=122"
+  },
+  {
+    "id": "glosa_pullu",
+    "contenido": "Püllü significa espíritu. En el cierre de Roble, la expresión «el Püllü del viejo Pillán» vincula ese espíritu con la memoria del árbol y la comunidad. La conexión entre ambos es una lectura artística de la letra.",
+    "fuente": "Bototum · letra de Roble · Mapudungun.cl · https://mapudungun.cl/nemul/p%C3%BCll%C3%BC.html"
+  },
+  {
+    "id": "glosa_pillan",
+    "contenido": "Una acepción de Pillán remite al espíritu protector de un antepasado. En el cuarto movimiento de Roble, la figura del viejo Pillán sugiere una memoria que sigue viva en el bosque. Es una interpretación de la canción.",
+    "fuente": "Bototum · letra de Roble · Universidad de Chile · https://repositorio.uchile.cl/bitstream/handle/2250/133135/Los-mapuchismos-en-el-DRAE.pdf%3Bsequence%3D1#page=78"
+  },
+  {
+    "id": "glosa_hualle",
+    "contenido": "Hualle es el roble joven y pellín el adulto. En Roble, «se apellinó» sugiere que el árbol ganó firmeza al envejecer. La especie Nothofagus obliqua pierde sus hojas cada año.",
+    "fuente": "Bototum · letra de Roble · Universidad de Chile · https://repositorio.uchile.cl/bitstream/handle/2250/145584/Apunte%20de%20Botanica%20Aplicada.pdf?sequence=1#page=103"
+  },
+  {
+    "id": "glosa_diguene",
+    "contenido": "Los digüeñes son hongos del género Cyttaria que pueden crecer en las ramas del roble. El primer movimiento de Roble usa el digüeñe para mostrar cómo un árbol alberga otras formas de vida.",
+    "fuente": "Bototum · letra de Roble · INFOR · https://bibliotecadigital.infor.cl/bitstream/handle/20.500.12220/3959/3959.pdf?sequence=1#page=19"
   }
 ]

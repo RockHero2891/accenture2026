@@ -28,6 +28,8 @@ Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepc
 
 ## Roble
 
+La quinta pista dura aproximadamente 9 minutos y 37 segundos. La banda explica que el final de la suite da paso a Coihue.
+
 El roble (*Nothofagus obliqua*) pierde sus hojas cada año. El nombre **hualle** se aplica al árbol joven y **pellín** al adulto. Esa distinción ayuda a seguir el paso del tiempo en la quinta pista, entre Arrayán y Coihue. Véase la [ficha de botánica aplicada de la Universidad de Chile, p. 103](https://repositorio.uchile.cl/bitstream/handle/2250/145584/Apunte%20de%20Botanica%20Aplicada.pdf?sequence=1#page=103).
 
 ### La suite en cuatro movimientos
@@ -51,9 +53,35 @@ Lenga (Nothofagus pumilio). A diferencia del coihue, pierde sus hojas cada año.
 
 Rodríguez, Matthei y Quezada, Flora Arbórea de Chile · Universidad de Concepción (1983), ficha bibliográfica INFOR https://bibliotecadigital.infor.cl/handle/20.500.12220/319
 
-## Koyám
+## Glosario de Roble
 
-En «Roble», Koyám nombra al árbol al que se dirige la voz de la suite. El [diccionario Mapudungun.cl](https://mapudungun.cl/nemul/koyam.html) registra la forma *koyam* para *Nothofagus obliqua*. Se conserva el acento de la canción. La asociación del árbol con los juramentos es una imagen de la obra.
+Se conserva la escritura de la letra. Las fuentes enlazadas respaldan las acepciones documentadas. Las escenas y asociaciones con el árbol pertenecen a la obra o a su interpretación. Algunas palabras tienen más de una acepción.
+
+**Lemünantü.** En Roble, Lemünantü acompaña al rayo de sol que despierta la semilla. Un glosario registra la grafía Lemunantu como «sol del monte». La luz que cruza el claro después del incendio es una imagen de la canción. [Glosario de términos mapuches](https://mapuche.info/wps_pdf/calbucura090900.pdf#page=7)
+
+**Koyám y Kollam.** Koyám nombra al roble chileno (Nothofagus obliqua). El diccionario registra koyam. En el tercer movimiento de Roble, la letra alterna Koyám y Kollam al dirigirse al viejo pellín. Esa asociación de Kollam procede de la canción. [Biblioteca Nacional de Chile](https://www.bibliotecanacional.gob.cl/sites/www.bibliotecanacional.gob.cl/files/2022-08/Diccionario-mapudungun-espanol-espanol-mapudungun.pdf#page=122)
+
+**Chemamül.** La letra de Roble escribe Chemamül. Chile Patrimonios documenta el chemamüll como una figura humana tallada en madera que se colocaba sobre tumbas en antiguos cementerios mapuche. La idea del árbol protector del tiempo es una imagen de la suite. [Chile Patrimonios](https://www.chilepatrimonios.gob.cl/index.php/ficha?doi=05SDC-5-1608)
+
+**Mawida.** Mawida puede significar montaña, monte o bosque. En el segundo movimiento de Roble la lluvia sobre las hojas rojizas permite imaginar el bosque entero en la copa de un solo árbol. [Mapudungun.cl](https://mapudungun.cl/nemul/mawida.html)
+
+**Kürruf.** Kürruf es la grafía de la letra de Roble. El diccionario registra kürüf, viento o aire. En el segundo movimiento, el viento murmura entre las ramas y parece guardar saberes antiguos. [Mapudungun.cl](https://mapudungun.cl/nemul/k%C3%BCr%C3%BCf.html)
+
+**Ngen-Koyám.** En Roble, Ngen-Koyám puede leerse como la presencia que protege al roble. Ngen’ puede designar una presencia protectora de un lugar o elemento natural y koyam significa roble. La interpretación del compuesto es poética, propia de esta letra. [Mapudungun.cl](https://mapudungun.cl/nemul/ngen%E2%80%99.html)
+
+**Ngulumapu.** Ngulumapu designa el territorio occidental mapuche, al oeste de los Andes. En el segundo movimiento de Roble, la canción imagina al viejo pellín como guardián de ese territorio. [Universidad de Chile](https://repositorio.uchile.cl/bitstream/handle/2250/146615/Capitalismo-y-colonialismo-en-la-Futawillimapu.pdf#page=19)
+
+**Coyangtun.** En Roble, la imagen de Coyangtun evoca una reunión bajo el árbol donde importa la palabra dada. La forma documentada koyagtun se refiere a parlamentar o al parlamento. La relación con los juramentos es una lectura de la canción. [Biblioteca Nacional de Chile](https://www.bibliotecanacional.gob.cl/sites/www.bibliotecanacional.gob.cl/files/2022-08/Diccionario-mapudungun-espanol-espanol-mapudungun.pdf#page=122)
+
+**Püllü.** Püllü significa espíritu. En el cierre de Roble, la expresión «el Püllü del viejo Pillán» vincula ese espíritu con la memoria del árbol y la comunidad. La conexión entre ambos es una lectura artística de la letra. [Mapudungun.cl](https://mapudungun.cl/nemul/p%C3%BCll%C3%BC.html)
+
+**Pillán.** Una acepción de Pillán remite al espíritu protector de un antepasado. En el cuarto movimiento de Roble, la figura del viejo Pillán sugiere una memoria que sigue viva en el bosque. Es una interpretación de la canción. [Universidad de Chile](https://repositorio.uchile.cl/bitstream/handle/2250/133135/Los-mapuchismos-en-el-DRAE.pdf%3Bsequence%3D1#page=78)
+
+### Nombres del árbol y del hongo
+
+**Hualle y pellín.** Hualle es el roble joven y pellín el adulto. En Roble, «se apellinó» sugiere que el árbol ganó firmeza al envejecer. La especie Nothofagus obliqua pierde sus hojas cada año. [Universidad de Chile](https://repositorio.uchile.cl/bitstream/handle/2250/145584/Apunte%20de%20Botanica%20Aplicada.pdf?sequence=1#page=103)
+
+**Digüeñe.** Los digüeñes son hongos del género Cyttaria que pueden crecer en las ramas del roble. El primer movimiento de Roble usa el digüeñe para mostrar cómo un árbol alberga otras formas de vida. [INFOR](https://bibliotecadigital.infor.cl/bitstream/handle/20.500.12220/3959/3959.pdf?sequence=1#page=19)
 
 ## Mongen
 
@@ -85,12 +113,6 @@ Ketri y kolumamüll aparecen en Arrayán. La UMCE registra Quëtri y colli-mamë
 
 Jardín Botánico UMCE · https://jardinbotanico.umce.cl/images/fichas-especies-umce/Fichas%20especies-UMCE-Arrayan.pdf#page=1
 
-## Roble
-
-Roble (Nothofagus obliqua) ya está disponible para escuchar. Es la quinta canción de El Bosque y dura unos 9 minutos y 37 segundos. Su suite de cuatro movimientos recorre etapas de crecimiento del bosque y los nombres que reciben en distintos saberes, incluido el mapudungun. Su final invita a seguir, por eso enlaza Arrayán con Coihue.
-
-Bototum · entrevista con Gabriel Muñoz
-
 ## Lecturas
 
 Propuestas creativas para las canciones. No se atribuyen a la tradición mapuche ni a una declaración previa de los músicos.
@@ -103,7 +125,7 @@ Lectura artística propuesta para Alerce. Lawán es un abuelo al que le hacemos 
 
 Lectura artística propuesta para Arrayán. Ketri y kolumamüll suenan como dos llamadas al mismo árbol. Al desprenderse la corteza, el rojo deja asomar otra piel. La memoria también cambia de color.
 
-Lectura artística propuesta para Roble. La semilla del primer movimiento crece sobre los restos de un pellín. Al final, ese árbol joven ya es el anciano que prepara el suelo para otra semilla. La suite podría volver al primer compás. En el álbum, la respuesta llega con las copas de Coihue.
+Lectura artística propuesta para Roble. Roble simboliza la continuidad de la vida en comunidad después del fuego. La semilla del primer movimiento crece sobre los restos de un pellín. Al final, ese árbol joven ya es el anciano que prepara el suelo para otra semilla. La suite podría volver al primer compás. En el álbum, la respuesta llega con las copas de Coihue.
 
 Lectura artística propuesta para Coihue. Un golpe de bajo parece venir de un tronco, hasta que le contestan todas las copas. Coihue imagina cómo sonaría un bosque si pudiera respirar a la vez.
 
