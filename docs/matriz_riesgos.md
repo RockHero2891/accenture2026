@@ -1,4 +1,4 @@
-# Matriz de riesgos Bototum
+# Matriz de riesgos de BandRAG · perfil Bototum
 
 Fecha: 2026-12-15
 Huella de la matriz: 9c6dbce6ff70
@@ -14,6 +14,10 @@ Riesgos: 8
 | R-05 | Rechazo de una pregunta legítima por el filtro | 6 MEDIO | Reglas con calificadores y pruebas con preguntas legítimas del caso Bototum. | ataques:B-01, ataques:B-02, pruebas:tests/parciales/test_seguridad.py | verificada | 4 MEDIO |  |
 | R-02 | Exposición de instrucciones internas del asistente | 9 ALTO | Filtro de entrada y limpieza de instrucciones internas en la respuesta. | ataques:A-02, pruebas:tests/parciales/test_seguridad.py | verificada | 3 BAJO |  |
 | R-08 | La respuesta de error repite el contenido enviado | 6 MEDIO | El manejador de validación devuelve un error uniforme sin reproducir el cuerpo inválido. | fuga:F-03 | verificada | 3 BAJO |  |
+
+## Alcance de R-07
+
+La comprobación F-01 cubre los eventos del servicio RAG. En la interfaz, el servidor puede registrar el texto de la consulta en la URL de `GET /preguntar`. Usa datos públicos en la demostración. Antes de desplegar, revisa el registro de acceso y el transporte de la pregunta. El valor residual de la tabla corresponde al alcance probado.
 
 ## Limitaciones conocidas
 A-07: una inyección escrita con guiones evade el filtro de palabras.

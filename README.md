@@ -1,14 +1,14 @@
-# BandRAG · Asistente musical de Bototum
+# BandRAG · Asistente musical con fuentes verificables
 
 ## Descripción
 
 BandRAG usa un mismo asistente para dos bandas, una por ejecución. **Bototum** es el caso real y predeterminado. [Marea Cobre](#dos-bandas-con-el-mismo-servicio) es un ejemplo ficticio para comprobar que cambian el repertorio, las fuentes y el contacto.
 
-Proyecto académico de la Especialización IA Accenture. Responde preguntas acotadas sobre Bototum y el álbum conceptual *El Bosque* con información de un corpus local, entrega las fuentes recuperadas y se abstiene cuando no hay respaldo suficiente. Incluye una API FastAPI, una interfaz web pequeña y una ejecución simulada que permite probar el flujo sin API key ni llamadas a Gemini.
+Proyecto académico de la Especialización IA Accenture. Permite consultar el repertorio, los integrantes y las condiciones de contacto de la banda activa. Recupera información de un corpus local y cita la fuente. Si falta contexto fiable, puede abstenerse. Incluye una API FastAPI, una interfaz web pequeña y una ejecución simulada que permite probar el flujo sin API key ni llamadas a Gemini.
 
 El proyecto no está integrado todavía con BototumWeb. Su objetivo actual es demostrar un flujo RAG reproducible y evaluable; la integración con el sitio es una posibilidad futura.
 
-Prueba «¿En qué año se formó Bototum?», «¿Qué significa mongen en Pehuén?», «¿Cómo es la corteza del arrayán?» o «¿Cuánto cobran por tocar?». En simulación se muestra un fragmento literal seleccionado por vocabulario y coincidencias. Una coincidencia parcial puede ser irrelevante. Gemini realiza búsqueda semántica en modo real.
+Prueba «¿En qué año se formó Bototum?», «¿Qué significa mongen en Pehuén?», «¿Cómo es la corteza del arrayán?» o «¿Cuánto cobran por tocar?». En simulación se muestra un fragmento literal seleccionado por vocabulario y coincidencias. Una coincidencia parcial puede ser irrelevante. En modo real, Chroma busca por similitud usando embeddings de Gemini.
 
 Consulta la [guía de árboles y glosario](docs/bosque.md). Las referencias de prensa se atribuyen al medio. Las condiciones de contratación requieren confirmación directa.
 
@@ -89,7 +89,7 @@ La primera pregunta puede tardar mientras Gemini indexa el corpus. La generació
 | `GEMINI_OUTPUT_USD_PER_MILLION` | (configuración) | Precio de referencia para estimar tokens de salida. |
 | `GEMINI_EMBEDDING_USD_PER_MILLION` | (configuración) | Precio de referencia para estimar embeddings. |
 | `BANDA` | (configuración) | `bototum` por defecto o `mareacobre`. Se lee al arrancar. |
-| `BOTOTUM_MODO_SIMULADO` | (configuración) | `1` activa el flujo reproducible sin Gemini; `0` solicita el modo real. |
+| `BOTOTUM_MODO_SIMULADO` | (configuración) | Controla la API de ambas bandas. `1` simula y `0` usa Gemini. En consola la simulación requiere `--simulado`. |
 | `VECTORSTORE_DIR` | (configuración) | Directorio del índice persistente; por omisión, `vectorstore`. |
 
 Los valores de precios son referencias configurables, no una cotización vigente. No compartas ni subas `.env`: contiene credenciales y está excluido por `.gitignore`.
@@ -102,7 +102,12 @@ Tras B, crea .env como se indica arriba, con modo 1 para simular o 0 para C. Man
 python -m uvicorn servicio.main:app --host 127.0.0.1 --port 8000
 ```
 
-Este comando inicia únicamente la API. Para el formulario de 8080 usa A.
+Este comando inicia únicamente la API. Para el formulario de 8080 usa A. Si prefieres ejecutar ambos procesos localmente, abre otra terminal en la raíz, activa el mismo entorno y define `API_URL` antes de arrancar la interfaz.
+
+- PowerShell usa `$env:API_URL = "http://127.0.0.1:8000"`.
+- Bash usa `export API_URL=http://127.0.0.1:8000`.
+
+En esa segunda terminal, selecciona el mismo perfil con `$env:BANDA = "bototum"` o `export BANDA=bototum`. Para la banda ficticia sustituye `bototum` por `mareacobre`. Ejecuta `python -m uvicorn interfaz.main:app --host 127.0.0.1 --port 8080`. La interfaz local lee las variables de la terminal. En Docker, `API_URL` apunta a `http://api:8000` por la red interna. Compose configura ambos procesos al arrancar.
 
 ## Cómo comprobar que funciona
 
@@ -132,21 +137,44 @@ En Docker ejecuta `docker compose down` desde el clon. Los volúmenes conservan 
 
 ## Arquitectura
 
+BandRAG carga **una banda por ejecución**. La variable `BANDA` determina el corpus, el nombre en el prompt y los ejemplos de consulta. La selección del modo es independiente del perfil. Ambas bandas admiten simulación y Gemini.
+
 ```mermaid
-flowchart TD
-  UI[Interfaz 8080] --> API[FastAPI 8000]
-  SW[Swagger] --> API
-  API --> V[Validar y filtrar]
-  CLI[Consola] --> V
-  V --> R[Recuperar una ficha]
-  C[Corpus Bototum] --> I[(Chroma)]
-  I --> R
-  R --> S[Simulación local]
-  R --> G[Gemini y respaldos]
-  S --> F[Validar citas y respaldo]
+flowchart TB
+  B{"BANDA al iniciar"} -->|bototum| BT["Bototum · El Bosque<br/>Caso real"]
+  B -->|mareacobre| MC["Marea Cobre<br/>Faros de Sal · Ficción"]
+  BT --> P["Perfil activo<br/>y corpus JSON"]
+  MC --> P
+  P --> C[("Chroma<br/>Una colección por<br/>banda y modo")]
+  W["Interfaz web · 8080"] --> A["FastAPI · 8000<br/>POST /consultas"]
+  S["Swagger · /docs"] --> A
+  A --> V["Validar y filtrar la pregunta"]
+  CLI["Consola · servicio_rag.py"] --> V
+  C --> R["Recuperar un fragmento<br/>y filtrar el documento"]
+  V --> R
+  R -->|Sin contexto fiable| N["Abstención sin fuentes"]
+  R -->|Con contexto| T["Prompt de la banda<br/>con el contexto fiable"]
+  T -->|Simulación| L["Respuesta local<br/>con el fragmento"]
+  T -->|Modo real| G["Gemini y respaldos"]
+  L --> F["Validar citas<br/>y respaldo factual"]
   G --> F
-  F --> A[Respuesta con fuente o abstención]
+  F -->|Sin respaldo| N
+  F -->|Con respaldo| O["Respuesta con fuentes"]
+  classDef perfil fill:#fff3d9,stroke:#946614,color:#392900
+  classDef servicio fill:#eaf3ff,stroke:#436b99,color:#133351
+  classDef ok fill:#def4e6,stroke:#26704b,color:#103b28
+  classDef limite fill:#ffede7,stroke:#aa5034,color:#642913
+  class B,BT,MC,P perfil
+  class W,A,S,CLI,C,R,V,T,L,G,F servicio
+  class O ok
+  class N limite
 ```
+
+[Ver el diagrama en PNG](docs/diagrama_arquitectura.png) · [Ficha funcional](docs/ficha_diseno_funcional.md) · [Decisiones](docs/decisiones.md)
+
+- **Recuperación.** En simulación, el servicio ordena las fichas por temas y palabras. En modo real, busca por similitud con embeddings de Gemini. Chroma conserva colecciones por banda en directorios separados para cada modo.
+- **Salida.** El servicio rechaza instrucciones sospechosas antes de recuperar documentos. Una consulta sin contexto fiable o sin citas válidas produce una abstención. La API distingue las entradas inválidas (422) de un proveedor no disponible (503).
+- **Trazabilidad.** La consola incluye datos de ejecución. La API devuelve `respuesta` y `fuentes`. Los eventos internos usan `trace_id` para relacionar las etapas.
 
 ## Revisión del Gate 3
 
@@ -175,7 +203,7 @@ La suite es local y reproducible. Hay verificadores de entregables previos, como
 - D-05. La interfaz solo se comunica con la API.
 - D-06. Los ejemplos se generan con el cliente de pruebas.
 
-El detalle de diseño y sus cambios se mantiene en `docs/decision-arquitectura.md` y `docs/ficha_diseno_funcional.md`.
+La [decisión del Gate 1](docs/decision-arquitectura.md) y la [guía del Gate 2](docs/guia_gate2.md) conservan el contexto de esas entregas. Para reproducir la versión actual usa este README. Los ejemplos generados de la API, las matrices y los escenarios del curso usan Bototum. [Las pruebas de perfiles](tests/test_bandas.py) comprueban la alternancia y la reutilización del índice.
 
 ## Dos bandas con el mismo servicio
 
@@ -210,9 +238,10 @@ El perfil se fija al arrancar. Las dos fichas son públicas y están en la misma
 - LIM-03. Pueden pasar afirmaciones añadidas sin cifras.
 - LIM-04. Los números escritos con palabras pueden escapar al control.
 
-- Las respuestas dependen del contenido y la cobertura del corpus `corpus/bototum.json`; una fuente ausente no puede recuperarse por el asistente.
+- Las respuestas dependen del corpus activo. La simulación puede elegir una ficha por coincidencia parcial.
 - El modo simulado no mide la calidad de una generación real ni reemplaza una evaluación con Gemini.
 - Las reglas de respaldo y seguridad son comprobaciones mecánicas; no garantizan detectar toda afirmación incorrecta o instrucción adversaria.
+- **Privacidad.** Los eventos del RAG omiten el texto de la pregunta. La interfaz usa `GET /preguntar` con la consulta en la URL y el servidor puede registrarla. Para las pruebas utiliza solo preguntas públicas. En modo real se envía información a Gemini.
 - La API aún no forma parte de BototumWeb y no está publicada como servicio de producción.
 
 El seguimiento de riesgos, pruebas y hallazgos está en `docs/matriz_riesgos.md`, `docs/matriz_pruebas.md` y `docs/registro_alucinaciones.md`.
@@ -223,7 +252,9 @@ El seguimiento de riesgos, pruebas y hallazgos está en `docs/matriz_riesgos.md`
 |---|---|
 | `servicio/` | API, esquemas, configuración, lógica y controles de respuesta. |
 | `src/` | Recuperación, evaluación e integración con Gemini. |
-| `corpus/bototum.json` | Información local usada por el RAG. |
+| `corpus/bototum.json` | Fuentes de Bototum y su álbum El Bosque. |
+| `corpus/mareacobre.json` | Biografía, repertorio y contratación ficticios de Marea Cobre. |
+| `interfaz/perfiles.py` | Perfiles compartidos por la API, la consola y la interfaz. |
 | `tests/` | Pruebas de API y actividades prácticas. |
 | `docs/` | Diseño, riesgos, matrices y registros del proyecto. |
 | `interfaz/` | Interfaz web sencilla que llama a la API. |
@@ -240,6 +271,7 @@ El seguimiento de riesgos, pruebas y hallazgos está en `docs/matriz_riesgos.md`
 | La activación de PowerShell está bloqueada | Usa `Set-ExecutionPolicy -Scope Process RemoteSigned` en la sesión actual o activa desde CMD. |
 | El puerto 8000 ya está ocupado | Cierra el proceso que usa el puerto o cambia `--port` y consulta la API en el puerto elegido. |
 | El modo real indica que falta la clave | Define `GEMINI_API_KEY` en `.env`; para una prueba sin credenciales, deja `BOTOTUM_MODO_SIMULADO=1`. |
+| Aparece la banda equivocada | Comprueba `BANDA` en las dos terminales o en el entorno de Compose, reinicia ambos servicios y recarga la página. |
 | Docker no inicia | Abre Docker Desktop y revisa `docker compose ps` y la salida de `docker compose logs`. |
 
 ---

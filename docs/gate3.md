@@ -1,4 +1,4 @@
-# Gate 3 · Bototum
+# Gate 3 · BandRAG con Bototum como perfil de referencia
 
 Autoevaluación técnica en simulación. La nota oficial corresponde al evaluador.
 
@@ -51,6 +51,10 @@ EVALÚA NC-3 · El docente confirma la modalidad de demostración. El video es o
 EVALÚA NC-4 · Los datos son reales, públicos o facilitados por Bototum para difusión. La simulación afecta al modelo. El docente debe confirmar la admisibilidad del corpus.
 
 El resultado no acredita disponibilidad de Gemini, precisión universal, transferencia a otra persona ni compatibilidad con todos los equipos.
+
+## Alcance de la revisión
+
+El [diagrama](../README.md#arquitectura) cubre ambos perfiles. Las pruebas de seguridad revisan los eventos internos del RAG. Como detalla la [ficha funcional](ficha_diseno_funcional.md), la interfaz puede dejar la pregunta en el registro HTTP de acceso. La puntuación automática no comprueba la privacidad de ese canal.
 
 ## Comprobaciones adicionales de BandRAG
 

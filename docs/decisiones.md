@@ -1,10 +1,12 @@
-# Decisiones de arquitectura
+# Decisiones de arquitectura de BandRAG
+
+El [diagrama](../README.md#arquitectura) describe un perfil por proceso. `BANDA` se fija al inicio. Para cambiar de banda hay que reiniciar la API y la interfaz con el mismo perfil.
 
 ## D-01 Contexto acotado
 
 - **Estado:** vigente
-- **Contexto:** El corpus reúne fichas breves de canciones y prensa.
-- **Decisión:** RAG_TOP_K vale 1. Chroma mantiene índices separados para Gemini y simulación.
+- **Contexto:** Bototum aporta el catálogo real. Marea Cobre tiene un catálogo ficticio independiente.
+- **Decisión:** RAG_TOP_K vale 1. Chroma usa una colección por banda y modo. El perfil también define la identidad del prompt.
 - **Alternativas descartadas:** Traer varias fichas por pregunta aumentaría los tokens y mezclaría canciones con nombres parecidos.
 - **Costo:** Una comparación puede quedar incompleta. En simulación la coincidencia léxica puede resultar irrelevante (LIM-02).
 
@@ -12,7 +14,7 @@
 
 - **Estado:** vigente
 - **Contexto:** El evaluador necesita probar sin una clave.
-- **Decisión:** El ejemplo activa el modelo simulado y la API usa una respuesta demostrativa con una cita.
+- **Decisión:** Compose simula por defecto. La consola necesita `--simulado`. En modo real, los respaldos comparten la clave y se prueban en la generación, después de la búsqueda.
 - **Alternativas descartadas:** Exigir Gemini en cada prueba añadiría consumo y dependencia de red.
 - **Costo:** La simulación comprueba el recorrido pero no evalúa la calidad del texto generado (LIM-02).
 
@@ -38,7 +40,7 @@
 - **Contexto:** La página de prueba necesita respuestas sin acceder a la clave.
 - **Decisión:** Compose publica la interfaz en 8080 y la API en 8000. Solo la API recibe la clave.
 - **Alternativas descartadas:** Un proceso único acoplaría el despliegue de la interfaz al del modelo.
-- **Costo:** Hay que coordinar dos procesos y diagnosticar fallos de comunicación entre ambos.
+- **Costo:** Hay que coordinar ambos procesos. El servidor de la interfaz puede registrar la consulta en la URL de `GET /preguntar`. Las pruebas de trazabilidad del RAG no cubren ese registro de acceso.
 
 ## D-06 Ejemplos ejecutables
 

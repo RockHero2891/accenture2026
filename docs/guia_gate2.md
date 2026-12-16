@@ -1,5 +1,7 @@
 # Servicio RAG informativo de Bototum — Gate 2
 
+> Guía histórica. Las referencias al EP, al corpus inicial y a los requisitos de esa etapa describen el Gate 2. El [README de BandRAG](../README.md) contiene la instalación actual, el álbum de siete canciones y la demostración con Marea Cobre.
+
 Este proyecto responde preguntas sobre Bototum y el EP conceptual *El Bosque*. Recupera información de un corpus propio, filtra documentos sospechosos, genera una respuesta con Gemini y devuelve las fuentes, la traza, los tokens, la latencia y una estimación de costo. Si el corpus confiable no alcanza, se abstiene.
 
 El flujo RAG se puede ejecutar en consola con `servicio_rag.py` o exponer mediante una API FastAPI (`servicio/`). La API es un hito del Módulo 3; todavía no está integrada con BototumWeb.
@@ -175,7 +177,7 @@ En la salida del modo real, revisa los campos `tokens`, `latencia_ms`, `tiempos_
 
 ## Corpus y fuentes
 
-`corpus/bototum.json` contiene nueve registros breves: perfil de banda, EP, seis fichas de canciones y una síntesis atribuida a Supersonic Press. La cobertura periodística se resume y se identifica como fuente externa; no se copia la nota íntegra ni se incluyen letras.
+En esa entrega, `corpus/bototum.json` contenía nueve registros breves: perfil de banda, EP, seis fichas de canciones y una síntesis atribuida a Supersonic Press. La cobertura periodística se resume y se identifica como fuente externa; no se copia la nota íntegra ni se incluyen letras.
 
 Los documentos oficiales se basan en el contenido del sitio de Bototum; la nota externa corresponde a [Supersonic Press](https://supersonicpress.cl/nota?id=bototum-rock-progresivo-y-folclor-chileno-en-un-viaje-por-el-bosque-nativo). Si se modifica el corpus, conserva IDs estables y fuentes explícitas, y vuelve a indexar.
 
@@ -209,7 +211,7 @@ Los otros archivos del repositorio conservan ejercicios de los bloques previos. 
 - Se recupera un documento por consulta (`top-k=1`): el corpus es breve y sus registros son fichas atómicas; la ficha del EP consolida su lista completa. La configuración prioriza precisión y fue contrastada con las cinco preguntas evaluativas.
 - La versión del prompt se identifica con SHA-256 abreviado y aparece en cada traza.
 - Cada huella del prompt se registra una vez en `prompts/registro_versiones.json` durante las consultas; también puedes crear el registro con `python registro_prompts.py`.
-- Los logs guardan longitudes, conteos, versión, tiempo y tokens; nunca guardan pregunta ni contenido documental completos.
+- Los eventos internos del RAG guardan longitudes, conteos, versión, tiempo y tokens. El registro HTTP de la interfaz puede incluir la pregunta en la URL.
 - El filtro básico detecta patrones conocidos de prompt injection; no constituye una defensa universal.
 - La supervisión implementada controla la activación de una versión de prompt. El prototipo no ejecuta acciones externas ni administra la web de Bototum.
 - El precio informado es estimado y puede variar según modalidad, plan, región y cambios del proveedor.

@@ -1,4 +1,4 @@
-# Bototum · material técnico de apoyo al video
+# BandRAG · demostración técnica con Bototum
 
 ## 1. Problema (1 min)
 
@@ -6,7 +6,7 @@ La información del álbum está repartida entre el sitio, la prensa y las respu
 
 ## 2. Arquitectura (2 min)
 
-La interfaz envía la pregunta a FastAPI. Pydantic valida la entrada. El servicio consulta Chroma y selecciona un fragmento. En simulación se priorizan temas y palabras. En modo real Gemini genera embeddings y redacta una respuesta estructurada. La API valida las citas antes de devolverlas. D-01 reduce el contexto a un fragmento y puede perder parte de una pregunta compuesta.
+Al arrancar, `BANDA` selecciona Bototum o Marea Cobre. Cada perfil utiliza su corpus, su identidad en el prompt y una colección de Chroma por modo. La [arquitectura](../README.md#arquitectura) muestra las rutas de la consola y de la API. La interfaz envía la pregunta a FastAPI. Pydantic valida la entrada. El servicio consulta Chroma y selecciona un fragmento. En simulación se priorizan temas y palabras. En modo real Gemini genera embeddings y redacta una respuesta estructurada. La API valida las citas antes de devolverlas. D-01 reduce el contexto a un fragmento y puede perder parte de una pregunta compuesta.
 
 ## 3. Riesgos y límites (2 min)
 

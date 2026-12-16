@@ -1,4 +1,6 @@
-# Decisión de arquitectura: elección de modelo
+# Gate 1 · Elección del modelo
+
+Esta decisión corresponde a la primera miniaplicación. Para BandRAG consulta la [arquitectura vigente](../README.md#arquitectura) y las [decisiones del Gate 3](decisiones.md). Gemini 3.8 Flash pasó a formar parte de la lista de respaldos.
 
 Fecha: 18/10/2026
 
@@ -43,7 +45,7 @@ Incluye además:
 
 Elegí Gemini 3.6 Flash para esta miniaplicación porque proporciona un equilibrio adecuado entre costo, velocidad de respuesta y calidad.
 
-El proyecto actual corresponde a un asistente simple capaz de recibir una pregunta, consultar el modelo y devolver una respuesta generada.
+El proyecto inicial correspondía a un asistente simple capaz de recibir una pregunta, consultar el modelo y devolver una respuesta generada.
 
 Durante esta etapa del programa no existe un requerimiento de razonamiento avanzado que justifique utilizar un modelo más costoso.
 
