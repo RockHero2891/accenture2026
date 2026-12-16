@@ -1,5 +1,7 @@
 # BandRAG · Asistente musical con fuentes verificables
 
+🎬 **[Ver la demostración funcional en YouTube](https://youtu.be/_FtBSgC-IsE)** · 🌳 **[Conocer Bototum y escuchar El Bosque](https://bototum.cl/)**
+
 ## Descripción
 
 BandRAG usa un mismo asistente para dos bandas, una por ejecución. **Bototum** es el caso real y predeterminado. [Marea Cobre](#dos-bandas-con-el-mismo-servicio) es un ejemplo ficticio para comprobar que cambian el repertorio, las fuentes y el contacto.
